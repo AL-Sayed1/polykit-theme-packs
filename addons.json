@@ -15,9 +15,23 @@
           "title": "Runs in the PolyKit window",
           "detail": "It can see your Moodle data and do anything the window can, including installing other addons.",
           "tone": "strong"
+        },
+        {
+          "id": "kip",
+          "title": "Runs in the Kip panel",
+          "detail": "",
+          "tone": ""
         }
       ],
-      "versions": []
+      "versions": [
+        {
+          "version": "1.0.0",
+          "polykit": "3.1.0",
+          "url": "https://github.com/AL-Sayed1/polykit-theme-packs/releases/download/aurora-v1.0.0/aurora.pkaddon",
+          "sha256": "03947a71f5539d1ed84e2e51c799a0feae667390a059390d4e6e8d0d7337396d",
+          "size": 44240
+        }
+      ]
     },
     {
       "id": "kip-terminal",
