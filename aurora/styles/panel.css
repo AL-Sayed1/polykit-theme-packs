@@ -1,4 +1,8 @@
-/* Aurora in the desktop Kip panel window: its Spotlight floats over other apps with nothing to blur behind it,
-   so the box is fully solid. */
-html[data-pk-theme="aurora:night"] .spotlight-modal { background: #0E1528; }
-html[data-pk-theme="aurora:dawn"] .spotlight-modal { background: #F8FAFD; }
+/* Aurora in the desktop Kip panel window: its Spotlight floats over other apps, which CSS cannot blur,
+   so the glass is only slightly clear and takes its frost from a tint of the lights. */
+html[data-pk-theme="aurora:night"] .spotlight-modal {
+  background: linear-gradient(135deg, rgba(99, 242, 196, 0.09), rgba(140, 210, 255, 0.05) 50%, rgba(255, 105, 160, 0.07)), rgba(16, 23, 44, 0.96);
+}
+html[data-pk-theme="aurora:dawn"] .spotlight-modal {
+  background: linear-gradient(135deg, rgba(80, 220, 190, 0.12), rgba(130, 170, 255, 0.08) 50%, rgba(255, 150, 185, 0.12)), rgba(255, 255, 255, 0.96);
+}

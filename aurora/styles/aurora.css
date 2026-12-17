@@ -10,8 +10,17 @@ html.aurora-on .sidebar,
 html.aurora-on .toolbar { -webkit-backdrop-filter: blur(26px) saturate(1.35); backdrop-filter: blur(26px) saturate(1.35); }
 html.aurora-on .card { -webkit-backdrop-filter: blur(20px) saturate(1.25); backdrop-filter: blur(20px) saturate(1.25); }
 
-/* Spotlight search and dialogs float over other content, so at night they are all but solid. */
-html[data-pk-theme="aurora:night"] .spotlight-modal,
+/* Spotlight is fogged glass. Its dimmed backdrop gives up its own blur, or the box could not blur the page behind it. */
+html.aurora-on #spotlight-sheet { -webkit-backdrop-filter: none; backdrop-filter: none; }
+html.aurora-on .spotlight-modal { -webkit-backdrop-filter: blur(34px) saturate(1.6); backdrop-filter: blur(34px) saturate(1.6); }
+html[data-pk-theme="aurora:night"] .spotlight-modal {
+  background: linear-gradient(135deg, rgba(99, 242, 196, 0.09), rgba(140, 210, 255, 0.05) 50%, rgba(255, 105, 160, 0.07)), rgba(16, 23, 44, 0.74);
+}
+html[data-pk-theme="aurora:dawn"] .spotlight-modal {
+  background: linear-gradient(135deg, rgba(80, 220, 190, 0.12), rgba(130, 170, 255, 0.08) 50%, rgba(255, 150, 185, 0.12)), rgba(255, 255, 255, 0.74);
+}
+
+/* Dialogs float over other content, so at night they are all but solid. */
 html[data-pk-theme="aurora:night"] .sheet { background: rgba(14, 21, 40, 0.97); }
 
 /* The sky: one layer under everything, takes no clicks. */
