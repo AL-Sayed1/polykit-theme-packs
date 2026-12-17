@@ -143,9 +143,6 @@ PolyKitAddons.register('kip-terminal', async (api) => {
       layer = document.createElement('div');
       layer.className = 'kip-terminal-crt';
       layer.setAttribute('aria-hidden', 'true');
-      const roll = document.createElement('span');
-      roll.className = 'kip-terminal-crt-roll';
-      layer.appendChild(roll);
       document.body.appendChild(layer);
     } else if (!show && layer) {
       layer.remove();
@@ -162,7 +159,7 @@ PolyKitAddons.register('kip-terminal', async (api) => {
   const row = api.settings.addRow({
     section: 'appearance',
     title: 'Kip Terminal: CRT screen effect',
-    description: 'Scanlines, curved-glass shading and a slow roll bar while a Kip Terminal theme is in use. They never take a click.',
+    description: 'Scanlines and curved-glass shading while a Kip Terminal theme is in use. They never take a click.',
     html: '<input type="checkbox" class="toggle-switch" id="kip-terminal-crt-toggle" aria-label="CRT screen effect">',
   });
   box = row.querySelector('#kip-terminal-crt-toggle');

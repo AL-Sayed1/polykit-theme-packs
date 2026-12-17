@@ -10,6 +10,10 @@ html.aurora-on .sidebar,
 html.aurora-on .toolbar { -webkit-backdrop-filter: blur(26px) saturate(1.35); backdrop-filter: blur(26px) saturate(1.35); }
 html.aurora-on .card { -webkit-backdrop-filter: blur(20px) saturate(1.25); backdrop-filter: blur(20px) saturate(1.25); }
 
+/* Spotlight search and dialogs float over other content, so at night they are all but solid. */
+html[data-pk-theme="aurora:night"] .spotlight-modal,
+html[data-pk-theme="aurora:night"] .sheet { background: rgba(14, 21, 40, 0.97); }
+
 /* The sky: one layer under everything, takes no clicks. */
 .aurora-sky {
   position: fixed;
@@ -109,6 +113,20 @@ html.aurora-on .card { -webkit-backdrop-filter: blur(20px) saturate(1.25); backd
   to { opacity: 0.45; }
 }
 
+/* Aurora (dark) steps back where you read and write: Notebooks, Decks and Moodle. A night veil settles over the sky,
+   leaving a faint trace of the lights. Aurora Dawn keeps its sky everywhere. */
+html[data-pk-theme="aurora:night"] .aurora-sky::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #070B16;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+html[data-pk-theme="aurora:night"]:has(#view-study:not(.hidden) #study-section-notes:not(.hidden)) .aurora-sky::after,
+html[data-pk-theme="aurora:night"]:has(#view-study:not(.hidden) #study-section-practice:not(.hidden)) .aurora-sky::after,
+html[data-pk-theme="aurora:night"]:has(#view-moodle:not(.hidden)) .aurora-sky::after { opacity: 0.8; }
+
 /* Dawn: the same lights, washed into a pale morning sky. */
 html[data-pk-theme="aurora:dawn"] .aurora-sky {
   background:
@@ -127,4 +145,5 @@ html[data-pk-theme="aurora:dawn"] .aurora-horizon { background: linear-gradient(
 html.aurora-still .aurora-sky * { animation: none; }
 @media (prefers-reduced-motion: reduce) {
   .aurora-sky * { animation: none !important; }
+  .aurora-sky::after { transition: none !important; }
 }
