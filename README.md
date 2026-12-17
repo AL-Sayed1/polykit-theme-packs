@@ -1,0 +1,32 @@
+# PolyKit theme packs
+
+Three theme addons for [PolyKit](https://github.com/AL-Sayed1/polykit). Each one adds a light and a dark theme to **Settings > Appearance**, next to PolyKit's own. Everything is drawn on your computer: no fonts or pictures are downloaded.
+
+| Pack | Themes | Extra |
+| --- | --- | --- |
+| **Kip Terminal** | Kip Terminal (dark amber phosphor), Kip Terminal Paper (light) | Every word in monospace, a phosphor glow, and a CRT screen effect (scanlines, curved-glass shading, a slow roll bar). Switch the effect in Settings > Appearance or with `Ctrl+Alt+C` (`⌘⌥C` on a Mac). |
+| **Linen & Sage** | Linen (light), Moss (dark) | Unbleached paper and deep sage ink, softer corners and quieter lines. |
+| **Aurora** | Aurora (dark), Aurora Dawn (light) | The northern lights drift slowly behind frosted-glass panels. Turn the drift off in Settings > Appearance for a still sky; it also holds still when your computer asks for less motion. |
+
+## Install
+
+In PolyKit, open **Settings > Addons > Browse Addons** and press **Install** on a pack. Or download its `.pkaddon` file from the [releases](https://github.com/AL-Sayed1/polykit-theme-packs/releases) and choose it under **Settings > Addons**. Restart PolyKit when asked, then pick a theme in **Settings > Appearance**. Picking Light, Dark or System goes back to PolyKit's own themes.
+
+## Build
+
+Needs Node 18 or newer and PolyKit's source in a folder next to this one (or set `POLYKIT_DIR`).
+
+```
+node tools/build.js          # check and test every pack
+node tools/build.js --pack   # also write <pack>/dist/<id>-<version>.pkaddon
+```
+
+A theme is CSS variables registered with `api.themes.register`. Anything more (the CRT layer, the aurora sky) is CSS in the pack's `styles/`, scoped to `html[data-pk-theme="<pack>:<theme>"]`, so it only applies while that theme is picked.
+
+## Release
+
+Raise `version` in the pack's `addon.json` and push to `main`. The **Addons** workflow releases it as `<id>-v<version>` and updates `addons.json`, which PolyKit reads. Never edit `addons.json` by hand. `listing.json` sets how a pack is listed. Release notes are optional: `.github/release-notes/<id>-v<version>.md`.
+
+## Licence
+
+GPL-3.0-only, like PolyKit.

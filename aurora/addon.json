@@ -1,0 +1,14 @@
+{
+  "id": "aurora",
+  "name": "Aurora",
+  "version": "1.0.0",
+  "description": "Study under the northern lights. Ribbons of green, blue and rose drift slowly across a starry sky behind frosted-glass panels. Aurora is the night; Aurora Dawn is the same sky at first light. The sky can hold still if you prefer.",
+  "author": "AL-Sayed1",
+  "homepage": "https://github.com/AL-Sayed1/polykit-theme-packs",
+  "logo": "logo.png",
+  "polykit": ">=3.1.0",
+  "renderer": {
+    "scripts": ["app/app.js"],
+    "styles": ["styles/aurora.css"]
+  }
+}

@@ -1,0 +1,130 @@
+/* Aurora. Everything here applies only while Aurora or Aurora Dawn is in use (html.aurora-on). */
+
+/* The window lets the sky through; the root keeps the night colour underneath. */
+html.aurora-on body,
+html.aurora-on .app-shell,
+html.aurora-on .main-column { background: transparent; }
+
+/* Frosted glass on the panels that sit over the sky. */
+html.aurora-on .sidebar,
+html.aurora-on .toolbar { -webkit-backdrop-filter: blur(26px) saturate(1.35); backdrop-filter: blur(26px) saturate(1.35); }
+html.aurora-on .card { -webkit-backdrop-filter: blur(20px) saturate(1.25); backdrop-filter: blur(20px) saturate(1.25); }
+
+/* The sky: one layer under everything, takes no clicks. */
+.aurora-sky {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 70% at 50% 120%, #0B1A2E 0%, transparent 60%),
+    linear-gradient(180deg, #03060F 0%, #070D1E 55%, #0A1426 100%);
+}
+.aurora-stars {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1.2px 1.2px at 12% 18%, #FFFFFF, transparent),
+    radial-gradient(1px 1px at 27% 62%, #DDE8FF, transparent),
+    radial-gradient(1.4px 1.4px at 44% 12%, #FFFFFF, transparent),
+    radial-gradient(1px 1px at 58% 38%, #CFE0FF, transparent),
+    radial-gradient(1.3px 1.3px at 73% 22%, #FFFFFF, transparent),
+    radial-gradient(1px 1px at 86% 54%, #E6EEFF, transparent),
+    radial-gradient(1.1px 1.1px at 93% 9%, #FFFFFF, transparent),
+    radial-gradient(1px 1px at 5% 78%, #DDE8FF, transparent);
+  background-size: 420px 420px;
+  opacity: 0.8;
+  animation: aurora-twinkle 7s ease-in-out infinite alternate;
+}
+.aurora-stars-far {
+  background-size: 260px 260px;
+  background-position: 130px 70px;
+  opacity: 0.45;
+  animation-duration: 11s;
+  animation-delay: -4s;
+}
+.aurora-ribbon {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  mix-blend-mode: screen;
+  will-change: transform;
+}
+.aurora-ribbon-a {
+  left: -15%; top: 4%;
+  width: 85%; height: 46%;
+  background: linear-gradient(100deg, transparent 5%, rgba(40, 235, 175, 0.7) 35%, rgba(70, 200, 255, 0.45) 70%, transparent 95%);
+  transform: rotate(-9deg);
+  animation: aurora-drift-a 46s ease-in-out infinite alternate;
+}
+.aurora-ribbon-b {
+  right: -20%; top: 26%;
+  width: 85%; height: 44%;
+  background: linear-gradient(80deg, transparent 5%, rgba(80, 150, 255, 0.5) 40%, rgba(60, 235, 190, 0.4) 75%, transparent 95%);
+  transform: rotate(7deg);
+  animation: aurora-drift-b 58s ease-in-out infinite alternate;
+}
+.aurora-ribbon-c {
+  left: 18%; top: -6%;
+  width: 66%; height: 34%;
+  background: linear-gradient(95deg, transparent 10%, rgba(255, 105, 160, 0.46) 45%, rgba(255, 150, 120, 0.28) 75%, transparent 95%);
+  animation: aurora-drift-c 39s ease-in-out infinite alternate;
+}
+.aurora-ribbon-d {
+  left: -10%; bottom: 2%;
+  width: 70%; height: 34%;
+  background: linear-gradient(105deg, transparent 8%, rgba(50, 220, 200, 0.34) 40%, rgba(120, 140, 255, 0.26) 75%, transparent 95%);
+  transform: rotate(-4deg);
+  animation: aurora-drift-d 52s ease-in-out infinite alternate;
+}
+.aurora-horizon {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 26%;
+  background: linear-gradient(180deg, transparent, rgba(3, 6, 14, 0.75));
+}
+@keyframes aurora-drift-a {
+  0% { transform: translate3d(0, 0, 0) rotate(-9deg) scale(1); }
+  50% { transform: translate3d(9%, 5%, 0) rotate(-4deg) scale(1.12, 0.9); }
+  100% { transform: translate3d(16%, -3%, 0) rotate(-12deg) scale(0.95, 1.1); }
+}
+@keyframes aurora-drift-b {
+  0% { transform: translate3d(0, 0, 0) rotate(7deg) scale(1); }
+  50% { transform: translate3d(-10%, -6%, 0) rotate(2deg) scale(1.15, 0.85); }
+  100% { transform: translate3d(-18%, 4%, 0) rotate(10deg) scale(1, 1.08); }
+}
+@keyframes aurora-drift-c {
+  0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.7; }
+  50% { transform: translate3d(-12%, 8%, 0) scale(1.2, 0.9); opacity: 1; }
+  100% { transform: translate3d(10%, 3%, 0) scale(0.9, 1.15); opacity: 0.6; }
+}
+@keyframes aurora-drift-d {
+  0% { transform: translate3d(0, 0, 0) rotate(-4deg) scale(1); }
+  50% { transform: translate3d(14%, -6%, 0) rotate(2deg) scale(1.1, 0.9); }
+  100% { transform: translate3d(28%, 2%, 0) rotate(-6deg) scale(0.92, 1.1); }
+}
+@keyframes aurora-twinkle {
+  from { opacity: 0.85; }
+  to { opacity: 0.45; }
+}
+
+/* Dawn: the same lights, washed into a pale morning sky. */
+html[data-pk-theme="aurora:dawn"] .aurora-sky {
+  background:
+    radial-gradient(90% 60% at 50% 115%, #FFE9DA 0%, transparent 62%),
+    linear-gradient(180deg, #E3EBF8 0%, #EEF2F9 55%, #F8F1EE 100%);
+}
+html[data-pk-theme="aurora:dawn"] .aurora-stars { display: none; }
+html[data-pk-theme="aurora:dawn"] .aurora-ribbon { mix-blend-mode: multiply; filter: blur(80px); opacity: 0.55; }
+html[data-pk-theme="aurora:dawn"] .aurora-ribbon-a { background: linear-gradient(100deg, transparent 5%, rgba(80, 220, 190, 0.6) 35%, rgba(120, 190, 255, 0.45) 70%, transparent 95%); }
+html[data-pk-theme="aurora:dawn"] .aurora-ribbon-b { background: linear-gradient(80deg, transparent 5%, rgba(130, 170, 255, 0.45) 40%, rgba(110, 225, 200, 0.4) 75%, transparent 95%); }
+html[data-pk-theme="aurora:dawn"] .aurora-ribbon-c { background: linear-gradient(95deg, transparent 10%, rgba(255, 150, 185, 0.55) 45%, rgba(255, 190, 150, 0.45) 75%, transparent 95%); }
+html[data-pk-theme="aurora:dawn"] .aurora-ribbon-d { background: linear-gradient(105deg, transparent 8%, rgba(110, 220, 210, 0.5) 40%, rgba(150, 170, 255, 0.4) 75%, transparent 95%); }
+html[data-pk-theme="aurora:dawn"] .aurora-horizon { background: linear-gradient(180deg, transparent, rgba(255, 236, 226, 0.6)); }
+
+/* A still sky: from the setting, or when the computer asks for less motion. */
+html.aurora-still .aurora-sky * { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .aurora-sky * { animation: none !important; }
+}
