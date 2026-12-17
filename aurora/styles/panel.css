@@ -1,0 +1,4 @@
+/* Aurora in the desktop Kip panel window: its Spotlight floats over other apps with nothing to blur behind it,
+   so the box is fully solid. */
+html[data-pk-theme="aurora:night"] .spotlight-modal { background: #0E1528; }
+html[data-pk-theme="aurora:dawn"] .spotlight-modal { background: #F8FAFD; }

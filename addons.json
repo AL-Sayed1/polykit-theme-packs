@@ -17,15 +17,7 @@
           "tone": "strong"
         }
       ],
-      "versions": [
-        {
-          "version": "1.0.0",
-          "polykit": "3.1.0",
-          "url": "https://github.com/AL-Sayed1/polykit-theme-packs/releases/download/aurora-v1.0.0/aurora.pkaddon",
-          "sha256": "a420aeffdb588e23fec082ccdc682f05b0c18b2c1da5a678ce4d717e3fa3bc3b",
-          "size": 44124
-        }
-      ]
+      "versions": []
     },
     {
       "id": "kip-terminal",

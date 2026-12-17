@@ -10,5 +10,8 @@
   "renderer": {
     "scripts": ["app/app.js"],
     "styles": ["styles/aurora.css"]
+  },
+  "windows": {
+    "kipPanel": { "styles": ["styles/panel.css"] }
   }
 }
