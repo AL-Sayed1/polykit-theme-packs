@@ -17,7 +17,15 @@
           "tone": "strong"
         }
       ],
-      "versions": []
+      "versions": [
+        {
+          "version": "1.0.0",
+          "polykit": "3.1.0",
+          "url": "https://github.com/AL-Sayed1/polykit-theme-packs/releases/download/aurora-v1.0.0/aurora.pkaddon",
+          "sha256": "a420aeffdb588e23fec082ccdc682f05b0c18b2c1da5a678ce4d717e3fa3bc3b",
+          "size": 44124
+        }
+      ]
     },
     {
       "id": "kip-terminal",
@@ -40,7 +48,15 @@
           "tone": ""
         }
       ],
-      "versions": []
+      "versions": [
+        {
+          "version": "1.0.0",
+          "polykit": "3.1.0",
+          "url": "https://github.com/AL-Sayed1/polykit-theme-packs/releases/download/kip-terminal-v1.0.0/kip-terminal.pkaddon",
+          "sha256": "8b17366173ae23bafd37ddfee9db5bc79c60e612ce8a4dbaea732b9ebca3a4a3",
+          "size": 62469
+        }
+      ]
     },
     {
       "id": "linen-sage",
