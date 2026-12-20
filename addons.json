@@ -13,7 +13,7 @@
         {
           "id": "window",
           "title": "Runs in the PolyKit window",
-          "detail": "It can see your Moodle data and do anything the window can, including installing other addons.",
+          "detail": "It can see your PolyKit data and do anything the window can, including installing other addons.",
           "tone": "strong"
         },
         {
@@ -24,6 +24,13 @@
         }
       ],
       "versions": [
+        {
+          "version": "1.0.1",
+          "polykit": "3.1.0",
+          "url": "https://github.com/AL-Sayed1/polykit-theme-packs/releases/download/aurora-v1.0.1/aurora.pkaddon",
+          "sha256": "cabed5462a6f36a0c075babc1a06c3482c95a83d944846b8c3586fb21b93fe68",
+          "size": 44566
+        },
         {
           "version": "1.0.0",
           "polykit": "3.1.0",
@@ -44,7 +51,7 @@
         {
           "id": "window",
           "title": "Runs in the PolyKit window",
-          "detail": "It can see your Moodle data and do anything the window can, including installing other addons.",
+          "detail": "It can see your PolyKit data and do anything the window can, including installing other addons.",
           "tone": "strong"
         },
         {
@@ -75,7 +82,7 @@
         {
           "id": "window",
           "title": "Runs in the PolyKit window",
-          "detail": "It can see your Moodle data and do anything the window can, including installing other addons.",
+          "detail": "It can see your PolyKit data and do anything the window can, including installing other addons.",
           "tone": "strong"
         }
       ],
