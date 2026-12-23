@@ -91,3 +91,9 @@ test('the styles stay inside the Duo-ish themes, and the packed fonts are there'
   assert.strictEqual(fonts.length, 2);
   for (const f of fonts) assert.strictEqual(fs.readFileSync(path.join(ROOT, 'styles', f)).subarray(0, 4).toString(), 'wOF2');
 });
+
+test('what PolyKit covers with the soft accent stays visible', () => {
+  const css = fs.readFileSync(path.join(__dirname, '..', 'styles', 'duo-ish.css'), 'utf8');
+  const [, covers] = /([^{}]*)\{ --accent-soft: color-mix\(in srgb, var\(--accent\) 15%, transparent\); \}/.exec(css);
+  for (const part of ['.pk-bento-edit', '.pk-rd-area', '.selectedCell::after']) assert.ok(covers.includes(part), part);
+});

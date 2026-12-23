@@ -68,6 +68,7 @@ html[data-pk-theme^="linen-sage:"] .sidebar {
   --bg-hover: rgba(244, 238, 223, 0.1);
   --bg-card-subtle: rgba(20, 28, 23, 0.2);
   --bg-elevated: rgba(20, 28, 23, 0.2);
+  --bg-card: rgba(20, 28, 23, 0.2);
   --bg-segment: rgba(244, 238, 223, 0.12);
   --text-primary: #F6F2E6;
   --text-secondary: #E6E8D6;
@@ -93,6 +94,7 @@ html[data-pk-theme^="linen-sage:"] .sidebar .nav-btn.active {
   --accent: var(--ls-label-ink);
   --ai: var(--ls-label-ink);
   --accent-on: var(--ls-label);
+  --text-tertiary: var(--ls-label-ink);
   background-color: var(--ls-label);
   color: var(--ls-label-ink);
   font-weight: 700;
@@ -223,3 +225,8 @@ html[data-pk-theme^="linen-sage:"] .pk-pomo-dial::before {
 }
 html[data-pk-theme^="linen-sage:"] .pk-pomo-track { stroke: var(--ls-hoop); stroke-width: 5; }
 html[data-pk-theme^="linen-sage:"] .pk-pomo-fill { stroke-width: 5; stroke-linecap: butt; }
+
+/* PolyKit lays the soft accent over things that must stay visible: cards in customize mode, selected table cells and an
+   area marked in the PDF reader. This theme's own is solid, so there it is a see-through tint instead. */
+html[data-pk-theme^="linen-sage:"] :is(.pk-bento-edit, .pk-sd-b-edit, .pk-rd-area),
+html[data-pk-theme^="linen-sage:"] .selectedCell::after { --accent-soft: color-mix(in srgb, var(--accent) 15%, transparent); }

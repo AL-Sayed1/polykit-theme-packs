@@ -63,13 +63,6 @@
       ],
       "versions": [
         {
-          "version": "1.1.0",
-          "polykit": "3.1.0",
-          "url": "https://github.com/AL-Sayed1/polykit-theme-packs/releases/download/duo-ish-v1.1.0/duo-ish.pkaddon",
-          "sha256": "f1b905c909d381c2866d410548f11030ce588507df3adf633ea0427afab178b3",
-          "size": 95603
-        },
-        {
           "version": "1.0.0",
           "polykit": "3.1.0",
           "url": "https://github.com/AL-Sayed1/polykit-theme-packs/releases/download/duo-ish-v1.0.0/duo-ish.pkaddon",
@@ -131,13 +124,6 @@
         }
       ],
       "versions": [
-        {
-          "version": "2.0.0",
-          "polykit": "3.1.0",
-          "url": "https://github.com/AL-Sayed1/polykit-theme-packs/releases/download/linen-sage-v2.0.0/linen-sage.pkaddon",
-          "sha256": "50a1f0feee3b0337cd3449abed4b75fbfaf548de71fea72ea123af75cef3943e",
-          "size": 525934
-        },
         {
           "version": "1.0.0",
           "polykit": "3.1.0",

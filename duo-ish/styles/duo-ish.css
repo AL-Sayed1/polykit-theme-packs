@@ -325,3 +325,8 @@ html[data-pk-theme^="duo-ish:"] .theme-swatch-card.active { border-color: var(--
 html[data-pk-theme^="duo-ish:"] :is(.pk-summary-row, .study-exam-pacing-banner) { border-width: 2px; border-radius: 12px; }
 html[data-pk-theme^="duo-ish:"] .pk-lms-onboard-banner .pk-summary-row { padding: 0; border: 0; }
 html[data-pk-theme^="duo-ish:"] .settings-row:has(+ .settings-row.hidden:last-child) { border-bottom: 0; }
+
+/* PolyKit lays the soft accent over things that must stay visible: cards in customize mode, selected table cells and an
+   area marked in the PDF reader. This theme's own is solid, so there it is a see-through tint instead. */
+html[data-pk-theme^="duo-ish:"] :is(.pk-bento-edit, .pk-sd-b-edit, .pk-rd-area),
+html[data-pk-theme^="duo-ish:"] .selectedCell::after { --accent-soft: color-mix(in srgb, var(--accent) 15%, transparent); }

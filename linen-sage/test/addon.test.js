@@ -85,3 +85,9 @@ test('the styles stay inside Linen and Moss, and every packed font and picture i
     assert.ok(f.endsWith('.woff2') ? head.startsWith('wOF2') : head.startsWith('RIFF') && head.endsWith('WEBP'), f);
   }
 });
+
+test('what PolyKit covers with the soft accent stays visible', () => {
+  const css = fs.readFileSync(path.join(__dirname, '..', 'styles', 'linen-sage.css'), 'utf8');
+  const [, covers] = /([^{}]*)\{ --accent-soft: color-mix\(in srgb, var\(--accent\) 15%, transparent\); \}/.exec(css);
+  for (const part of ['.pk-bento-edit', '.pk-rd-area', '.selectedCell::after']) assert.ok(covers.includes(part), part);
+});
