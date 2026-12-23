@@ -1,6 +1,6 @@
 # polykit-theme-packs
 
-Three PolyKit theme addons in one repository. Read README.md for layout and build.
+Four PolyKit theme addons in one repository. Read README.md for layout and build.
 
 - A theme is `api.themes.register` with CSS variables only (no `url()`). Extra CSS in `styles/` must be scoped to `html[data-pk-theme="<id>:<theme>"]` or to a class the pack's own script sets while its theme is on, so nothing changes under any other theme.
 - Layers a pack adds over or under the window (the CRT effect, the aurora sky) take no clicks (`pointer-events: none`), are removed when the theme is switched off, and rest under `prefers-reduced-motion`.

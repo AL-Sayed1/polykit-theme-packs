@@ -4,7 +4,7 @@ const path = require('node:path');
 const { spawnSync } = require('node:child_process');
 
 const ROOT = path.resolve(__dirname, '..');
-const PACKS = ['kip-terminal', 'linen-sage', 'aurora'];
+const PACKS = ['kip-terminal', 'linen-sage', 'aurora', 'duo-ish'];
 const CLI = path.join(process.env.POLYKIT_DIR || path.join(ROOT, '..', 'polykit'), 'ai-skill', 'skills', 'polykit-addon', 'scripts', 'pkaddon.js');
 
 let failed = false;

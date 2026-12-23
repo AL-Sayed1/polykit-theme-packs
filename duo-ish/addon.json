@@ -1,0 +1,18 @@
+{
+  "id": "duo-ish",
+  "name": "Duo-ish",
+  "version": "1.0.0",
+  "description": "Studying that feels like a game. Bright green on white by day, the same colours on deep slate blue by night, with chunky buttons that press down, thick outlines and rounded letters. Inspired by Duolingo's look; not made by or connected with Duolingo.",
+  "author": "AL-Sayed1",
+  "homepage": "https://github.com/AL-Sayed1/polykit-theme-packs",
+  "logo": "logo.png",
+  "polykit": ">=3.1.0",
+  "renderer": {
+    "scripts": ["app/app.js"],
+    "styles": ["styles/font.css", "styles/duo-ish.css"]
+  },
+  "windows": {
+    "kipPet": { "styles": ["styles/font.css"] },
+    "kipPanel": { "styles": ["styles/font.css"] }
+  }
+}

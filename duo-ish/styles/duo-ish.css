@@ -1,0 +1,87 @@
+/* Duo-ish. Everything here applies only while one of this addon's themes is in use.
+   The lip: buttons and cards stand on a solid edge (no blur), and a pressed button sinks onto it.
+   It is all box-shadow, so nothing changes size and no layout moves. */
+html[data-pk-theme^="duo-ish:"] {
+  --duo-ish-line: #E5E5E5;
+  --duo-ish-go: #58CC02;
+  --duo-ish-go-lip: #58A700;
+  --duo-ish-go-ink: #173300;
+  --duo-ish-pick-line: #84D8FF;
+}
+html[data-pk-theme="duo-ish:dark"] {
+  --duo-ish-line: #37464F;
+  --duo-ish-go: #93D333;
+  --duo-ish-go-lip: #79B933;
+  --duo-ish-go-ink: #131F24;
+  --duo-ish-pick-line: #3F85A7;
+}
+html[data-pk-theme^="duo-ish:"] ::selection { background: color-mix(in srgb, var(--duo-ish-pick-line) 55%, transparent); }
+
+/* Headings are heavy, and small labels are rounded like the rest (numbers that tick stay monospaced). */
+html[data-pk-theme^="duo-ish:"] :is(h1, h2, h3, .dash-title, .toolbar-title, .section-heading, .pk-nb-title) { font-weight: 800; }
+html[data-pk-theme^="duo-ish:"] :is(.dash-date, .nav-section-label, .field-label, .nav-badge) { font-family: var(--font-sans); font-weight: 800; }
+/* Controls PolyKit gives no font would show the system's; :where keeps this weaker than any rule PolyKit does have. */
+:where(html[data-pk-theme^="duo-ish:"]) :where(button, input, select, textarea) { font-family: inherit; }
+
+/* Buttons. The tall ones in the study ribbon (.pk-big) keep PolyKit's flat look. */
+html[data-pk-theme^="duo-ish:"] .btn:not(.pk-big) {
+  border-color: var(--duo-ish-line);
+  border-radius: 12px;
+  font-weight: 700;
+  box-shadow: inset 0 0 0 1px var(--duo-ish-line), 0 2px 0 var(--duo-ish-line);
+}
+html[data-pk-theme^="duo-ish:"] .btn:is(.btn-sm, .btn-xs) { border-radius: 10px; }
+html[data-pk-theme^="duo-ish:"] .btn:not(.pk-big):active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: inset 0 0 0 1px var(--duo-ish-line);
+}
+html[data-pk-theme^="duo-ish:"] .btn:is(.btn-ghost, .btn-pin):not(.pk-big),
+html[data-pk-theme^="duo-ish:"] .btn:is(.btn-ghost, .btn-pin):not(.pk-big):active:not(:disabled) {
+  border-color: transparent;
+  box-shadow: none;
+}
+html[data-pk-theme^="duo-ish:"] .btn.btn-primary:not(.pk-big) {
+  background: var(--duo-ish-go);
+  border-color: transparent;
+  color: var(--duo-ish-go-ink);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  box-shadow: 0 3px 0 var(--duo-ish-go-lip);
+}
+html[data-pk-theme^="duo-ish:"] .btn.btn-primary:not(.pk-big):hover:not(:disabled) { background: color-mix(in srgb, var(--duo-ish-go) 88%, #FFFFFF); }
+html[data-pk-theme^="duo-ish:"] .btn.btn-primary:not(.pk-big):active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: none;
+}
+html[data-pk-theme^="duo-ish:"] .btn.btn-ai:not(.pk-big) { border-color: var(--btn-ai-border); box-shadow: 0 2px 0 var(--btn-ai-border); }
+html[data-pk-theme^="duo-ish:"] .btn.btn-ai:not(.pk-big):active:not(:disabled) { box-shadow: none; }
+html[data-pk-theme^="duo-ish:"] .btn.is-syncing:not(.pk-big) { border-color: var(--green); box-shadow: 0 2px 0 var(--duo-ish-line); }
+html[data-pk-theme^="duo-ish:"] .btn.btn-danger { border-color: transparent; box-shadow: 0 2px 0 color-mix(in srgb, var(--red) 40%, transparent); }
+html[data-pk-theme^="duo-ish:"] .btn.btn-danger:active:not(:disabled) { box-shadow: none; }
+
+/* Up Next is one flat colour on a lip like the cards, and its quiet buttons are plain white (or slate) ones. */
+html[data-pk-theme^="duo-ish:"] .spotlight-card:is(*, :has(.spotlight-countdown)) {
+  background: var(--bg-hero);
+  box-shadow: inset 0 -3px 0 var(--hero-border), inset 0 0 0 1px var(--hero-border);
+}
+html[data-pk-theme^="duo-ish:"] .spotlight-countdown-digits { background-image: linear-gradient(var(--hero-accent), var(--hero-accent)); }
+html[data-pk-theme^="duo-ish:"] .spotlight-card .btn:not(.btn-primary):not(.btn-ai) {
+  background: var(--bg-elevated);
+  border-color: var(--hero-border);
+  box-shadow: 0 2px 0 var(--hero-border);
+}
+
+/* The page you are on is a blue tile with a blue outline. */
+html[data-pk-theme^="duo-ish:"] .nav-btn { border-radius: 12px; font-weight: 700; }
+html[data-pk-theme^="duo-ish:"] .sidebar .nav-btn.active {
+  border-color: var(--duo-ish-pick-line);
+  color: var(--blue);
+  box-shadow: inset 0 0 0 2px var(--duo-ish-pick-line);
+}
+html[data-pk-theme^="duo-ish:"] .sidebar .footer-icon-btn.active { box-shadow: inset 0 0 0 1px var(--duo-ish-pick-line); }
+html[data-pk-theme^="duo-ish:"] .nav-btn.active::before { content: none; }
+html[data-pk-theme^="duo-ish:"] .nav-btn.active .nav-icon { color: var(--blue); }
+
+/* Switches turn the bright green. */
+html[data-pk-theme^="duo-ish:"] .toggle-switch:checked { background: var(--duo-ish-go); border-color: var(--duo-ish-go-lip); }
