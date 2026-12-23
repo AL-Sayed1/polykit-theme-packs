@@ -1,0 +1,8 @@
+/* Alegreya and Alegreya Sans (SIL Open Font License, fonts/OFL.txt), packed with the addon. They load only when Linen or
+   Moss asks for them. Alegreya Sans has small lowercase letters, so size-adjust brings it up to the size PolyKit is laid out for. */
+@font-face { font-family: 'Linen Serif'; font-weight: 400 900; font-display: swap; src: url('../fonts/alegreya.woff2') format('woff2'); size-adjust: 106%; }
+@font-face { font-family: 'Linen Serif'; font-weight: 400 900; font-style: italic; font-display: swap; src: url('../fonts/alegreya-italic.woff2') format('woff2'); size-adjust: 106%; }
+@font-face { font-family: 'Linen Sans'; font-weight: 400; font-display: swap; src: url('../fonts/alegreya-sans-400.woff2') format('woff2'); size-adjust: 113%; }
+@font-face { font-family: 'Linen Sans'; font-weight: 400; font-style: italic; font-display: swap; src: url('../fonts/alegreya-sans-400-italic.woff2') format('woff2'); size-adjust: 113%; }
+@font-face { font-family: 'Linen Sans'; font-weight: 500; font-display: swap; src: url('../fonts/alegreya-sans-500.woff2') format('woff2'); size-adjust: 113%; }
+@font-face { font-family: 'Linen Sans'; font-weight: 700 900; font-display: swap; src: url('../fonts/alegreya-sans-700.woff2') format('woff2'); size-adjust: 113%; }

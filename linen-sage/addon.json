@@ -1,14 +1,22 @@
 {
   "id": "linen-sage",
   "name": "Linen & Sage",
-  "version": "1.0.0",
-  "description": "Two calm themes for long study days. Linen is unbleached paper with deep sage ink; Moss is the same room after sunset. Softer edges, quieter lines and a little more air between things.",
+  "version": "2.0.0",
+  "description": "Two themes made of cloth. Linen is undyed flax with a sage book-cloth sidebar; Moss is the same room in dark green wool. Stitched hems, embroidered sage sprigs, plant-dye colours and a bookish typeface for long, calm study days.",
   "author": "AL-Sayed1",
   "homepage": "https://github.com/AL-Sayed1/polykit-theme-packs",
   "logo": "logo.png",
   "polykit": ">=3.1.0",
   "renderer": {
     "scripts": ["app/app.js"],
-    "styles": ["styles/linen-sage.css"]
+    "styles": ["styles/font.css", "styles/linen-sage.css"]
+  },
+  "windows": {
+    "kipPet": {
+      "styles": ["styles/font.css"]
+    },
+    "kipPanel": {
+      "styles": ["styles/font.css"]
+    }
   }
 }

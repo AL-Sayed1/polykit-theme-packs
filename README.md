@@ -5,7 +5,7 @@ Four theme addons for [PolyKit](https://github.com/AL-Sayed1/polykit). Each one 
 | Pack | Themes | Extra |
 | --- | --- | --- |
 | **Kip Terminal** | Kip Terminal (dark amber phosphor), Kip Terminal Paper (light) | Every word in monospace, a phosphor glow, and a CRT screen effect (scanlines and curved-glass shading). Switch the effect in Settings > Appearance or with `Ctrl+Alt+C` (`⌘⌥C` on a Mac). |
-| **Linen & Sage** | Linen (light), Moss (dark) | Unbleached paper and deep sage ink, softer corners and quieter lines. |
+| **Linen & Sage** | Linen (light), Moss (dark) | Made of cloth: undyed flax and sage book cloth by day, dark green wool by night, with stitched hems and embroidered sage. |
 | **Aurora** | Aurora (dark), Aurora Dawn (light) | The northern lights drift slowly behind frosted-glass panels; the dark theme dims them in Help, Notebooks, Decks and Moodle. Turn the drift off in Settings > Appearance for a still sky; it also holds still when your computer asks for less motion. |
 | **Duo-ish** | Duo-ish Light, Duo-ish Dark | Bright green, thick outlines, rounded letters and chunky buttons that press down. Inspired by Duolingo's look; not made by or connected with Duolingo. |
 

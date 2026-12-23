@@ -1,3 +1,225 @@
-/* Linen & Sage. Applies only while Linen or Moss is in use: a little more weight in the serif titles and softer focus rings. */
-html[data-pk-theme^="linen-sage:"] ::selection { background: color-mix(in srgb, var(--accent) 26%, transparent); }
+/* Linen & Sage. Applies only while Linen or Moss is in use. Everything here is cloth: a weave under the page, a stitched
+   hem on cards, a woven label for the page you are on, and sage sprigs embroidered on the sidebar and on Up next. */
+html[data-pk-theme="linen-sage:linen"] {
+  --ls-thread: #C2BB9F;          /* hems on cards */
+  --ls-cloth: #4A6152;           /* the sidebar */
+  --ls-cloth-thread: #9DB18C;
+  --ls-label: #F4EEDF;           /* the woven label on it, and its ink */
+  --ls-label-ink: #26321F;
+  --ls-label-thread: #8FA37C;
+  --ls-veil: 60%;                /* how far the weave is quietened, on the page and on the sidebar */
+  --ls-cloth-veil: 25%;
+  --ls-heather: #7A4AA3;         /* classes and tasks in the calendar */
+  --ls-sage: #5C8A3F;
+  --ls-hoop: #C7A572;
+  --ls-tint: 0.2;
+  --ls-satin: #6F9068;
+  --ls-garland: url('../images/garland-deep.webp');
+}
+html[data-pk-theme="linen-sage:moss"] {
+  --ls-thread: #4C6051;
+  --ls-cloth: #141C17;
+  --ls-cloth-thread: #4C6150;
+  --ls-label: #3A4D3C;
+  --ls-label-ink: #F3F2E4;
+  --ls-label-thread: #8CA47C;
+  --ls-veil: 68%;
+  --ls-cloth-veil: 62%;
+  --ls-heather: #BE93E0;
+  --ls-sage: #B4CC98;
+  --ls-hoop: #8A6F48;
+  --ls-tint: 0.2;
+  --ls-satin: #D2E3BC;
+  --ls-garland: url('../images/garland-pale.webp');
+}
+html[data-pk-theme^="linen-sage:"] ::selection { background: color-mix(in srgb, var(--accent) 28%, transparent); }
 html[data-pk-theme^="linen-sage:"] :focus-visible { outline-color: var(--accent); }
+
+/* Letters. Labels are small capitals in the serif, like the ones on a specimen sheet. Even-width figures are Alegreya
+   Sans's default here, so only code (and Kip's screen, an SVG) needs a monospaced face. */
+html[data-pk-theme^="linen-sage:"] body { --font-mono: var(--font-sans); }
+html[data-pk-theme^="linen-sage:"] :is(pre, code, samp, svg, .code-block, .doc-preview-pre, .pk-transclude-src) { --font-mono: 'JetBrains Mono', 'SF Mono', ui-monospace, Consolas, monospace; }
+:where(html[data-pk-theme^="linen-sage:"]) :where(button, input, select, textarea) { font-family: inherit; }
+html[data-pk-theme^="linen-sage:"] :is(.dash-date, .nav-section-label, .win-platform-badge, .field-label, .stat-label, .spotlight-countdown-label, .cal-month-weekday, .uni-tt-header > div, .pk-cal-weekdays span, .companion-pulse-label) {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.055em;
+  line-height: 1.15;
+}
+html[data-pk-theme^="linen-sage:"] .dash-date { font-size: 17px; }
+html[data-pk-theme^="linen-sage:"] .dash-title { font-size: 46px; font-style: italic; font-weight: 500; letter-spacing: -0.015em; }
+html[data-pk-theme^="linen-sage:"] :is(.toolbar-title, .cal-period-title) { font-size: 20px; font-style: italic; font-weight: 600; letter-spacing: 0; }
+html[data-pk-theme^="linen-sage:"] .brand-name { font-size: 19px; letter-spacing: 0; }
+html[data-pk-theme^="linen-sage:"] .section-heading { font-family: var(--font-display); font-size: 16px; font-weight: 700; }
+html[data-pk-theme^="linen-sage:"] :is(.spotlight-countdown-digits, .pk-pomo-time, .stat-value, .cal-day-num, .pk-ov-ring-value) { font-family: var(--font-display); font-variant-numeric: lining-nums tabular-nums; }
+html[data-pk-theme^="linen-sage:"] :is(.spotlight-countdown-digits, .pk-pomo-time) { font-weight: 500; letter-spacing: 0; }
+html[data-pk-theme^="linen-sage:"] .pk-nb-editor .pk-prose { font-family: 'Linen Sans', 'Plus Jakarta Sans', var(--font-arabic); }
+
+/* The page is undyed linen. The flat colour over the weave keeps it quiet enough to read on. */
+html[data-pk-theme^="linen-sage:"] :is(.main-column, .pk-settings .pk-set-side) {
+  background-image: linear-gradient(color-mix(in srgb, var(--bg-app) var(--ls-veil), transparent) 0 0), url('../images/weave.webp');
+  background-size: auto, 240px 240px;
+}
+
+/* The sidebar is book cloth with a seam down its edge. It sets PolyKit's own colours again for what sits on it. */
+html[data-pk-theme^="linen-sage:"] .sidebar {
+  --bg-hover: rgba(244, 238, 223, 0.1);
+  --bg-card-subtle: rgba(20, 28, 23, 0.2);
+  --bg-elevated: rgba(20, 28, 23, 0.2);
+  --bg-segment: rgba(244, 238, 223, 0.12);
+  --text-primary: #F6F2E6;
+  --text-secondary: #E6E8D6;
+  --text-tertiary: #D3DAC3;
+  --accent: #DCE6C6;
+  --accent-soft: rgba(244, 238, 223, 0.15);
+  --accent-on: #26321F;
+  --border-hairline: rgba(244, 238, 223, 0.2);
+  --border-medium: rgba(244, 238, 223, 0.26);
+  --border-strong: rgba(244, 238, 223, 0.32);
+  --shadow-sm: none;
+  border-right: 0;
+  background-color: var(--ls-cloth);
+  background-image: repeating-linear-gradient(180deg, var(--ls-cloth-thread) 0 9px, transparent 9px 14px), linear-gradient(color-mix(in srgb, var(--ls-cloth) var(--ls-cloth-veil), transparent) 0 0), url('../images/weave.webp');
+  background-position: right 5px top, 0 0, 0 0;
+  background-size: 1.5px 100%, auto, 240px 240px;
+  background-repeat: no-repeat, repeat, repeat;
+  box-shadow: 1px 0 0 rgba(20, 28, 23, 0.35), 3px 0 9px rgba(20, 28, 23, 0.22);
+  color: var(--text-primary);
+}
+html[data-pk-theme^="linen-sage:"] .nav-btn { border-radius: 2px; }
+html[data-pk-theme^="linen-sage:"] .sidebar .nav-btn.active {
+  --accent: var(--ls-label-ink);
+  --ai: var(--ls-label-ink);
+  --accent-on: var(--ls-label);
+  background-color: var(--ls-label);
+  color: var(--ls-label-ink);
+  font-weight: 700;
+  box-shadow: 0 1px 2px rgba(20, 28, 23, 0.4);
+}
+html[data-pk-theme^="linen-sage:"] .nav-btn.active::before { content: none; }
+
+/* The sprig takes only the room the page list leaves, so it shrinks away before it could sit under a name. */
+html[data-pk-theme^="linen-sage:"] .sidebar-nav::after {
+  content: '';
+  flex: 1 1 0;
+  min-height: 0;
+  max-height: 290px;
+  margin: auto 0 12px;
+  background: url('../images/sprig-pale.webp') center bottom / contain no-repeat;
+  pointer-events: none;
+}
+html[data-pk-theme="linen-sage:moss"] .sidebar-nav::after { opacity: 0.78; }
+html[data-pk-theme^="linen-sage:"] .sidebar-collapsed .sidebar-nav::after { content: none; }
+
+/* A hem: four rows of running stitch, set in from the edge. Drawn as backgrounds, so contents and scrolling cover it.
+   --ls-top is one more picture above the stitches (Up next's garland). */
+:where(html[data-pk-theme^="linen-sage:"]) :is(.card, .stat-card, .spotlight-card, .btn-primary, .nav-btn) {
+  --ls-seam: var(--ls-thread);
+  --ls-in: 6px;
+  --ls-w: 1.5px;
+  --ls-on: 7px;
+  --ls-off: 11px;
+  --ls-top: none;
+  --ls-top-at: 0 0;
+  --ls-top-size: auto;
+}
+html[data-pk-theme^="linen-sage:"] :is(.card:not(.dash-companion-card), .stat-card, .spotlight-card, .btn-primary:not(.is-syncing, .pk-big), .sidebar .nav-btn.active) {
+  --ls-row: repeating-linear-gradient(90deg, var(--ls-seam) 0 var(--ls-on), transparent var(--ls-on) var(--ls-off));
+  --ls-col: repeating-linear-gradient(180deg, var(--ls-seam) 0 var(--ls-on), transparent var(--ls-on) var(--ls-off));
+  background-image: var(--ls-top), var(--ls-row), var(--ls-row), var(--ls-col), var(--ls-col);
+  background-position: var(--ls-top-at), 50% var(--ls-in), 50% calc(100% - var(--ls-in)), var(--ls-in) 50%, calc(100% - var(--ls-in)) 50%;
+  background-size: var(--ls-top-size), calc(100% - 2 * var(--ls-in)) var(--ls-w), calc(100% - 2 * var(--ls-in)) var(--ls-w), var(--ls-w) calc(100% - 2 * var(--ls-in)), var(--ls-w) calc(100% - 2 * var(--ls-in));
+  background-repeat: no-repeat;
+}
+html[data-pk-theme^="linen-sage:"] :is(.btn-primary, .nav-btn) { --ls-in: 3px; --ls-w: 1px; --ls-on: 5px; --ls-off: 8px; }
+html[data-pk-theme^="linen-sage:"] .btn-primary { --ls-seam: color-mix(in srgb, var(--accent-on) 50%, transparent); }
+html[data-pk-theme^="linen-sage:"] .nav-btn { --ls-seam: var(--ls-label-thread); }
+html[data-pk-theme^="linen-sage:"] .cal-stage-card { --ls-in: 4px; }
+
+/* Up next is a dyed panel sewn on, with a garland where there is room for one between the class and the countdown. */
+html[data-pk-theme^="linen-sage:"] .spotlight-card { --ls-in: 8px; border-radius: 4px; box-shadow: var(--shadow-card); }
+html[data-pk-theme="linen-sage:linen"] .spotlight-card { --ls-seam: #7F9069; background-color: #C9D2B4; }
+html[data-pk-theme="linen-sage:moss"] .spotlight-card { --ls-seam: #7F9873; background-color: #34483A; }
+html[data-pk-theme^="linen-sage:"] .spotlight-countdown-digits { background: none; color: var(--hero-accent); }
+@container (min-width: 860px) {
+  html[data-pk-theme^="linen-sage:"] .spotlight-card { --ls-top: var(--ls-garland); --ls-top-at: right 200px top 42%; --ls-top-size: auto min(132px, 84%); }
+}
+
+/* Cut edges: nothing is rounder than a trimmed corner. */
+html[data-pk-theme^="linen-sage:"] :is(.card, .stat-card, .dash-companion-card, .cal-toolbar, .cal-filter-bar, .settings-group, .quizzes-toolbar, .study-arena-card, .cta-banner, .pk-ribbon-strip, .uni-timetable-scroll, .study-flashcard-box, .theme-swatch-card, .pk-summary-row, .study-exam-pacing-banner, .companion-speech-bubble, .pk-doc-head, .modal, .sheet, .spotlight-modal, .pk-menu, .toast, .code-block) { border-radius: 4px; }
+html[data-pk-theme^="linen-sage:"] :is(.btn, .input, .select, .textarea, .segmented, .segmented button, [class*="pill"], .nav-badge, .cal-inspector-item, .study-type-badge, .study-deck-chip, .cal-sub-chip, .kbd, .task-row, .task-check, .study-deck-item, .pk-row, .pk-cal-day, .quiz-card, .study-mcq-opt, .study-match-row, .study-order-row, .study-dd-chip, .study-exam-hist-card, .study-fsrs-rate-btn, .imported-ics-row, .instructor-mini-card, .pk-nb-book, .pk-nb-card, .pk-nb-row, .pk-ov-course, .pk-ov-deck, .pk-ov-event, .pk-ov-streak, .pk-ov-journal, .pk-study-stats > div, .pk-side-create-btn, .account-dock-card, .account-avatar, .btn-toolbar-icon, .btn-toolbar-pomo, .btn-toolbar-addon, .study-daily-hero-btn, .companion-pulse-tile, .pk-set-searchbox, .pk-settings .pk-set-tab, .pk-pomo-presets button, .cal-layer-pill, .cal-week-col, .master-item, .spotlight-item, .pk-docs-search, .pk-docs-navlink, .pk-doc-card, .pk-doc-map-card, .pk-doc-related-card, .pk-doc-key, .pk-doc-pager-link, .pk-doc-map-icon, .pk-doc-card-icon, .outlook-event-row, .pinned-card, .class-card) { border-radius: 3px; }
+html[data-pk-theme^="linen-sage:"] .btn { font-size: 13px; font-weight: 500; }
+html[data-pk-theme^="linen-sage:"] .btn-primary { font-weight: 700; box-shadow: 0 1px 2px rgba(20, 28, 23, 0.35); }
+html[data-pk-theme^="linen-sage:"] .toggle-switch { border-radius: 3px; }
+html[data-pk-theme^="linen-sage:"] .toggle-switch::after { border-radius: 2px; }
+html[data-pk-theme^="linen-sage:"] .pk-study-tabs button.active { border-bottom-style: dashed; }
+html[data-pk-theme^="linen-sage:"] .pk-docs-navlink.is-active::before { content: none; }
+html[data-pk-theme^="linen-sage:"] .pk-doc-head::after { content: none; }
+html[data-pk-theme^="linen-sage:"] .pk-lms-onboard-banner .pk-summary-row { padding: 0; border: 0; }
+html[data-pk-theme^="linen-sage:"] .settings-row:has(+ .settings-row.hidden:last-child) { border-bottom: 0; }
+html[data-pk-theme^="linen-sage:"] :is(.study-deck-item.active, .study-daily-hero-btn) { background: var(--bg-active-row); }
+html[data-pk-theme^="linen-sage:"] .pk-ov-event { border-inline-start: 2px dashed var(--accent); }
+
+/* Answers: picked is woad, right is sage, wrong is madder. PolyKit's picked and right would both be green here. */
+html[data-pk-theme^="linen-sage:"] :is(.study-mcq-opt, .study-dd-chip).is-selected:not(.is-correct, .is-wrong) { border-color: var(--blue); background: linear-gradient(var(--blue-soft), var(--blue-soft)), var(--bg-card); }
+html[data-pk-theme^="linen-sage:"] :is(.study-mcq-opt, .study-order-row, .study-match-row).is-correct { background: var(--bg-active-row) !important; }
+html[data-pk-theme^="linen-sage:"] :is(.study-mcq-opt, .study-order-row, .study-match-row).is-wrong { background: linear-gradient(var(--red-soft), var(--red-soft)), var(--bg-card) !important; }
+
+/* The month is one ruled sheet, not a set of boxes. Today is ringed in madder thread. */
+html[data-pk-theme^="linen-sage:"] :is(.cal-month-grid, .cal-month-weekdays) { gap: 0; }
+html[data-pk-theme^="linen-sage:"] .cal-month-grid { padding: 0 1px 1px 0; }
+html[data-pk-theme^="linen-sage:"] .cal-day-cell { position: relative; margin: 0 -1px -1px 0; border-color: var(--border-medium); border-radius: 0; background: transparent; }
+html[data-pk-theme^="linen-sage:"] .cal-day-cell:hover { background: var(--bg-hover); }
+html[data-pk-theme^="linen-sage:"] .cal-day-cell.is-selected { z-index: 1; border-color: var(--accent); background: var(--bg-active-row); box-shadow: none; }
+html[data-pk-theme^="linen-sage:"] .cal-day-num { --accent: transparent; --accent-on: var(--red-fg); font-size: 15px; font-weight: 600; }
+html[data-pk-theme^="linen-sage:"] .cal-day-cell.is-today .cal-day-num { width: 26px; height: 26px; margin: -2px; border: 1.5px dashed var(--red-fg); }
+html[data-pk-theme^="linen-sage:"] .cal-week-col-head .cal-day-num[style*="background"] { width: 26px; height: 26px; margin: -2px; border: 1.5px dashed var(--red-fg); }
+html[data-pk-theme^="linen-sage:"] .cal-week-col { background: transparent; }
+html[data-pk-theme^="linen-sage:"] .cal-week-col.is-selected { background: var(--bg-active-row); }
+
+/* Events are swatches: a wash of their dye, held down by a row of stitches where PolyKit draws a solid stripe. Classes
+   get heather, since PolyKit gives them the same green as tasks. The wash takes its colour from the stripe. */
+html[data-pk-theme^="linen-sage:"] :is(.cal-event-chip, .cal-inspector-item, .cal-layer-swatch, .pk-cal-event) { --accent: var(--ls-sage); --green: var(--ls-heather); --ai: var(--blue); }
+html[data-pk-theme^="linen-sage:"] .cal-layer-swatch { border-radius: 1px; }
+html[data-pk-theme^="linen-sage:"] .pill[style*="border-left"] { border-left-style: dashed !important; border-left-width: 2px !important; }
+html[data-pk-theme^="linen-sage:"] :is(.cal-event-chip, .cal-inspector-item, .outlook-event-row, .pinned-card, .class-card) {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-left-width: 2px;
+  border-left-style: dashed;
+  background: var(--bg-card);
+}
+html[data-pk-theme^="linen-sage:"] :is(.cal-event-chip, .cal-inspector-item, .outlook-event-row, .pinned-card, .class-card)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-left: 3000px solid;
+  border-left-color: inherit;
+  opacity: var(--ls-tint);
+  pointer-events: none;
+}
+html[data-pk-theme^="linen-sage:"] .cal-event-chip { border-radius: 1px; font-size: 11px; font-weight: 500; }
+html[data-pk-theme^="linen-sage:"] .uni-tt-block { border-left: 2px dashed var(--tt-border, var(--accent)); border-radius: 2px; background: linear-gradient(var(--tt-bg, transparent), var(--tt-bg, transparent)), var(--bg-card); }
+
+/* Meters are satin stitch. */
+html[data-pk-theme^="linen-sage:"] :is(.study-progress-track, .pk-ov-bar) { height: 9px; border-radius: 1px; }
+html[data-pk-theme^="linen-sage:"] :is(.study-progress-fill, .pk-ov-bar span) { border-radius: 1px; background-image: repeating-linear-gradient(105deg, transparent 0 2px, rgba(255, 253, 247, 0.32) 2px 3.5px); }
+html[data-pk-theme^="linen-sage:"] .pk-ov-day .pk-ov-day-fill { border-radius: 1px; background-image: repeating-linear-gradient(15deg, transparent 0 2px, rgba(255, 253, 247, 0.28) 2px 3.5px); }
+
+/* The focus timer is cloth in a wooden embroidery hoop. */
+html[data-pk-theme^="linen-sage:"] .pk-pomo-dial::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: calc(min(100cqw, 100cqh) * 0.77);
+  height: calc(min(100cqw, 100cqh) * 0.77);
+  margin: auto;
+  border-radius: 50%;
+  background: linear-gradient(color-mix(in srgb, var(--accent-soft) 55%, transparent) 0 0), url('../images/weave.webp') center / 240px 240px, var(--accent-soft);
+}
+html[data-pk-theme^="linen-sage:"] .pk-pomo-track { stroke: var(--ls-hoop); stroke-width: 5; }
+html[data-pk-theme^="linen-sage:"] .pk-pomo-fill { stroke-width: 5; stroke-linecap: butt; }
