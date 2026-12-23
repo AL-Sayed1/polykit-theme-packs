@@ -57,6 +57,33 @@ test('text is readable on every surface it sits on (4.5:1)', async () => {
   }
 });
 
+test('text is readable on the tinted event blocks (4.5:1)', async () => {
+  const h = await loadAddon(ROOT);
+  const css = fs.readFileSync(path.join(ROOT, 'styles', 'duo-ish.css'), 'utf8');
+  /** A --duo-ish-* value for one theme; dark leaves out what it shares with light. */
+  const own = (id, name) => {
+    const all = [...css.matchAll(/html\[data-pk-theme(\^?)="duo-ish:(\w*)"\] \{([^}]*)\}/g)].filter(([, any, theme]) => any || theme === id);
+    return all.map(([, , , body]) => new RegExp(`--duo-ish-${name}: ([^;]+);`).exec(body)?.[1]).filter(Boolean).pop();
+  };
+  try {
+    for (const t of h.app.themes) {
+      const id = t.id.split(':').pop();
+      const tint = Number(own(id, 'tint'));
+      for (const name of ['go', 'purple', 'focus', 'red', 'gold']) {
+        const fill = own(id, name);
+        assert.match(String(fill), /^#[0-9A-F]{6}$/i, `${id} has --duo-ish-${name}`);
+        const mix = `#${[1, 3, 5].map((i) => Math.round(parseInt(fill.slice(i, i + 2), 16) * tint + parseInt(t.vars['--bg-card'].slice(i, i + 2), 16) * (1 - tint)).toString(16).padStart(2, '0')).join('')}`;
+        for (const fg of ['--text-primary', '--text-secondary']) {
+          const ratio = contrast(t.vars[fg], mix);
+          assert.ok(ratio >= 4.5, `${id}: ${fg} on a ${name} event is ${ratio.toFixed(2)}:1`);
+        }
+      }
+    }
+  } finally {
+    await h.close();
+  }
+});
+
 test('the styles stay inside the Duo-ish themes, and the packed fonts are there', () => {
   const css = fs.readFileSync(path.join(ROOT, 'styles', 'duo-ish.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
   for (const [, selector] of css.matchAll(/([^{}]+)\{/g)) assert.match(selector.trim(), /^(:where\()?html\[data-pk-theme\^?="duo-ish:/);

@@ -7,6 +7,16 @@ html[data-pk-theme^="duo-ish:"] {
   --duo-ish-go-lip: #58A700;
   --duo-ish-go-ink: #173300;
   --duo-ish-pick-line: #84D8FF;
+  --duo-ish-focus: #1CB0F6;
+  --duo-ish-good-line: #A5ED6E;
+  --duo-ish-bad-line: #FFB2B2;
+  --duo-ish-gold: #FFC800;
+  --duo-ish-gold-ink: #4A3300;
+  --duo-ish-gold-line: #FFC800;
+  --duo-ish-streak: #B85F00;
+  --duo-ish-purple: #CE82FF;
+  --duo-ish-red: #FF4B4B;
+  --duo-ish-tint: 0.2;
 }
 html[data-pk-theme="duo-ish:dark"] {
   --duo-ish-line: #37464F;
@@ -14,12 +24,28 @@ html[data-pk-theme="duo-ish:dark"] {
   --duo-ish-go-lip: #79B933;
   --duo-ish-go-ink: #131F24;
   --duo-ish-pick-line: #3F85A7;
+  --duo-ish-focus: #49C0F8;
+  --duo-ish-good-line: #5F8428;
+  --duo-ish-bad-line: #945151;
+  --duo-ish-gold: #FFC700;
+  --duo-ish-gold-ink: #131F24;
+  --duo-ish-gold-line: #A5852A;
+  --duo-ish-streak: #FFAB33;
+  --duo-ish-purple: #CE82FF;
+  --duo-ish-red: #EE5555;
+  --duo-ish-tint: 0.24;
 }
 html[data-pk-theme^="duo-ish:"] ::selection { background: color-mix(in srgb, var(--duo-ish-pick-line) 55%, transparent); }
 
-/* Headings are heavy, and small labels are rounded like the rest (numbers that tick stay monospaced). */
+/* One rounded typeface. Its digits are all the same width, so clocks and tables still line up; only code (and Kip's
+   screen, an SVG) stays monospaced. */
+html[data-pk-theme^="duo-ish:"] body { --font-mono: var(--font-sans); }
+html[data-pk-theme^="duo-ish:"] :is(pre, code, samp, svg, .code-block, .doc-preview-pre, .pk-transclude-src) {
+  --font-mono: 'JetBrains Mono', 'SF Mono', ui-monospace, Consolas, monospace;
+}
+/* Headings and small labels are heavy. */
 html[data-pk-theme^="duo-ish:"] :is(h1, h2, h3, .dash-title, .toolbar-title, .section-heading, .pk-nb-title) { font-weight: 800; }
-html[data-pk-theme^="duo-ish:"] :is(.dash-date, .nav-section-label, .field-label, .nav-badge) { font-family: var(--font-sans); font-weight: 800; }
+html[data-pk-theme^="duo-ish:"] :is(.dash-date, .nav-section-label, .field-label, .nav-badge, .pill, .stat-label, .stat-value, .spotlight-countdown-digits, .cal-month-weekday, .cal-day-num, .uni-tt-header > div, .uni-tt-block-code, .pk-pomo-time, .pk-cal-weekdays span) { font-weight: 800; }
 /* Controls PolyKit gives no font would show the system's; :where keeps this weaker than any rule PolyKit does have. */
 :where(html[data-pk-theme^="duo-ish:"]) :where(button, input, select, textarea) { font-family: inherit; }
 
@@ -80,8 +106,222 @@ html[data-pk-theme^="duo-ish:"] .sidebar .nav-btn.active {
   box-shadow: inset 0 0 0 2px var(--duo-ish-pick-line);
 }
 html[data-pk-theme^="duo-ish:"] .sidebar .footer-icon-btn.active { box-shadow: inset 0 0 0 1px var(--duo-ish-pick-line); }
-html[data-pk-theme^="duo-ish:"] .nav-btn.active::before { content: none; }
+html[data-pk-theme^="duo-ish:"] :is(.nav-btn.active, .pk-docs-navlink.is-active)::before { content: none; }
+html[data-pk-theme^="duo-ish:"] .pk-docs-navlink.is-active svg { color: inherit; }
 html[data-pk-theme^="duo-ish:"] .nav-btn.active .nav-icon { color: var(--blue); }
 
 /* Switches turn the bright green. */
 html[data-pk-theme^="duo-ish:"] .toggle-switch:checked { background: var(--duo-ish-go); border-color: var(--duo-ish-go-lip); }
+html[data-pk-theme^="duo-ish:"] .toggle-switch:not(:checked) { background: var(--duo-ish-line); }
+html[data-pk-theme^="duo-ish:"] .toggle-switch:not(:checked)::after { background: #FFFFFF; }
+html[data-pk-theme^="duo-ish:"] .task-check { border-width: 2px; border-radius: 7px; }
+html[data-pk-theme^="duo-ish:"] .task-check:checked { background: var(--duo-ish-go); border-color: var(--duo-ish-go-lip); }
+html[data-pk-theme^="duo-ish:"] .task-check:checked::after { color: var(--duo-ish-go-ink); font-weight: 900; }
+
+/* Page names are capitals, as on a course path. */
+html[data-pk-theme^="duo-ish:"] :is(.sidebar .nav-btn:not(.footer-icon-btn) .nav-label, .pk-study-tabs button) {
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+html[data-pk-theme^="duo-ish:"] .pk-study-tabs button { border-bottom-width: 3px; }
+html[data-pk-theme^="duo-ish:"] .pk-study-tabs button.active { border-bottom-color: var(--duo-ish-focus); color: var(--blue); }
+
+/* Tiles: anything PolyKit draws as a thin grey box is a white (or slate) one with a thick outline and a lip.
+   --duo-ish-edge is the outline's colour. The base rules sit in :where, so PolyKit's own states still win over them. */
+html[data-pk-theme^="duo-ish:"] { --duo-ish-edge: var(--duo-ish-line); }
+:where(html[data-pk-theme^="duo-ish:"]) :is(.task-row, .cal-day-cell, .cal-week-col, .study-deck-item, .pk-row, .pk-cal-day, .quiz-card, .study-mcq-opt, .study-match-row, .study-order-row, .study-dd-chip, .study-exam-hist-card, .imported-ics-row, .instructor-mini-card, .pk-nb-book, .pk-nb-card, .pk-side-create-btn, .account-dock-card, .btn-toolbar-icon, .btn-toolbar-pomo, .btn-toolbar-addon, .study-daily-hero-btn) {
+  border-color: var(--duo-ish-edge);
+  border-radius: 12px;
+  background: var(--bg-card);
+  box-shadow: inset 0 0 0 1px var(--duo-ish-edge), inset 0 -3px 0 var(--duo-ish-edge);
+}
+html[data-pk-theme^="duo-ish:"] :is(.task-row, .cal-day-cell, .cal-week-col, .study-deck-item, .pk-row, .quiz-card, .pk-nb-book, .pk-nb-card):hover {
+  border-color: var(--duo-ish-edge);
+  background: var(--bg-card-subtle);
+}
+/* These need full weight: PolyKit scopes the Study Hub overview's styles, which win a tie. */
+html[data-pk-theme^="duo-ish:"] :is(.pk-ov-course, .pk-ov-deck, .pk-ov-event, .pk-ov-streak, .pk-ov-journal, .pk-study-stats > div) {
+  border: 1px solid var(--duo-ish-edge);
+  border-radius: 12px;
+  background: var(--bg-card);
+  box-shadow: inset 0 0 0 1px var(--duo-ish-edge), inset 0 -3px 0 var(--duo-ish-edge);
+}
+html[data-pk-theme^="duo-ish:"] .pk-ov-event.is-soon { --duo-ish-edge: var(--duo-ish-gold-line); background: var(--amber-soft); }
+html[data-pk-theme^="duo-ish:"] .companion-pulse-tile { box-shadow: inset 0 -3px 0 var(--kip-card-tile-border); }
+html[data-pk-theme^="duo-ish:"] .sidebar .footer-icon-btn:not(.active) { background: var(--bg-card); box-shadow: inset 0 0 0 1px var(--duo-ish-line), inset 0 -3px 0 var(--duo-ish-line); }
+html[data-pk-theme^="duo-ish:"] .app-shell.sidebar-collapsed .account-dock-card { background: transparent; box-shadow: none; }
+
+/* Picked is blue, right is green, wrong is red: the fill, the outline and the lip together. (PolyKit marks some of its
+   right and wrong rows !important.) */
+html[data-pk-theme^="duo-ish:"] :is(.task-row.is-selected, .cal-day-cell.is-selected, .cal-week-col.is-selected, .study-deck-item.active, .study-deck-item.is-combine-checked, .study-mcq-opt.is-selected, .study-dd-chip.is-selected, .study-exam-hist-card.is-active) {
+  --duo-ish-edge: var(--duo-ish-pick-line);
+  border-color: var(--duo-ish-edge);
+  background: var(--bg-active-row);
+  box-shadow: inset 0 0 0 1px var(--duo-ish-edge), inset 0 -3px 0 var(--duo-ish-edge);
+}
+html[data-pk-theme^="duo-ish:"] :is(.study-mcq-opt, .study-order-row, .study-match-row).is-correct {
+  --duo-ish-edge: var(--duo-ish-good-line);
+  border-color: var(--duo-ish-edge) !important;
+  background: var(--green-soft) !important;
+}
+html[data-pk-theme^="duo-ish:"] :is(.study-mcq-opt, .study-order-row, .study-match-row).is-wrong {
+  --duo-ish-edge: var(--duo-ish-bad-line);
+  border-color: var(--duo-ish-edge) !important;
+  background: var(--red-soft) !important;
+}
+html[data-pk-theme^="duo-ish:"] :is(.pk-settings .pk-set-tab.is-active, .pk-docs-navlink.is-active, .segmented button.active, .pk-pomo-presets button[aria-pressed="true"], .master-item.selected, .pk-nb-row.is-selected, .spotlight-item.spotlight-active) {
+  border-color: var(--duo-ish-pick-line);
+  background: var(--bg-active-row);
+  color: var(--blue);
+  box-shadow: inset 0 0 0 1px var(--duo-ish-pick-line);
+}
+/* These three have no border of their own, so the ring is the whole outline. */
+html[data-pk-theme^="duo-ish:"] :is(.pk-settings .pk-set-tab.is-active, .pk-docs-navlink.is-active, .segmented button.active) { box-shadow: inset 0 0 0 2px var(--duo-ish-pick-line); }
+html[data-pk-theme^="duo-ish:"] :is(.pk-settings .pk-set-tab, .pk-pomo-presets button, .segmented button) { border-radius: 10px; font-weight: 700; }
+html[data-pk-theme^="duo-ish:"] .segmented { border-color: var(--duo-ish-line); border-radius: 13px; background: var(--bg-card); box-shadow: inset 0 0 0 1px var(--duo-ish-line); }
+
+/* Two tiles have a colour of their own: the day's review is green, the streak is a warm orange. */
+html[data-pk-theme^="duo-ish:"] .study-daily-hero-btn { --duo-ish-edge: var(--duo-ish-good-line); border-color: var(--duo-ish-edge); background: var(--green-soft); }
+html[data-pk-theme^="duo-ish:"] .pk-ov-streak { --duo-ish-edge: var(--duo-ish-gold-line); border-color: var(--duo-ish-edge); background: var(--amber-soft); }
+html[data-pk-theme^="duo-ish:"] .pk-ov-streak strong { color: var(--duo-ish-streak); font-weight: 900; }
+html[data-pk-theme^="duo-ish:"] .pk-side-create-btn { font-weight: 700; }
+html[data-pk-theme^="duo-ish:"] .pk-side-create-btn.is-primary { --duo-ish-edge: var(--duo-ish-go); border-color: var(--duo-ish-go); background: var(--duo-ish-go); color: var(--duo-ish-go-ink); box-shadow: inset 0 -3px 0 var(--duo-ish-go-lip); }
+html[data-pk-theme^="duo-ish:"] .pk-side-create-btn.is-primary svg { color: inherit; }
+
+/* How well you knew a card: four coloured buttons on lips. */
+html[data-pk-theme^="duo-ish:"] .study-fsrs-rate-btn { border-color: var(--duo-ish-edge); border-radius: 12px; box-shadow: inset 0 0 0 1px var(--duo-ish-edge), inset 0 -3px 0 var(--duo-ish-edge); }
+html[data-pk-theme^="duo-ish:"] .study-fsrs-rate-btn[data-rating="1"] { --duo-ish-edge: var(--duo-ish-bad-line); }
+html[data-pk-theme^="duo-ish:"] .study-fsrs-rate-btn[data-rating="2"] { --duo-ish-edge: var(--duo-ish-gold-line); }
+html[data-pk-theme^="duo-ish:"] .study-fsrs-rate-btn[data-rating="3"] { --duo-ish-edge: var(--duo-ish-good-line); }
+html[data-pk-theme^="duo-ish:"] .study-fsrs-rate-btn[data-rating="4"] { --duo-ish-edge: var(--duo-ish-pick-line); }
+html[data-pk-theme^="duo-ish:"] .study-fsrs-rate-btn.is-suggested { outline: 2px solid var(--duo-ish-focus); outline-offset: 1px; }
+
+/* Panels: the big boxes, on the same outline and lip. */
+html[data-pk-theme^="duo-ish:"] :is(.cal-toolbar, .cal-filter-bar, .settings-group, .quizzes-toolbar, .study-arena-card, .cta-banner) {
+  border-color: var(--duo-ish-line);
+  border-radius: 16px;
+  background: var(--bg-card);
+  box-shadow: inset 0 0 0 1px var(--duo-ish-line), inset 0 -3px 0 var(--duo-ish-line);
+}
+html[data-pk-theme^="duo-ish:"] :is(.pk-ribbon-strip, .uni-timetable-scroll) { border-color: var(--duo-ish-line); border-radius: 14px; background: var(--bg-card); box-shadow: inset 0 0 0 1px var(--duo-ish-line); }
+html[data-pk-theme^="duo-ish:"] .study-flashcard-box { border-width: 2px; border-radius: 16px; background: var(--bg-card); }
+
+/* Fields: a thick outline that turns blue. */
+html[data-pk-theme^="duo-ish:"] :is(.input, .select, .textarea, .pk-set-searchbox) {
+  border-color: var(--duo-ish-line);
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 1px var(--duo-ish-line);
+}
+html[data-pk-theme^="duo-ish:"] :is(.input:focus, .select:focus, .textarea:focus, .pk-set-searchbox:focus-within) {
+  border-color: var(--duo-ish-focus);
+  box-shadow: inset 0 0 0 1px var(--duo-ish-focus);
+}
+
+/* Calendar. Today is a gold coin. Kinds of event have a bright colour each; PolyKit names them by its accent, green,
+   blue, red and AI colours, so those are set again on the event itself. */
+html[data-pk-theme^="duo-ish:"] .cal-day-num { --accent: var(--duo-ish-gold); --accent-on: var(--duo-ish-gold-ink); width: 24px; height: 24px; font-size: 12px; }
+html[data-pk-theme^="duo-ish:"] :is(.cal-day-cell, .pk-cal-day).is-today:not(.is-selected) { --duo-ish-edge: var(--duo-ish-gold-line); border-color: var(--duo-ish-edge); box-shadow: inset 0 0 0 1px var(--duo-ish-edge), inset 0 -3px 0 var(--duo-ish-edge); }
+html[data-pk-theme^="duo-ish:"] .cal-month-weekday { font-size: 11.5px; letter-spacing: 0.05em; }
+html[data-pk-theme^="duo-ish:"] .cal-layer-pill { border-color: var(--duo-ish-line); border-radius: 10px; font-weight: 700; }
+html[data-pk-theme^="duo-ish:"] .cal-layer-pill.active { box-shadow: inset 0 0 0 1px var(--duo-ish-line), inset 0 -2px 0 var(--duo-ish-line); }
+html[data-pk-theme^="duo-ish:"] :is(.cal-event-chip, .cal-inspector-item, .cal-layer-swatch, .pk-cal-event) {
+  --accent: var(--duo-ish-go);
+  --green: var(--duo-ish-purple);
+  --blue: var(--duo-ish-focus);
+  --ai: var(--duo-ish-focus);
+  --red: var(--duo-ish-red);
+}
+/* Course colours too: the bright ones, for fills only. */
+html[data-pk-theme^="duo-ish:"] :is(.pill[style*="border-left"], .pinned-card) {
+  --course-c0: var(--duo-ish-go);
+  --course-c1: var(--duo-ish-focus);
+  --course-c2: var(--duo-ish-red);
+  --course-c3: var(--duo-ish-gold);
+  --course-c4: var(--duo-ish-purple);
+  --course-c5: #FF9600;
+}
+html[data-pk-theme^="duo-ish:"] .cal-layer-swatch { width: 10px; height: 10px; }
+
+/* Events: PolyKit gives them a coloured stripe on the left. Here the stripe's colour fills the whole block and its lip.
+   Both layers take that colour with border-left-color: inherit, which is the only place an event's own colour is set. */
+html[data-pk-theme^="duo-ish:"] :is(.cal-event-chip, .cal-inspector-item, .outlook-event-row, .pinned-card, .class-card, .pk-cal-event, .pill[style*="border-left"]) {
+  --text-tertiary: var(--text-secondary);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-width: 0 !important;
+  background: var(--bg-card);
+  color: var(--text-primary);
+}
+html[data-pk-theme^="duo-ish:"] :is(.cal-event-chip, .cal-inspector-item, .outlook-event-row, .pinned-card, .class-card, .pk-cal-event, .pill[style*="border-left"])::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-left: 3000px solid;
+  border-left-color: inherit;
+  opacity: var(--duo-ish-tint);
+  pointer-events: none;
+}
+html[data-pk-theme^="duo-ish:"] :is(.cal-event-chip, .cal-inspector-item, .outlook-event-row, .pinned-card, .class-card)::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  z-index: -1;
+  height: 3px;
+  border-left: 3000px solid;
+  border-left-color: inherit;
+  opacity: 0.55;
+  pointer-events: none;
+}
+html[data-pk-theme^="duo-ish:"] .cal-event-chip { padding: 3px 7px 5px; border-radius: 8px; font-weight: 700; }
+html[data-pk-theme^="duo-ish:"] :is(.cal-inspector-item, .outlook-event-row, .pinned-card, .class-card) { padding-bottom: 12px; border-radius: 12px; }
+html[data-pk-theme^="duo-ish:"] .pk-cal-event { border-radius: 5px; font-weight: 700; }
+:where(html[data-pk-theme^="duo-ish:"]) .uni-tt-block {
+  border: 0;
+  border-radius: 10px;
+  background: linear-gradient(var(--tt-bg, transparent), var(--tt-bg, transparent)), var(--bg-card);
+  box-shadow: inset 0 -3px 0 color-mix(in srgb, var(--tt-border, var(--accent)) 45%, transparent);
+}
+
+/* Meters are thick and round, with a strip of shine. */
+html[data-pk-theme^="duo-ish:"] :is(.study-progress-track, .pk-ov-bar) { height: 12px; border-radius: 99px; background: var(--duo-ish-line); }
+html[data-pk-theme^="duo-ish:"] :is(.study-progress-fill, .pk-ov-bar span) {
+  background-color: var(--duo-ish-go);
+  background-image: linear-gradient(180deg, transparent 22%, rgba(255, 255, 255, 0.35) 22% 48%, transparent 48%);
+}
+html[data-pk-theme^="duo-ish:"] .pk-ov-bar .is-new { background-color: var(--duo-ish-purple); }
+html[data-pk-theme^="duo-ish:"] .pk-ov-bar .is-learn { background-color: var(--duo-ish-gold); }
+html[data-pk-theme^="duo-ish:"] .pk-ov-stat::before { background: var(--duo-ish-go); }
+html[data-pk-theme^="duo-ish:"] .pk-ov-stat.is-new::before { background: var(--duo-ish-purple); }
+html[data-pk-theme^="duo-ish:"] .pk-ov-stat.is-learn::before { background: var(--duo-ish-gold); }
+html[data-pk-theme^="duo-ish:"] :is(.pk-ov-ring .pk-ov-ring-fill, .pk-pomo-fill) { stroke: var(--duo-ish-go); }
+html[data-pk-theme^="duo-ish:"] .pk-ov-day .pk-ov-day-fill { border-radius: 6px; background: color-mix(in srgb, var(--duo-ish-go) 45%, var(--bg-card)); }
+html[data-pk-theme^="duo-ish:"] .pk-ov-day.is-today .pk-ov-day-fill { background: var(--duo-ish-go); }
+
+/* The note editor names its own typeface. The Arabic one still follows, for Arabic text. */
+html[data-pk-theme^="duo-ish:"] .pk-nb-editor .pk-prose { font-family: 'Duo-ish Nunito', 'Plus Jakarta Sans', var(--font-arabic); }
+
+/* Keys look like keys. */
+html[data-pk-theme^="duo-ish:"] :is(.kbd, .pk-doc-sc kbd, .pk-doc-key kbd) { border: 1px solid var(--duo-ish-line); border-bottom-width: 3px; border-radius: 7px; background: var(--bg-card); font-weight: 700; }
+
+/* Help: the same tiles, and a flat header with no glow. */
+html[data-pk-theme^="duo-ish:"] :is(.pk-doc-card, .pk-doc-map-card, .pk-doc-related-card, .pk-doc-key, .pk-doc-pager-link, .pk-doc-facts > div, .pk-docs-search) {
+  border: 1px solid var(--duo-ish-line);
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 1px var(--duo-ish-line), inset 0 -3px 0 var(--duo-ish-line);
+}
+html[data-pk-theme^="duo-ish:"] :is(.pk-doc-card, .pk-doc-map-card, .pk-doc-related-card, .pk-doc-pager-link):is(:hover, :focus-visible) { --duo-ish-line: var(--duo-ish-pick-line); background: var(--bg-active-row); }
+html[data-pk-theme^="duo-ish:"] .pk-docs-search:focus-within { --duo-ish-line: var(--duo-ish-focus); }
+html[data-pk-theme^="duo-ish:"] .pk-doc-head { box-shadow: inset 0 0 0 2px var(--duo-ish-good-line), inset 0 -4px 0 var(--duo-ish-good-line); }
+html[data-pk-theme^="duo-ish:"] .pk-doc-head::after { content: none; }
+
+/* Theme swatches keep their own fill, so only the outline changes. */
+html[data-pk-theme^="duo-ish:"] .theme-swatch-card { border: 2px solid var(--duo-ish-line); border-bottom-width: 4px; border-radius: 12px; }
+html[data-pk-theme^="duo-ish:"] .theme-swatch-card.active { border-color: var(--duo-ish-focus); box-shadow: none; }
+
+/* Rows and notices inside a panel. The last row PolyKit shows can be followed by a hidden one; its rule would cross the lip. */
+html[data-pk-theme^="duo-ish:"] :is(.pk-summary-row, .study-exam-pacing-banner) { border-width: 2px; border-radius: 12px; }
+html[data-pk-theme^="duo-ish:"] .pk-lms-onboard-banner .pk-summary-row { padding: 0; border: 0; }
+html[data-pk-theme^="duo-ish:"] .settings-row:has(+ .settings-row.hidden:last-child) { border-bottom: 0; }
