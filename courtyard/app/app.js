@@ -114,15 +114,16 @@ PolyKitAddons.register('courtyard', async (api) => {
   const ours = () => (html.getAttribute('data-pk-theme') || '').startsWith('courtyard:');
   const measure = () => {
     const footer = sidebar?.querySelector('.sidebar-footer');
-    const last = [...(sidebar?.querySelectorAll('.sidebar-nav .nav-btn, .sidebar-nav a') || [])].filter((el) => el.offsetParent).pop();
     if (!ours() || !footer) return;
     const box = sidebar.getBoundingClientRect();
-    const free = footer.getBoundingClientRect().top - (last ? last.getBoundingClientRect().bottom : box.top);
-    const tiled = box.bottom - footer.getBoundingClientRect().top + (free > 90 ? free - 44 : 6);
+    const floor = footer.getBoundingClientRect().top;
+    const used = [...sidebar.querySelectorAll('.sidebar-nav > *')].reduce((low, el) => Math.max(low, el.offsetHeight > 1 ? el.getBoundingClientRect().bottom : 0), box.top);
+    const free = floor - used;
+    const tiled = box.bottom - floor + (free > 90 ? free - 44 : 6);
     sidebar.style.setProperty('--cy-tiled', `${Math.round(Math.min(tiled, box.height * 0.62))}px`);
   };
   const sizes = new ResizeObserver(measure);
-  for (const el of [sidebar, sidebar?.querySelector('.sidebar-footer'), document.getElementById('sidebar-pages')]) if (el) sizes.observe(el);
+  for (const el of [sidebar, ...(sidebar?.querySelectorAll('.sidebar-footer, .sidebar-nav > *') || [])]) if (el) sizes.observe(el);
   new MutationObserver(measure).observe(html, { attributes: true, attributeFilter: ['data-pk-theme'] });
   measure();
 });

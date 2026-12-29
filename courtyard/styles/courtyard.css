@@ -62,7 +62,7 @@ html[data-pk-theme^="courtyard:"] .dash-title { font-size: 46px; font-weight: 60
 html[data-pk-theme^="courtyard:"] :is(.toolbar-title, .cal-period-title) { font-family: var(--font-display); font-size: 20px; font-weight: 600; letter-spacing: 0; }
 html[data-pk-theme^="courtyard:"] .brand-name { font-size: 20px; font-weight: 600; letter-spacing: 0; }
 html[data-pk-theme^="courtyard:"] .section-heading { font-family: var(--font-display); font-size: 17px; font-weight: 600; letter-spacing: 0; }
-html[data-pk-theme^="courtyard:"] .spotlight-title { font-family: var(--font-display); font-size: 25px; font-weight: 600; letter-spacing: 0; }
+html[data-pk-theme^="courtyard:"] .spotlight-title { font-family: var(--font-display); font-weight: 600; letter-spacing: 0; }
 html[data-pk-theme^="courtyard:"] .pk-nb-editor .pk-prose { font-family: 'Courtyard Text', 'Plus Jakarta Sans', var(--font-arabic); }
 
 /* The wall: worked plaster, and after dark the lamp's stars on it. */
@@ -161,7 +161,11 @@ html[data-pk-theme="courtyard:lantern"] .spotlight-card:is(*, :has(.spotlight-co
   }
 }
 html[data-pk-theme^="courtyard:"] .spotlight-card > * { position: relative; }
-html[data-pk-theme^="courtyard:"] .spotlight-countdown-digits { background: none; color: var(--hero-accent); font-size: 36px; font-weight: 500; letter-spacing: 0.01em; }
+html[data-pk-theme^="courtyard:"] .spotlight-countdown-digits { background: none; color: var(--hero-accent); font-weight: 500; letter-spacing: 0.01em; }
+@container (min-width: 621px) and (min-height: 171px) {
+  html[data-pk-theme^="courtyard:"] .spotlight-countdown-digits { font-size: 36px; }
+  html[data-pk-theme^="courtyard:"] .spotlight-title { font-size: 25px; }
+}
 html[data-pk-theme="courtyard:lantern"] .spotlight-countdown-digits { text-shadow: 0 0 16px rgba(255, 176, 80, 0.45); }
 
 /* Corners: cut plaster. */

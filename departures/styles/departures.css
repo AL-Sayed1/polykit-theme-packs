@@ -154,7 +154,7 @@ html[data-pk-theme^="departures:"] .sidebar-nav::after {
 html[data-pk-theme^="departures:"] .sidebar-collapsed .sidebar-nav::after { content: none; }
 
 /* Signs: white enamel, a screw in each corner. */
-html[data-pk-theme^="departures:"] :is(.card:not(.dash-companion-card), .stat-card) {
+html[data-pk-theme^="departures:"] :is(.card:not(.dash-companion-card), .stat-card, .settings-group) {
   --dp-in: 5px;
   background-image:
     radial-gradient(circle closest-side, var(--dp-slot) 0 26%, var(--dp-screw) 34% 80%, transparent 100%),
@@ -219,17 +219,20 @@ html[data-pk-theme^="departures:"] .spotlight-countdown-digits {
   background-clip: border-box;
   color: #FFFFFF;
   font-family: var(--dp-mono);
-  font-size: 34px;
   font-weight: 600;
   line-height: 1.3;
   letter-spacing: var(--dp-gap);
   white-space: pre;
+  clip-path: inset(0 calc(var(--dp-gap) / 2) 0 0 round 4px);
 }
 /* The fold runs across the figures too. */
 html[data-pk-theme^="departures:"] .spotlight-countdown-digits { position: relative; }
 html[data-pk-theme^="departures:"] .spotlight-countdown-digits::after { content: ''; position: absolute; inset: calc(50% - 1px) 0 auto; height: 1.5px; background: rgba(10, 12, 15, 0.85); }
-html[data-pk-theme^="departures:"] .spotlight-countdown-label { margin-bottom: 5px; }
-/* Late at night the board is lit: figures made of amber lamps. */
+@container (min-width: 621px) and (min-height: 171px) {
+  html[data-pk-theme^="departures:"] .spotlight-countdown-label { margin-bottom: 5px; }
+  html[data-pk-theme^="departures:"] .spotlight-countdown-digits { font-size: 34px; }
+}
+/* Late at night the board is lit: figures made of amber lamps, where they are big enough to show them. */
 html[data-pk-theme="departures:last-train"] .spotlight-countdown-digits {
   --dp-gap: 3px;
   padding: 0;
@@ -237,12 +240,22 @@ html[data-pk-theme="departures:last-train"] .spotlight-countdown-digits {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  font-size: 40px;
   font-weight: 800;
   line-height: 1.15;
+  clip-path: none;
   filter: drop-shadow(0 0 5px rgba(255, 170, 40, 0.45));
 }
 html[data-pk-theme="departures:last-train"] .spotlight-countdown-digits::after { content: none; }
+@container (min-width: 621px) and (min-height: 171px) {
+  html[data-pk-theme="departures:last-train"] .spotlight-countdown-digits { font-size: 40px; }
+}
+@container (max-width: 620px) {
+  html[data-pk-theme^="departures:"] .spotlight-card::before {
+    -webkit-mask-image: linear-gradient(90deg, transparent 46%, #000 74%);
+    mask-image: linear-gradient(90deg, transparent 46%, #000 74%);
+  }
+  html[data-pk-theme="departures:last-train"] .spotlight-countdown-digits { background: none; color: #FFB52E; }
+}
 
 /* Corners are a sign's: small and even. */
 html[data-pk-theme^="departures:"] :is(.card, .stat-card, .dash-companion-card, .cal-toolbar, .cal-filter-bar, .settings-group, .quizzes-toolbar, .study-arena-card, .cta-banner, .pk-ribbon-strip, .uni-timetable-scroll, .study-flashcard-box, .theme-swatch-card, .pk-summary-row, .study-exam-pacing-banner, .companion-speech-bubble, .pk-doc-head, .modal, .sheet, .spotlight-modal, .pk-menu, .toast, .code-block) { border-radius: 7px; }

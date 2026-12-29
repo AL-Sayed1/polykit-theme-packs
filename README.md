@@ -1,6 +1,6 @@
 # PolyKit theme packs
 
-Four theme addons for [PolyKit](https://github.com/AL-Sayed1/polykit). Each one adds a light and a dark theme to **Settings > Appearance**, next to PolyKit's own. Everything is drawn on your computer: no fonts or pictures are downloaded.
+Seven theme addons for [PolyKit](https://github.com/AL-Sayed1/polykit). Each one adds a light and a dark theme to **Settings > Appearance**, next to PolyKit's own. Everything is drawn on your computer: no fonts or pictures are downloaded.
 
 | Pack | Themes | Extra |
 | --- | --- | --- |
@@ -8,6 +8,9 @@ Four theme addons for [PolyKit](https://github.com/AL-Sayed1/polykit). Each one 
 | **Linen & Sage** | Linen (light), Moss (dark) | Made of cloth: undyed flax and sage book cloth by day, dark green wool by night, with stitched hems and embroidered sage. |
 | **Aurora** | Aurora (dark), Aurora Dawn (light) | The northern lights drift slowly behind frosted-glass panels; the dark theme dims them in Help, Notebooks, Decks and Moodle. Turn the drift off in Settings > Appearance for a still sky; it also holds still when your computer asks for less motion. |
 | **Duo-ish** | Duo-ish Light, Duo-ish Dark | Bright green, thick outlines, rounded letters and chunky buttons that press down. Inspired by Duolingo's look; not made by or connected with Duolingo. |
+| **Departures** | Platform (light), Last Train (dark) | A tiled railway station: the sidebar is a line map, your next class is on the departure board, and classes and tasks are stops on coloured lines. |
+| **Courtyard** | Courtyard (light), Lantern (dark) | White plaster and glazed star tiles by day; the same walls at night, lit through a pierced lantern. |
+| **Chalk & Paper** | Exercise Book (light), Blackboard (dark) | Drawn by hand: squared paper, ballpoint and highlighters by day, a slate board and chalk by night. |
 
 ## Install
 
@@ -30,4 +33,4 @@ Raise `version` in the pack's `addon.json` and push to `main`. The **Addons** wo
 
 ## Licence
 
-GPL-3.0-only, like PolyKit. Duo-ish packs the Nunito font under the SIL Open Font License (`duo-ish/fonts/OFL.txt`).
+GPL-3.0-only, like PolyKit. The fonts packed with some themes are under the SIL Open Font License (each pack's `fonts/OFL.txt`): Alegreya and Alegreya Sans in Linen & Sage, Nunito in Duo-ish, Barlow and Barlow Semi Condensed in Departures, El Messiri and Mada in Courtyard, Shantell Sans and Atkinson Hyperlegible Next in Chalk & Paper.
