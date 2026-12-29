@@ -241,11 +241,11 @@ html[data-pk-theme^="scissors-glue:"] {
   .pk-week-day b { display: grid; place-items: center; min-width: 32px; height: 32px; font-size: 21px; font-weight: 900; line-height: 1; }
   .pk-week-day.is-today b { border-radius: 50%; background: var(--sg-disc); color: var(--sg-disc-ink); box-shadow: 0 1px 2px rgba(40, 30, 50, 0.3); }
   .pk-week-day:hover { background: var(--bg-card); box-shadow: var(--shadow-card); transform: translateY(-2px) rotate(-0.6deg); }
-  .pk-week-day[aria-pressed="true"] { background: var(--sg-pick); color: var(--sg-pick-ink); --text-primary: var(--sg-pick-ink); --text-tertiary: var(--sg-pick-ink); --accent: var(--sg-pick-ink); }
+  .pk-week-day:is([aria-pressed="true"], .is-drop) { background: var(--sg-pick); color: var(--sg-pick-ink); --text-primary: var(--sg-pick-ink); --text-tertiary: var(--sg-pick-ink); --accent: var(--sg-pick-ink); }
   .pk-week-day[aria-pressed="true"].is-today b { background: var(--bg-card); color: inherit; }
   &[data-pk-theme="scissors-glue:moonlight"] .pk-week-day[aria-pressed="true"].is-today b { background: #FFF6DA; }
   .is-dragging-task .pk-week-day { box-shadow: inset 0 0 0 2px var(--sg-line); }
-  .pk-week-day.is-drop, .pk-cp-stage .is-drop { background: color-mix(in srgb, var(--sg-pick) 55%, var(--bg-card)); box-shadow: var(--shadow-card); }
+  .pk-cp-stage .is-drop { background: color-mix(in srgb, var(--sg-pick) 16%, var(--bg-card)); box-shadow: var(--shadow-card), 0 0 0 2px var(--sg-pick); }
 
   /* A list is one sheet, with a line to cut along between two tasks. */
   .pk-task:is(.is-open, .is-selected) { --text-tertiary: var(--text-secondary); }

@@ -297,7 +297,7 @@ html[data-pk-theme^="chalk-paper:"] {
   :is(.pk-chip, button.pk-said):hover { background: none; color: var(--cp-mark-ink); text-decoration: underline; }
   .btn.pk-filter-btn.is-on { border-color: transparent; }
   .pk-filter-count { border-radius: var(--cp-corner); background: var(--cp-mark-ink); color: var(--cp-mark); }
-  &[data-pk-theme="chalk-paper:blackboard"] :is(.pk-chip, .pk-said, .pk-tp-deck, .pk-task, .pk-cp-chip, .pk-cp-cell) { --cp-fill: url('../images/marker.webp'); }
+  &[data-pk-theme="chalk-paper:blackboard"] :is(.pk-chip, .pk-said, .pk-tp-deck, .pk-week-day, .pk-task, .pk-cp-chip, .pk-cp-cell) { --cp-fill: url('../images/marker.webp'); }
   .task-steps-count { border: 1.5px solid var(--border-strong); border-radius: var(--cp-corner); }
   .pk-dot, .pk-task-course i { width: 10px; height: 10px; border-radius: 0; -webkit-mask: var(--cp-fill) 0 0 / 100% 100%; mask: var(--cp-fill) 0 0 / 100% 100%; }
 
