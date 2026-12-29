@@ -355,6 +355,9 @@ html[data-pk-theme^="pixel-town:"] {
   /* The month: tiles with a pixel between them. */
   .pk-cp-heads { font: 400 calc(10 * var(--pt-type))/1.2 var(--font-display); color: var(--text-secondary); }
   .pk-cp-grid { gap: var(--pt-px); margin: 0 var(--pt-px) calc(3 * var(--pt-px)); background: var(--pt-soft); box-shadow: var(--pt-box), 0 calc(2 * var(--pt-px)) 0 0 var(--pt-low); }
+  /* PolyKit counts on 30 pixels for a day's number and the space round it, and shows as many lines as then fit. */
+  .pk-cp-cell { padding: 3px 4px 1px; }
+  .pk-cp-cell .pk-cp-num { height: 21px; }
   .pk-cp-cell.is-on { background: color-mix(in srgb, var(--pt-pick) 20%, var(--bg-card)); box-shadow: inset 0 0 0 var(--pt-px) var(--pt-pick); }
   &[data-pk-theme="pixel-town:rooftop"] .pk-cp-cell.is-on { background: color-mix(in srgb, var(--pt-pick) 7%, var(--bg-card)); }
   .pk-cp-num { font: 400 calc(10 * var(--pt-type))/1 var(--font-display); }
