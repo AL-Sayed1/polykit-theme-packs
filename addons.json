@@ -51,6 +51,15 @@
       ],
       "versions": [
         {
+          "version": "1.0.3",
+          "polykit": "4.4.0",
+          "url": "https://github.com/AL-Sayed1/polykit-theme-packs/releases/download/aurora-v1.0.3/aurora.pkaddon",
+          "sha256": "66a0a5da4fce4f854c0874858c025cd110a9dd0951ada6cec6fb26826fa69ddf",
+          "size": 46672,
+          "date": "2026-12-29",
+          "notes": "- The new cards on Today, like Next Exam and Week Ahead, glow like the rest of the sky.\n- Small words on Today are easier to read."
+        },
+        {
           "version": "1.0.2",
           "polykit": "4.4.0",
           "url": "https://github.com/AL-Sayed1/polykit-theme-packs/releases/download/aurora-v1.0.2/aurora.pkaddon",
@@ -132,6 +141,15 @@
       ],
       "versions": [
         {
+          "version": "1.0.1",
+          "polykit": "4.4.0",
+          "url": "https://github.com/AL-Sayed1/polykit-theme-packs/releases/download/chalk-paper-v1.0.1/chalk-paper.pkaddon",
+          "sha256": "5eae7ccc2ad00d04ffaabdb723d2ad4ae3376b4bfc98c6107bfec711d34b112a",
+          "size": 441999,
+          "date": "2026-12-29",
+          "notes": "- The new cards on Today, like Next Exam and Week Ahead, are drawn by hand: plans are highlighted, today is ringed, and the bar to your exam is shaded in."
+        },
+        {
           "version": "1.0.0",
           "polykit": "4.4.0",
           "url": "https://github.com/AL-Sayed1/polykit-theme-packs/releases/download/chalk-paper-v1.0.0/chalk-paper.pkaddon",
@@ -189,6 +207,15 @@
         }
       ],
       "versions": [
+        {
+          "version": "1.1.2",
+          "polykit": "4.4.0",
+          "url": "https://github.com/AL-Sayed1/polykit-theme-packs/releases/download/duo-ish-v1.1.2/duo-ish.pkaddon",
+          "sha256": "442efde50d55140bcb1ff6ebb373308b12263e6647965b6e2f14550e34fcfe4d",
+          "size": 97880,
+          "date": "2026-12-29",
+          "notes": "- The new cards on Today, like Next Exam and Week Ahead, fit the theme: today is a gold coin, and the days to your exam stand on a gold tile.\n- The small key hints on buttons are easier to read."
+        },
         {
           "version": "1.1.1",
           "polykit": "4.4.0",
@@ -261,6 +288,15 @@
       ],
       "versions": [
         {
+          "version": "1.0.2",
+          "polykit": "4.4.0",
+          "url": "https://github.com/AL-Sayed1/polykit-theme-packs/releases/download/kip-terminal-v1.0.2/kip-terminal.pkaddon",
+          "sha256": "9bb7114a5b22f2f0b48be721a02edb5c3768403a3ac088f7f56cacaab8959f30",
+          "size": 64612,
+          "date": "2026-12-29",
+          "notes": "- The new cards on Today, like Next Exam and Week Ahead, read like the terminal: square tick boxes, a bar made of blocks, and today in brackets."
+        },
+        {
           "version": "1.0.1",
           "polykit": "4.4.0",
           "url": "https://github.com/AL-Sayed1/polykit-theme-packs/releases/download/kip-terminal-v1.0.1/kip-terminal.pkaddon",
@@ -327,6 +363,15 @@
         }
       ],
       "versions": [
+        {
+          "version": "2.1.1",
+          "polykit": "4.4.0",
+          "url": "https://github.com/AL-Sayed1/polykit-theme-packs/releases/download/linen-sage-v2.1.1/linen-sage.pkaddon",
+          "sha256": "25874d2b630513404aeec018116db46fdf2b08e4268ec94749bae92727602235",
+          "size": 529656,
+          "date": "2026-12-29",
+          "notes": "- The new cards on Today, like Next Exam and Week Ahead, are sewn: a woven label counts down to your exam, and today is ringed in thread."
+        },
         {
           "version": "2.1.0",
           "polykit": "4.4.0",
@@ -410,6 +455,15 @@
       ],
       "versions": [
         {
+          "version": "1.0.1",
+          "polykit": "4.4.0",
+          "url": "https://github.com/AL-Sayed1/polykit-theme-packs/releases/download/pixel-town-v1.0.1/pixel-town.pkaddon",
+          "sha256": "fad4312b56dae157f1c3336931b6135e0dcbca22969f543770e8844f5692727a",
+          "size": 125730,
+          "date": "2026-12-29",
+          "notes": "- The \"Bring your courses in\" banner on Today is one box, no longer a box inside a box.\n- The small number cards on Today keep their whole outline.\n- The new cards on Today, like Next Exam and Week Ahead, are drawn in the theme's own pixels, and so is the frame around your next class."
+        },
+        {
           "version": "1.0.0",
           "polykit": "4.4.0",
           "url": "https://github.com/AL-Sayed1/polykit-theme-packs/releases/download/pixel-town-v1.0.0/pixel-town.pkaddon",
@@ -473,6 +527,15 @@
         }
       ],
       "versions": [
+        {
+          "version": "1.0.1",
+          "polykit": "4.4.0",
+          "url": "https://github.com/AL-Sayed1/polykit-theme-packs/releases/download/scissors-glue-v1.0.1/scissors-glue.pkaddon",
+          "sha256": "5766fdf3642f65d0af32cd26331f3ec11dd65dee04c38cae02791fb848c7f00c",
+          "size": 342159,
+          "date": "2026-12-29",
+          "notes": "- The \"Bring your courses in\" banner on Today is one sheet, no longer a sheet on a sheet.\n- The small number cards on Today keep their whole shadow.\n- The new cards on Today, like Next Exam and Week Ahead, are cut from paper: a yellow slip counts down to your exam, and the sun marks today."
+        },
         {
           "version": "1.0.0",
           "polykit": "4.4.0",
