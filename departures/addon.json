@@ -1,0 +1,18 @@
+{
+  "id": "departures",
+  "name": "Departures",
+  "version": "1.0.0",
+  "description": "Your day as a journey. The sidebar is a line map, your next class is on the departure board, and your classes are stops on coloured lines. Platform is a bright tiled station by day; Last Train is the same station late at night, with the board lit up.",
+  "author": "AL-Sayed1",
+  "homepage": "https://github.com/AL-Sayed1/polykit-theme-packs",
+  "logo": "logo.png",
+  "polykit": ">=3.1.0",
+  "renderer": {
+    "scripts": ["app/app.js"],
+    "styles": ["styles/font.css", "styles/departures.css"]
+  },
+  "windows": {
+    "kipPet": { "styles": ["styles/font.css"] },
+    "kipPanel": { "styles": ["styles/font.css"] }
+  }
+}

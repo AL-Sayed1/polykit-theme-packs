@@ -1,0 +1,395 @@
+/* Departures. Applies only while Platform or Last Train is in use. Everything here belongs to a station: glazed tiles on the
+   wall, enamel signs screwed to them, a line map down the side, a flap board for what comes next, and a platform clock. */
+html[data-pk-theme="departures:platform"] {
+  --dp-tiles: url('../images/tiles-day.webp');
+  --dp-network: url('../images/map-day.svg');
+  --dp-screw: #AEB6BF;            /* the screws on a sign, and the slot in each */
+  --dp-slot: #6D7681;
+  --dp-line: #FFD21F;             /* the line on the map */
+  --dp-map: #14213D;
+  --dp-stop: #FFFFFF;             /* the stop you are at, and its ink */
+  --dp-stop-ink: #14213D;
+  --dp-edge: #FFD21F;             /* the platform edge under the toolbar */
+  --dp-edge-dot: rgba(20, 24, 31, 0.34);
+  --dp-flap: #23272E;             /* the board's flaps */
+  --dp-flap-low: #1B1F25;
+  --dp-face: #FFFFFF;             /* the clock */
+  --dp-case: #1C2027;
+  --dp-hand: #C4281C;
+  --dp-class: #0B4DB3;            /* classes and tasks in the calendar */
+  --dp-task: #1B9A59;
+  --dp-tint: 0.13;
+}
+html[data-pk-theme="departures:last-train"] {
+  --dp-tiles: url('../images/tiles-night.webp');
+  --dp-network: url('../images/map-night.svg');
+  --dp-screw: #4A5460;
+  --dp-slot: #20262E;
+  --dp-line: #FFD21F;
+  --dp-map: #0C0F14;
+  --dp-stop: #FFD21F;
+  --dp-stop-ink: #14181F;
+  --dp-edge: #C9A300;
+  --dp-edge-dot: rgba(12, 15, 20, 0.6);
+  --dp-flap: #14171C;
+  --dp-flap-low: #101317;
+  --dp-face: #12161B;
+  --dp-case: #465160;
+  --dp-hand: #FFD21F;
+  --dp-class: #83B4FF;
+  --dp-task: #6CCB93;
+  --dp-tint: 0.17;
+}
+html[data-pk-theme^="departures:"] ::selection { background: color-mix(in srgb, var(--dp-line) 45%, transparent); }
+html[data-pk-theme^="departures:"] :focus-visible { outline-color: var(--accent); }
+
+/* Letters. Barlow is a sign maker's typeface; its even-width figures keep clocks still. Only code, the flap board (and Kip's
+   screen, an SVG) need a monospaced face. */
+html[data-pk-theme^="departures:"] body { --font-mono: var(--font-sans); --dp-mono: 'JetBrains Mono', 'SF Mono', ui-monospace, Consolas, monospace; }
+html[data-pk-theme^="departures:"] :is(pre, code, samp, svg, .code-block, .doc-preview-pre, .pk-transclude-src) { --font-mono: var(--dp-mono); }
+:where(html[data-pk-theme^="departures:"]) :where(button, input, select, textarea) { font-family: inherit; }
+html[data-pk-theme^="departures:"] :is(.mono, .stat-value, .cal-day-num, .pk-pomo-time, .nav-badge, .task-due, .uni-tt-block-meta, td, time) { font-variant-numeric: tabular-nums; }
+html[data-pk-theme^="departures:"] :is(.dash-date, .nav-section-label, .win-platform-badge, .field-label, .stat-label, .spotlight-countdown-label, .cal-month-weekday, .uni-tt-header > div, .pk-cal-weekdays span, .companion-pulse-label) {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+html[data-pk-theme^="departures:"] .dash-date { font-size: 13px; }
+html[data-pk-theme^="departures:"] .dash-title { font-size: 44px; font-weight: 600; letter-spacing: -0.01em; }
+html[data-pk-theme^="departures:"] :is(.toolbar-title, .cal-period-title) { font-family: var(--font-display); font-size: 19px; font-weight: 600; letter-spacing: 0.005em; }
+html[data-pk-theme^="departures:"] .brand-name { font-size: 19px; letter-spacing: 0; }
+html[data-pk-theme^="departures:"] .section-heading { font-family: var(--font-display); font-size: 16px; font-weight: 600; letter-spacing: 0.005em; }
+html[data-pk-theme^="departures:"] .pk-nb-editor .pk-prose { font-family: 'Departures Sans', 'Plus Jakarta Sans', var(--font-arabic); }
+
+/* The wall. */
+html[data-pk-theme^="departures:"] .main-column { background-image: linear-gradient(color-mix(in srgb, var(--bg-app) 30%, transparent) 0 0), var(--dp-tiles); background-size: auto, 384px 288px; }
+html[data-pk-theme^="departures:"] .pk-settings .pk-set-side { padding: 12px; border-radius: 7px; background: var(--bg-card); box-shadow: var(--shadow-card); }
+
+/* The platform edge: a yellow strip of raised dots under the toolbar. */
+html[data-pk-theme^="departures:"] .toolbar { position: relative; border-bottom-color: transparent; }
+html[data-pk-theme^="departures:"] .toolbar::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 6px;
+  background: radial-gradient(circle at 50% 50%, var(--dp-edge-dot) 0 1.1px, transparent 1.7px) 0 0 / 6px 6px, var(--dp-edge);
+  pointer-events: none;
+}
+
+/* The sidebar is the line map. Each page is a stop on one line and the page you are on is the ringed one. It sets PolyKit's
+   own colours again for what sits on it. */
+html[data-pk-theme^="departures:"] .sidebar {
+  --bg-hover: rgba(255, 255, 255, 0.09);
+  --bg-card: rgba(255, 255, 255, 0.06);
+  --bg-card-subtle: rgba(255, 255, 255, 0.06);
+  --bg-elevated: rgba(255, 255, 255, 0.1);
+  --bg-segment: rgba(255, 255, 255, 0.12);
+  --text-primary: #FFFFFF;
+  --text-secondary: #D7DCE6;
+  --text-tertiary: #B1BACA;
+  --accent: var(--dp-line);
+  --accent-soft: rgba(255, 210, 31, 0.16);
+  --accent-on: #14181F;
+  --border-hairline: rgba(255, 255, 255, 0.14);
+  --border-medium: rgba(255, 255, 255, 0.2);
+  --border-strong: rgba(255, 255, 255, 0.28);
+  --shadow-sm: none;
+  border-right: 0;
+  background: var(--dp-map);
+  color: var(--text-primary);
+}
+html[data-pk-theme^="departures:"] .sidebar-pages .nav-btn { min-height: 40px; padding-block: 6px; border-radius: 5px; font-size: 14px; }
+html[data-pk-theme^="departures:"] .sidebar-pages .nav-btn-left { position: relative; z-index: 1; gap: 12px; }
+html[data-pk-theme^="departures:"] .sidebar-pages .nav-icon {
+  width: 28px;
+  height: 28px;
+  border: 2.5px solid var(--dp-line);
+  border-radius: 50%;
+  background: var(--dp-map);
+  color: #FFFFFF;
+}
+html[data-pk-theme^="departures:"] .sidebar-pages .nav-icon svg { width: 14px; height: 14px; }
+/* The line itself: a piece behind each stop, cut short at the first and the last. */
+html[data-pk-theme^="departures:"] .sidebar-pages .nav-btn::after {
+  content: '';
+  position: absolute;
+  top: -1px;
+  bottom: -1px;
+  left: 21px;
+  width: 6px;
+  background: var(--dp-line);
+  pointer-events: none;
+}
+html[data-pk-theme^="departures:"] .sidebar-pages .nav-btn:not(.is-removed, .nav-btn:not(.is-removed) ~ .nav-btn)::after { top: 50%; }
+html[data-pk-theme^="departures:"] .sidebar-pages .nav-btn:not(.is-removed):not(:has(~ .nav-btn:not(.is-removed)))::after { bottom: 50%; }
+html[data-pk-theme^="departures:"] .nav-btn.active::before { content: none; }
+html[data-pk-theme^="departures:"] .sidebar-pages .nav-btn.active { background: transparent; color: #FFFFFF; font-weight: 700; box-shadow: none; }
+html[data-pk-theme^="departures:"] .sidebar-pages .nav-btn.active .nav-icon {
+  background: var(--dp-stop);
+  color: var(--dp-stop-ink);
+  box-shadow: 0 0 0 3px var(--dp-map), 0 0 0 5px #FFFFFF;
+}
+html[data-pk-theme^="departures:"] .sidebar-pages .nav-btn.active .nav-label { padding: 3px 10px; margin-inline-start: 1px; border-radius: 3px; background: #FFFFFF; color: #14213D; }
+html[data-pk-theme="departures:last-train"] .sidebar-pages .nav-btn.active .nav-label { background: var(--dp-line); color: #14181F; }
+html[data-pk-theme="departures:last-train"] .sidebar-pages .nav-btn.active .nav-icon { box-shadow: 0 0 0 3px var(--dp-map), 0 0 0 5px var(--dp-line); }
+html[data-pk-theme^="departures:"] .sidebar .nav-badge { border-radius: 3px; font-weight: 700; }
+html[data-pk-theme^="departures:"] .sidebar .footer-icon-btn.active { background: var(--dp-stop); color: var(--dp-stop-ink); box-shadow: none; }
+html[data-pk-theme^="departures:"] .sidebar .footer-icon-btn.active .nav-icon { color: inherit; }
+html[data-pk-theme^="departures:"] .sidebar-collapsed .sidebar-pages .nav-btn { padding-block: 6px; }
+html[data-pk-theme^="departures:"] .sidebar-collapsed .sidebar-pages .nav-btn::after { left: calc(50% - 3px); }
+html[data-pk-theme^="departures:"] .sidebar-pages.is-arranging .nav-btn::after { content: none; }
+
+/* The rest of the network, in the room the page list leaves. */
+html[data-pk-theme^="departures:"] .sidebar-nav::after {
+  content: '';
+  flex: 1 1 0;
+  min-height: 0;
+  max-height: 320px;
+  margin: auto 0 10px;
+  background: var(--dp-network) left bottom / cover no-repeat;
+  pointer-events: none;
+}
+html[data-pk-theme^="departures:"] .sidebar-collapsed .sidebar-nav::after { content: none; }
+
+/* Signs: white enamel, a screw in each corner. */
+html[data-pk-theme^="departures:"] :is(.card:not(.dash-companion-card), .stat-card) {
+  --dp-in: 5px;
+  background-image:
+    radial-gradient(circle closest-side, var(--dp-slot) 0 26%, var(--dp-screw) 34% 80%, transparent 100%),
+    radial-gradient(circle closest-side, var(--dp-slot) 0 26%, var(--dp-screw) 34% 80%, transparent 100%),
+    radial-gradient(circle closest-side, var(--dp-slot) 0 26%, var(--dp-screw) 34% 80%, transparent 100%),
+    radial-gradient(circle closest-side, var(--dp-slot) 0 26%, var(--dp-screw) 34% 80%, transparent 100%);
+  background-position: left var(--dp-in) top var(--dp-in), right var(--dp-in) top var(--dp-in), left var(--dp-in) bottom var(--dp-in), right var(--dp-in) bottom var(--dp-in);
+  background-size: 6px 6px;
+  background-repeat: no-repeat;
+}
+/* A card's name starts with a line bullet. */
+html[data-pk-theme^="departures:"] .card > .section-heading > span:first-child::before {
+  content: '';
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  margin-inline-end: 8px;
+  border: 3px solid var(--accent);
+  border-radius: 50%;
+  vertical-align: -0.5px;
+  box-sizing: border-box;
+}
+
+/* Up next is the departure board. Behind the class are the board's empty flaps; the countdown has a flap for every figure. */
+html[data-pk-theme^="departures:"] .spotlight-card:is(*, :has(.spotlight-countdown)) {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 0;
+  border-radius: 7px;
+  background: #15181D;
+  box-shadow: inset 0 0 0 1px #0A0C0F, inset 0 0 0 5px #2A2F37, inset 0 0 0 6px #0A0C0F, 0 1px 0 #3B424C, 0 8px 18px -6px rgba(10, 14, 20, 0.55);
+}
+html[data-pk-theme="departures:last-train"] .spotlight-card:is(*, :has(.spotlight-countdown)) { background: #0A0C0F; }
+html[data-pk-theme^="departures:"] .spotlight-card::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, #15181D 0 3px, transparent 3px) 0 0 / 28px 100%,
+    linear-gradient(180deg, #15181D 0 3px, transparent 3px) 0 0 / 100% 40px,
+    linear-gradient(180deg, transparent 0 20.75px, #0D0F13 20.75px 22.25px, transparent 22.25px) 0 0 / 100% 40px,
+    linear-gradient(180deg, transparent 0 21px, var(--dp-flap-low) 21px) 0 0 / 100% 40px,
+    var(--dp-flap);
+  -webkit-mask-image: linear-gradient(90deg, transparent 34%, #000 58%, #000 calc(100% - 340px), transparent calc(100% - 250px));
+  mask-image: linear-gradient(90deg, transparent 34%, #000 58%, #000 calc(100% - 340px), transparent calc(100% - 250px));
+  pointer-events: none;
+}
+html[data-pk-theme="departures:last-train"] .spotlight-card::before { background: radial-gradient(circle at 50% 50%, #242A32 0 1.1px, transparent 1.7px) 0 0 / 5px 5px; }
+html[data-pk-theme^="departures:"] .spotlight-title { font-family: var(--font-display); font-weight: 600; letter-spacing: 0.005em; }
+html[data-pk-theme^="departures:"] .spotlight-card :is(.spotlight-sub, .spotlight-code) { color: var(--hero-accent); font-weight: 500; }
+html[data-pk-theme^="departures:"] .spotlight-card .pill-upcoming { background: var(--hero-accent); color: #14181F; font-weight: 700; }
+html[data-pk-theme^="departures:"] .spotlight-countdown-digits {
+  --dp-gap: 5px;
+  padding: 3px 0 3px calc(var(--dp-gap) / 2);
+  border-radius: 4px;
+  background:
+    linear-gradient(90deg, transparent calc(100% - 3px), #0A0C0F calc(100% - 3px)) 0 0 / calc(1ch + var(--dp-gap)) 100%,
+    linear-gradient(180deg, #3A4049 0 calc(50% - 1px), #0A0C0F calc(50% - 1px) calc(50% + 1px), #2B3038 calc(50% + 1px));
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: #FFFFFF;
+  font-family: var(--dp-mono);
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: var(--dp-gap);
+  white-space: pre;
+}
+/* The fold runs across the figures too. */
+html[data-pk-theme^="departures:"] .spotlight-countdown-digits { position: relative; }
+html[data-pk-theme^="departures:"] .spotlight-countdown-digits::after { content: ''; position: absolute; inset: calc(50% - 1px) 0 auto; height: 1.5px; background: rgba(10, 12, 15, 0.85); }
+html[data-pk-theme^="departures:"] .spotlight-countdown-label { margin-bottom: 5px; }
+/* Late at night the board is lit: figures made of amber lamps. */
+html[data-pk-theme="departures:last-train"] .spotlight-countdown-digits {
+  --dp-gap: 3px;
+  padding: 0;
+  background: radial-gradient(circle at 50% 50%, #FFC04A 0 48%, rgba(255, 170, 40, 0.28) 62%, transparent 74%) 0 0 / 2.6px 2.6px;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 1.15;
+  filter: drop-shadow(0 0 5px rgba(255, 170, 40, 0.45));
+}
+html[data-pk-theme="departures:last-train"] .spotlight-countdown-digits::after { content: none; }
+
+/* Corners are a sign's: small and even. */
+html[data-pk-theme^="departures:"] :is(.card, .stat-card, .dash-companion-card, .cal-toolbar, .cal-filter-bar, .settings-group, .quizzes-toolbar, .study-arena-card, .cta-banner, .pk-ribbon-strip, .uni-timetable-scroll, .study-flashcard-box, .theme-swatch-card, .pk-summary-row, .study-exam-pacing-banner, .companion-speech-bubble, .pk-doc-head, .modal, .sheet, .spotlight-modal, .pk-menu, .toast, .code-block) { border-radius: 7px; }
+html[data-pk-theme^="departures:"] :is(.btn, .input, .select, .textarea, .segmented, .segmented button, [class*="pill"], .cal-inspector-item, .study-type-badge, .study-deck-chip, .cal-sub-chip, .kbd, .task-row, .study-deck-item, .pk-row, .pk-cal-day, .quiz-card, .study-mcq-opt, .study-match-row, .study-order-row, .study-dd-chip, .study-exam-hist-card, .study-fsrs-rate-btn, .imported-ics-row, .instructor-mini-card, .pk-nb-book, .pk-nb-card, .pk-nb-row, .pk-ov-course, .pk-ov-deck, .pk-ov-event, .pk-ov-streak, .pk-ov-journal, .pk-study-stats > div, .pk-side-create-btn, .account-dock-card, .account-avatar, .btn-toolbar-icon, .btn-toolbar-pomo, .btn-toolbar-addon, .study-daily-hero-btn, .companion-pulse-tile, .pk-set-searchbox, .pk-settings .pk-set-tab, .cal-day-cell, .cal-week-col, .master-item, .spotlight-item, .pk-docs-search, .pk-docs-navlink, .pk-doc-card, .pk-doc-map-card, .pk-doc-related-card, .pk-doc-key, .pk-doc-pager-link, .outlook-event-row, .pinned-card, .class-card) { border-radius: 5px; }
+html[data-pk-theme^="departures:"] .btn { font-size: 13px; font-weight: 600; }
+html[data-pk-theme^="departures:"] .btn-primary { font-weight: 700; }
+
+/* What you have picked is on a yellow plate. */
+html[data-pk-theme^="departures:"] :is(.segmented button.active, .pk-pomo-presets button[aria-pressed="true"]) { background: #14181F; color: #FFD21F; font-weight: 600; box-shadow: none; }
+html[data-pk-theme="departures:last-train"] :is(.segmented button.active, .pk-pomo-presets button[aria-pressed="true"]) { background: #FFD21F; color: #14181F; }
+html[data-pk-theme^="departures:"] :is(.pk-set-tab.is-active, .pk-docs-navlink.is-active, .pk-nb-row.is-selected, .master-item.selected, .spotlight-item.spotlight-active, .study-deck-item.active) { background: var(--bg-active-row); color: var(--text-primary); box-shadow: inset 4px 0 0 var(--dp-line); }
+html[data-pk-theme^="departures:"] .pk-docs-navlink.is-active::before { content: none; }
+html[data-pk-theme^="departures:"] .pk-docs-navlink.is-active svg { color: inherit; }
+html[data-pk-theme^="departures:"] .pk-study-tabs button.active { border-bottom: 4px solid var(--dp-line); color: var(--text-primary); }
+html[data-pk-theme^="departures:"] .study-daily-hero-btn { background: var(--bg-active-row); }
+html[data-pk-theme^="departures:"] .pk-doc-head { background: #15181D; box-shadow: inset 0 0 0 1px #0A0C0F, inset 0 0 0 5px #2A2F37, inset 0 0 0 6px #0A0C0F; }
+html[data-pk-theme^="departures:"] .pk-doc-head::after { content: none; }
+html[data-pk-theme^="departures:"] .pk-lms-onboard-banner .pk-summary-row { padding: 0; border: 0; }
+html[data-pk-theme^="departures:"] .settings-row:has(+ .settings-row.hidden:last-child) { border-bottom: 0; }
+
+/* Tasks are stops still to come: a line runs through their rings and a stop you have passed is filled in. */
+html[data-pk-theme^="departures:"] .task-check {
+  width: 20px;
+  height: 20px;
+  border: 4px solid var(--dp-task);
+  border-radius: 50%;
+  background: var(--bg-card);
+}
+html[data-pk-theme^="departures:"] .task-check:checked { background: var(--dp-task); border-color: var(--dp-task); }
+html[data-pk-theme="departures:platform"] .task-check:checked { background: var(--green); border-color: var(--green); }
+html[data-pk-theme^="departures:"] .task-row { position: relative; border-color: transparent; background: transparent; }
+html[data-pk-theme^="departures:"] .task-row:hover { background: var(--bg-hover); }
+html[data-pk-theme^="departures:"] .task-row.is-selected { border-color: var(--accent); background: var(--bg-active-row); }
+html[data-pk-theme^="departures:"] .task-row > .row-flex:first-child { position: relative; z-index: 1; }
+html[data-pk-theme^="departures:"] #tasks-main-list .task-row::before,
+html[data-pk-theme^="departures:"] #dash-todo-list .list-row::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  bottom: -10px;
+  left: 20px;
+  width: 4px;
+  background: var(--dp-task);
+  pointer-events: none;
+}
+html[data-pk-theme^="departures:"] #tasks-main-list .task-row:first-child::before { top: 24px; }
+html[data-pk-theme^="departures:"] #tasks-main-list .task-row:last-child::before { bottom: auto; height: 32px; }
+html[data-pk-theme^="departures:"] #tasks-main-list .task-row:only-child::before { content: none; }
+html[data-pk-theme^="departures:"] #dash-todo-list .list-row { position: relative; }
+html[data-pk-theme^="departures:"] #dash-todo-list .list-row > label { position: relative; z-index: 1; }
+html[data-pk-theme^="departures:"] #dash-todo-list .list-row::before { left: 16px; top: -2px; bottom: -2px; }
+html[data-pk-theme^="departures:"] #dash-todo-list .list-row:first-child::before { top: 50%; }
+html[data-pk-theme^="departures:"] #dash-todo-list .list-row:last-child::before { bottom: 50%; }
+html[data-pk-theme^="departures:"] #dash-todo-list .list-row:only-child::before { content: none; }
+
+/* A class is a stretch of its course's line, with a stop where it begins and one where it ends. */
+html[data-pk-theme^="departures:"] .uni-tt-block {
+  --dp-stopdot: radial-gradient(circle closest-side, var(--bg-card) 0 42%, var(--tt-border, var(--accent)) 50% 92%, transparent 100%);
+  padding-inline: 0;
+  border: 0;
+  border-radius: 5px;
+  background:
+    var(--dp-stopdot) 3px 3px / 12px 12px no-repeat,
+    var(--dp-stopdot) 3px calc(100% - 3px) / 12px 12px no-repeat,
+    linear-gradient(var(--tt-border, var(--accent)), var(--tt-border, var(--accent))) 7px 50% / 4px calc(100% - 18px) no-repeat,
+    linear-gradient(var(--tt-bg, transparent), var(--tt-bg, transparent)),
+    var(--bg-card);
+}
+
+/* The room for the line is on the contents: PolyKit measures the block's inside to decide what fits. */
+html[data-pk-theme^="departures:"] .uni-tt-block > * { margin-inline: 19px 4px; }
+
+/* Calendar. Today is the ringed stop. Tasks are green and classes blue; PolyKit gives both the same green. */
+html[data-pk-theme^="departures:"] :is(.cal-event-chip, .cal-inspector-item, .cal-layer-swatch, .pk-cal-event) { --accent: var(--dp-task); --green: var(--dp-class); --blue: var(--course-c4); --ai: var(--course-c4); }
+html[data-pk-theme^="departures:"] .cal-layer-swatch { width: 10px; height: 10px; border-radius: 50%; }
+html[data-pk-theme^="departures:"] .cal-day-cell { background: var(--bg-card); }
+html[data-pk-theme^="departures:"] .cal-day-cell:hover { background: var(--bg-card-subtle); }
+html[data-pk-theme^="departures:"] :is(.cal-day-cell, .cal-week-col).is-selected { border-color: var(--dp-line); background: var(--bg-active-row); box-shadow: inset 0 3px 0 var(--dp-line); }
+html[data-pk-theme^="departures:"] .cal-day-num { --accent: #14181F; --accent-on: #FFD21F; font-size: 13px; font-weight: 600; }
+html[data-pk-theme="departures:last-train"] .cal-day-num { --accent: #FFD21F; --accent-on: #14181F; }
+html[data-pk-theme^="departures:"] :is(.cal-event-chip, .cal-inspector-item, .outlook-event-row, .pinned-card, .class-card) { position: relative; isolation: isolate; overflow: hidden; background: var(--bg-card); border-left-width: 4px; }
+html[data-pk-theme^="departures:"] :is(.cal-event-chip, .cal-inspector-item, .outlook-event-row, .pinned-card, .class-card)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-left: 3000px solid;
+  border-left-color: inherit;
+  opacity: var(--dp-tint);
+  pointer-events: none;
+}
+html[data-pk-theme^="departures:"] .cal-event-chip { border-radius: 3px; font-family: var(--font-display); font-size: 11.5px; font-weight: 600; }
+
+/* Answers: picked is yellow, right is green, wrong is red. */
+html[data-pk-theme^="departures:"] :is(.study-mcq-opt, .study-dd-chip).is-selected:not(.is-correct, .is-wrong) { border-color: var(--dp-line); background: var(--bg-active-row); box-shadow: inset 4px 0 0 var(--dp-line); }
+
+/* Meters are a line with stops along it. */
+html[data-pk-theme^="departures:"] :is(.study-progress-track, .pk-ov-bar) {
+  position: relative;
+  height: 12px;
+  border-radius: 99px;
+  background: linear-gradient(var(--border-strong), var(--border-strong)) 0 50% / 100% 6px no-repeat;
+  overflow: hidden;
+}
+html[data-pk-theme^="departures:"] :is(.study-progress-fill, .pk-ov-bar span) { border-radius: 0; background-size: 100% 6px; background-position: 0 50%; background-repeat: no-repeat; background-color: transparent; background-image: linear-gradient(var(--dp-fill, var(--accent)), var(--dp-fill, var(--accent))); }
+html[data-pk-theme^="departures:"] .pk-ov-bar { --dp-fill: var(--dp-class); }
+html[data-pk-theme^="departures:"] .pk-ov-bar .is-learn { --dp-fill: var(--course-c5); }
+html[data-pk-theme^="departures:"] .pk-ov-bar .is-due { --dp-fill: var(--dp-task); }
+html[data-pk-theme^="departures:"] .pk-ov-stat.is-new::before { background: var(--dp-class); }
+html[data-pk-theme^="departures:"] .pk-ov-stat.is-learn::before { background: var(--course-c5); }
+html[data-pk-theme^="departures:"] :is(.study-progress-track, .pk-ov-bar)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 6px 6px, var(--bg-card) 0 2.6px, var(--text-secondary) 3.4px 5.4px, transparent 6px) 0 0 / calc((100% - 12px) / 4) 12px repeat-x;
+  pointer-events: none;
+}
+html[data-pk-theme^="departures:"] .pk-ov-day .pk-ov-day-fill { border-radius: 2px; background: color-mix(in srgb, var(--dp-class) 40%, var(--bg-card)); }
+html[data-pk-theme^="departures:"] .pk-ov-day.is-today .pk-ov-day-fill { background: var(--dp-class); }
+html[data-pk-theme^="departures:"] .pk-ov-event { border-inline-start: 4px solid var(--dp-line); }
+
+/* The focus timer is the platform clock: a round face in a dark case, and the time left in red. */
+html[data-pk-theme^="departures:"] .pk-pomo-dial::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: min(100cqw, 100cqh);
+  height: min(100cqw, 100cqh);
+  margin: auto;
+  border: calc(min(100cqw, 100cqh) * 0.032) solid var(--dp-case);
+  border-radius: 50%;
+  box-sizing: border-box;
+  background: var(--dp-face);
+  box-shadow: 0 2px 6px rgba(10, 14, 20, 0.28), inset 0 2px 5px rgba(10, 14, 20, 0.16);
+}
+html[data-pk-theme^="departures:"] .pk-pomo { --pk-pomo-tone: var(--dp-hand); }
+html[data-pk-theme^="departures:"] .pk-pomo:is([data-phase="short_break"], [data-phase="long_break"]) { --pk-pomo-tone: var(--dp-task); }
+html[data-pk-theme^="departures:"] .pk-pomo-phase { color: var(--text-primary); }
+html[data-pk-theme^="departures:"] .pk-pomo-ticks { stroke: var(--text-secondary); }
+html[data-pk-theme^="departures:"] .pk-pomo-ticks.is-major { stroke: var(--text-primary); }
+html[data-pk-theme^="departures:"] .pk-pomo-track { stroke: var(--border-hairline); stroke-width: 5; }
+html[data-pk-theme^="departures:"] .pk-pomo-fill { stroke-width: 5; stroke-linecap: butt; }
+html[data-pk-theme^="departures:"] .pk-pomo-time { font-family: var(--font-display); font-weight: 600; }
+/* The face reaches the edge, so the marks step in from it. */
+html[data-pk-theme^="departures:"] .pk-pomo-dial svg { transform: scale(0.92); }
+
+/* PolyKit lays the soft accent over things that must stay visible: cards in customize mode, selected table cells and an
+   area marked in the PDF reader. */
+html[data-pk-theme^="departures:"] :is(.pk-bento-edit, .pk-sd-b-edit, .pk-rd-area),
+html[data-pk-theme^="departures:"] .selectedCell::after { --accent-soft: color-mix(in srgb, var(--accent) 15%, transparent); }
