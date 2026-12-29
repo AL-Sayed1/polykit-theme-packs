@@ -1,0 +1,1 @@
+- New switch in Settings > Appearance: turn off the sage sprig in the sidebar for a plain one. It shows while Linen or Moss is on.

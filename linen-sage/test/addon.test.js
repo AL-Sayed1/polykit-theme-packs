@@ -91,3 +91,26 @@ test('what PolyKit covers with the soft accent stays visible', () => {
   const [, covers] = /([^{}]*)\{ --accent-soft: color-mix\(in srgb, var\(--accent\) 15%, transparent\); \}/.exec(css);
   for (const part of ['.pk-bento-edit', '.pk-rd-area', '.selectedCell::after']) assert.ok(covers.includes(part), part);
 });
+
+test('the switch in Settings turns the sidebar art off, and shows only with these themes', async () => {
+  const h = await loadAddon(ROOT);
+  try {
+    const { row } = h.app.settingsRows[0];
+    const html = row.ownerDocument.documentElement;
+    const box = row.querySelector('#linen-sage-art');
+    assert.strictEqual(box.checked, true, 'the art is there until it is turned off');
+    assert.ok(row.classList.contains('hidden'), 'another theme is on');
+    html.setAttribute('data-pk-theme', 'linen-sage:linen');
+    h.app.type(box, false);
+    await h.settle();
+    assert.ok(!row.classList.contains('hidden'));
+    assert.ok(html.classList.contains('linen-sage-plain'));
+    html.setAttribute('data-pk-theme', 'aurora:night');
+    h.app.type(box, false);
+    await h.settle();
+    assert.ok(!html.classList.contains('linen-sage-plain'), 'other themes are left alone');
+    assert.ok(CSS.includes('.linen-sage-plain'));
+  } finally {
+    await h.close();
+  }
+});

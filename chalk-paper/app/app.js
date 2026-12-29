@@ -121,4 +121,27 @@ PolyKitAddons.register('chalk-paper', async (api) => {
   make('feTurbulence', { type: 'fractalNoise', baseFrequency: '0.018', numOctaves: '2', seed: '7', result: 'wander' }, filter);
   make('feDisplacementMap', { in: 'SourceGraphic', in2: 'wander', scale: '3.2' }, filter);
   document.body.appendChild(svg);
+
+  // The sidebar's picture can be switched off. The switch is in Settings > Appearance while one of these themes is on.
+  const row = api.settings.addRow({
+    section: 'appearance',
+    title: 'Sidebar art',
+    description: 'The picture in the sidebar of this theme. Turn it off for a plain sidebar.',
+    html: '<input type="checkbox" class="toggle-switch" id="chalk-paper-art" aria-label="Sidebar art">',
+  });
+  const art = row.querySelector('#chalk-paper-art');
+  const sync = () => {
+    const ours = (document.documentElement.getAttribute('data-pk-theme') || '').startsWith('chalk-paper:');
+    const on = api.storage.get('sidebarArt', true) !== false;
+    document.documentElement.classList.toggle('chalk-paper-plain', ours && !on);
+    art.checked = on;
+    // PolyKit gives an addon's rows a card of their own, which goes with the row.
+    for (const el of [row, row.parentElement]) el?.classList.toggle('hidden', !ours);
+  };
+  art.addEventListener('change', () => {
+    api.storage.set('sidebarArt', art.checked);
+    sync();
+  });
+  new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ['data-pk-theme'] });
+  sync();
 });
