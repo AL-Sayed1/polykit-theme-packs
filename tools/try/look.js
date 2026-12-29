@@ -43,6 +43,7 @@ module.exports = async (d, args) => {
     if (await d.js('return document.documentElement.dataset.pkTheme') !== look) throw new Error(`${look} is not on`);
     for (const g of ['tour', 'campus']) if (groups.includes(g)) for (const [page, code] of Object.entries(PAGES[g])) {
       await run(code, `${name} ${page}`); await d.wait(250); await d.shot(`${name}.${page}`);
+      if (groups.includes('contrast')) for (const line of await d.contrast()) console.log('READ', name, page, line);
       if (page === 'spotlight') await run(CLOSE, page);
     }
     if (groups.includes('screens')) {

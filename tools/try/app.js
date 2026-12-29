@@ -18,6 +18,29 @@ const d = {
   js: (code) => windows[0].webContents.executeJavaScript(`(async()=>{${HELP}${code}})()`, true),
   // The page as PolyKit draws it.
   shot: async (name) => { const i = await windows[0].webContents.capturePage(); fs.writeFileSync(path.join(OUT, `${name}.jpg`), i.toJPEG(92)); },
+  // Words that are hard to read: each one's colour against the colour there is most of behind it, under 4.5:1 (3:1 when large).
+  contrast: async () => {
+    const words = await d.js(`const out=[]; const walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+      while(walk.nextNode()){ const n=walk.currentNode,t=n.nodeValue.trim(); if(t.length<2) continue; const e=n.parentElement; if(!e||e.closest('.kip-room,canvas,svg,.dash-companion-card,[aria-hidden="true"],:disabled')) continue;
+        const r=document.createRange(); r.selectNodeContents(n); const b=r.getClientRects()[0]; if(!b||b.width<4||b.height<6||b.top<0||b.left<0||b.bottom>innerHeight||b.right>innerWidth) continue;
+        const at=document.elementFromPoint(b.left+b.width/2,b.top+b.height/2); if(!at||!(e===at||e.contains(at)||at.contains(e))) continue;
+        const s=getComputedStyle(e); let o=1; for(let x=e;x;x=x.parentElement) o*=Number(getComputedStyle(x).opacity); if(o<.3||s.visibility!=='visible') continue;
+        out.push({t:t.slice(0,40),x:b.left,y:b.top,w:b.width,h:b.height,c:s.webkitTextFillColor||s.color,o,size:parseFloat(s.fontSize),bold:Number(s.fontWeight)>=700,k:(e.className?.baseVal??e.className)+' < '+(e.parentElement?.className??'')}); }
+      return {words:out,w:innerWidth}`);
+    const img = await windows[0].webContents.capturePage(), { width, height } = img.getSize(), px = img.toBitmap(), bw = Math.round(Math.sqrt(px.length / 4 * width / height)), k = bw / words.w, poor = [];
+    const lum = (c) => c.map((v) => v / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((a, v, i) => a + v * [0.2126, 0.7152, 0.0722][i], 0);
+    for (const m of words.words) {
+      const seen = new Map();
+      for (let y = Math.max(0, Math.floor((m.y - 1) * k)); y < (m.y + m.h + 1) * k; y++) for (let x = Math.floor((m.x - 2) * k); x < (m.x + m.w + 2) * k; x++) {
+        const i = (y * bw + x) * 4; if (i < 0 || i + 3 >= px.length) continue;
+        const key = `${px[i + 2] & 248},${px[i + 1] & 248},${px[i] & 248}`, was = seen.get(key) || { n: 0, c: [px[i + 2], px[i + 1], px[i]] }; was.n++; seen.set(key, was);
+      }
+      const bg = [...seen.values()].sort((a, b) => b.n - a.n)[0]?.c, [r, g, b, a = 1] = (m.c.match(/[\d.]+/g) || []).map(Number); if (!bg || m.c.startsWith('color(')) continue;
+      const fg = [r, g, b].map((v, i) => v * a * m.o + bg[i] * (1 - a * m.o)), [hi, lo] = [lum(fg), lum(bg)].sort((p, q) => q - p), ratio = (hi + 0.05) / (lo + 0.05);
+      if (ratio < (m.size >= 24 || (m.size >= 18.6 && m.bold) ? 3 : 4.5)) poor.push(`${ratio.toFixed(2)} "${m.t}" rgb(${fg.map(Math.round)}) on rgb(${bg}) [${m.k.slice(0, 80)}]`);
+    }
+    return poor;
+  },
   // The window as the system shows it, with its own buttons and shadow.
   screen: async (name) => {
     const file = path.join(OUT, `${name}.png`), w = windows[0];
