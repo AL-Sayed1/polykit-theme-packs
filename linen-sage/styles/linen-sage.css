@@ -114,6 +114,7 @@ html[data-pk-theme^="linen-sage:"] .sidebar-nav::after {
 }
 html[data-pk-theme="linen-sage:moss"] .sidebar-nav::after { opacity: 0.78; }
 html[data-pk-theme^="linen-sage:"] .sidebar-collapsed .sidebar-nav::after { content: none; }
+html[data-pk-theme^="linen-sage:"].linen-sage-plain .sidebar-nav::after { content: none; }
 
 /* A hem: four rows of running stitch, set in from the edge. Drawn as backgrounds, so contents and scrolling cover it.
    --ls-top is one more picture above the stitches (Up next's garland). */

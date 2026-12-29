@@ -111,6 +111,7 @@ html[data-pk-theme^="chalk-paper:"] .sidebar-nav::after {
   pointer-events: none;
 }
 html[data-pk-theme^="chalk-paper:"] .sidebar-collapsed .sidebar-nav::after { content: none; }
+html[data-pk-theme^="chalk-paper:"].chalk-paper-plain .sidebar-nav::after { content: none; }
 html[data-pk-theme^="chalk-paper:"] .nav-btn { isolation: isolate; font-size: 13.5px; }
 html[data-pk-theme^="chalk-paper:"] .nav-btn.active { background: transparent; color: var(--cp-mark-ink); font-weight: 700; box-shadow: none; --text-tertiary: var(--cp-mark-ink); --ai: var(--cp-mark-ink); }
 html[data-pk-theme^="chalk-paper:"] .nav-btn.active::before { content: ''; position: absolute; inset: 0 -3px; z-index: -1; width: auto; height: auto; border-radius: 0; background: var(--cp-mark); -webkit-mask: var(--cp-fill) 0 0 / 100% 100%; mask: var(--cp-fill) 0 0 / 100% 100%; transform: none; }
