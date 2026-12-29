@@ -1,0 +1,38 @@
+layout true
+kip-terminal-paper.1280 1280x1032
+kip-terminal-paper.900 900x1032
+kip-terminal-phosphor.1280 1280x1032
+kip-terminal-phosphor.900 900x1032
+linen-sage-linen.1280 1280x1032
+READ linen-sage-linen.1280 4.46 "PolyKit" rgb(211,218,195) on rgb(77,100,85) [win-platform-badge < sidebar-top-bar]
+READ linen-sage-linen.1280 4.33 "Student Toolkit" rgb(211,218,195) on rgb(79,102,87) [brand-sub < brand-text]
+READ linen-sage-linen.1280 4.46 "Workspace" rgb(211,218,195) on rgb(77,100,85) [nav-section-label < sidebar-nav]
+linen-sage-linen.900 900x1032
+READ linen-sage-linen.900 4.46 "PolyKit" rgb(211,218,195) on rgb(77,100,85) [win-platform-badge < sidebar-top-bar]
+READ linen-sage-linen.900 4.33 "Student Toolkit" rgb(211,218,195) on rgb(79,102,87) [brand-sub < brand-text]
+READ linen-sage-linen.900 4.46 "Workspace" rgb(211,218,195) on rgb(77,100,85) [nav-section-label < sidebar-nav]
+linen-sage-moss.1280 1280x1032
+linen-sage-moss.900 900x1032
+aurora-dawn.1280 1280x1032
+aurora-dawn.900 900x1032
+aurora-night.1280 1280x1032
+READ aurora-night.1280 4.41 "Tuesday, December 29" rgb(99,242,196) on rgb(60,104,112) [dash-date < ]
+READ aurora-night.1280 1.01 "Good morning" rgb(237,242,255) on rgb(236,241,254) [dash-title < dash-title-row]
+aurora-night.900 900x1032
+READ aurora-night.900 1.00 "Good morning" rgb(237,242,255) on rgb(237,242,255) [dash-title < dash-title-row]
+duo-ish-light.1280 1280x1032
+duo-ish-light.900 900x1032
+duo-ish-dark.1280 1280x1032
+duo-ish-dark.900 900x1032
+chalk-paper-exercise-book.1280 1280x1032
+chalk-paper-exercise-book.900 900x1032
+chalk-paper-blackboard.1280 1280x1032
+chalk-paper-blackboard.900 900x1032
+pixel-town-main-street.1280 1280x1032
+pixel-town-main-street.900 900x1032
+pixel-town-rooftop.1280 1280x1032
+pixel-town-rooftop.900 900x1032
+scissors-glue-morning.1280 1280x1032
+scissors-glue-morning.900 900x1032
+scissors-glue-moonlight.1280 1280x1032
+scissors-glue-moonlight.900 900x1032
