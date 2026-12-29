@@ -20,19 +20,18 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { os: windows-latest, scale: '1', groups: 'screens,small,plain,tour,contrast' }
-          - { os: windows-latest, scale: '1.25', groups: 'screens,campus,contrast,chalk-paper:blackboard,pixel-town:main-street,pixel-town:rooftop,scissors-glue:morning,scissors-glue:moonlight' }
-          - { os: windows-latest, scale: '1.5', groups: 'screens,small' }
-          - { os: macos-latest, groups: 'screens,small,plain,tour,contrast' }
-          - { os: macos-latest, scale: '2', groups: 'small,campus,chalk-paper:exercise-book,pixel-town:main-street,scissors-glue:morning' }
-          - { os: xcode-27, groups: 'screens' } # macOS 27
+          - { os: windows-latest, scale: '1', groups: 'both,contrast' }
+          - { os: windows-latest, scale: '1.25', groups: 'both' }
+          - { os: windows-latest, scale: '1.5', groups: 'small' }
+          - { os: macos-latest, groups: 'both,contrast' }
+          - { os: xcode-27, groups: 'small' } # macOS 27
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with: { path: themes }
       - uses: actions/checkout@v4
-        with: { repository: AL-Sayed1/polykit, ref: v4.4.0, path: polykit }
+        with: { repository: AL-Sayed1/polykit, ref: v4.4.0-better-tasks, path: polykit }
       - uses: actions/checkout@v4
         with: { repository: AL-Sayed1/polykit-moodle-addon, path: moodle }
       - uses: actions/checkout@v4
@@ -65,7 +64,7 @@ jobs:
           if [ "$RUNNER_OS" = macOS ]; then
             h=$(( 10#$(date -u +%H) - 9 )); export TZ="Etc/GMT+$h"; [ $h -lt 0 ] && export TZ="Etc/GMT$h"
           fi
-          node themes/tools/try/launch.js themes/tools/try/look.js pictures
+          node themes/tools/try/launch.js themes/tools/try/tasks.js pictures
       - name: Keep the pictures on their own branch
         if: always()
         shell: bash
