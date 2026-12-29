@@ -108,8 +108,8 @@ PolyKitAddons.register('pixel-town', async (api) => {
     }),
   });
 
-  // Every pixel of the theme is the same size, --pt-px, and that size is a whole number of the screen's own pixels at any
-  // zoom, the way Kip's room is drawn. The focus timer's ring is turned into pixels of that size by a filter.
+  // Every pixel of the pictures is the same size, --pt-px, and that size is a whole number of the screen's own pixels at
+  // any zoom, the way Kip's room is drawn. Icons inside buttons use a smaller one, --pt-dot. The focus timer's ring is turned into pixels of that size by a filter.
   const NS = 'http://www.w3.org/2000/svg';
   const html = document.documentElement;
   const make = (tag, attrs, parent) => {
@@ -125,6 +125,7 @@ PolyKitAddons.register('pixel-town', async (api) => {
     const ratio = window.devicePixelRatio || 1;
     const px = Math.max(1, Math.round(3 * ratio)) / ratio;
     html.style.setProperty('--pt-px', `${px}px`);
+    html.style.setProperty('--pt-dot', `${Math.max(1, Math.round(2 * ratio)) / ratio}px`);
     // Take the colour in the middle of every cell, and grow it until it fills the cell.
     filter.replaceChildren();
     make('feFlood', { x: px / 2 - 0.5 / ratio, y: px / 2 - 0.5 / ratio, width: 1 / ratio, height: 1 / ratio, 'flood-color': '#000' }, filter);

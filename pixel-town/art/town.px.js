@@ -185,7 +185,7 @@ const tower = (x, y, w, c, win, seed) => (cv) => { cv.rect(x, y, w, 140, c); con
 scene("roof", { w: 120, h: 190 },
   layer("sky", rect(0, 0, 120, 190, "A"), grad(0, 0, 120, 132, "ABMNL", "v", 0.5)),
   layer("moon", circ(80, 74, 11, "N"), circ(80, 74, 9, "Y"), circ(77, 71, 2, "C"), circ(83, 77, 2, "C"), px(83, 70, "C"), px(78, 79, "C")),
-  layer("stars", ...[[14, 16], [48, 30], [30, 56], [108, 12], [90, 26]].map(([x, y]) => stamp("_star", x, y)), ...[[6, 40], [24, 32], [40, 10], [50, 48], [58, 70], [104, 62], [112, 34], [76, 8], [20, 66], [62, 52]].map(([x, y]) => px(x, y, "l"))),
+  layer("stars", ...[[14, 16], [93, 40], [22, 54], [108, 12], [90, 26]].map(([x, y]) => stamp("_star", x, y)), ...[[6, 40], [24, 32], [40, 10], [91, 51], [30, 72], [104, 62], [112, 34], [76, 8], [20, 66], [88, 60]].map(([x, y]) => px(x, y, "l"))),
   layer("far", tower(0, 100, 14, "N", "V", 3), tower(12, 88, 13, "N", "V", 5), tower(48, 94, 12, "N", "V", 7), tower(76, 90, 12, "N", "V", 9), tower(100, 92, 20, "N", "V", 11), vline(17, 80, 8, "N")),
   layer("near", tower(24, 104, 16, "O", "r", 21), tower(58, 100, 15, "O", "r", 23), tower(88, 106, 14, "O", "r", 27), tower(110, 100, 10, "O", "r", 29), rect(30, 99, 5, 5, "O"), vline(65, 92, 8, "O"), px(65, 91, "P")),
   layer("back", stamp("_tank", 13, 92), stamp("_hut", 82, 104)),
@@ -225,8 +225,16 @@ sprite("icon_tasks", "wwwww..\nw....ww\nw...ww.\nww.ww.w\nwwww..w\nw.w...w\nwwww
 sprite("icon_calendar", ".w...w.\nwwwwwww\nwwwwwww\nw.....w\nw.w.w.w\nw.....w\nwwwwwww")
 sprite("icon_study", "ww...ww\nw.www.w\nw..w..w\nw..w..w\nw..w..w\nwwwwwww\n...w...")
 sprite("icon_ai", "...w...\n...w...\n..www..\nwwwwwww\n..www..\n...w...\n...w...")
-sprite("icon_settings", ".w.w.w.\nwwwwwww\n.w...w.\nww...ww\n.w...w.\nwwwwwww\n.w.w.w.")
-sprite("icon_help", ".wwww..\nww..ww.\n....ww.\n..www..\n..ww...\n.......\n..ww...")
+sprite("icon_settings", "..w.w..\n.wwwww.\nww...ww\n.w...w.\nww...ww\n.wwwww.\n..w.w..")
+sprite("icon_help", ".wwwww.\nww...ww\n.....ww\n...www.\n...w...\n.......\n...w...")
+sprite("icon_search", ".www...\nw...w..\nw...w..\nw...w..\n.www...\n....ww.\n.....ww")
+sprite("icon_timer", "..www..\n.w...w.\nw..w..w\nw..w..w\nw..ww.w\n.w...w.\n..www..")
+sprite("icon_sync", "..www.w\n.w...ww\nw...www\nw......\nw.....w\n.w...w.\n..www..")
+sprite("icon_sidebar", "wwwwwww\nw.w...w\nw.w.w.w\nw.ww..w\nw.w.w.w\nw.w...w\nwwwwwww")
+sprite("icon_edit", ".....w.\n....www\n...www.\n..www..\n.www...\nwww....\nww.....")
 sprite("tick", ".....w\n....ww\nw..ww.\nwwww..\n.ww...")
 // ---- logo ------------------------------------------------------------------------------------------------------------
-scene("logo", { w: 32, h: 32 }, grad(0, 0, 32, 24, "0123", "v", 0.5), circ(24, 9, 4, "Y"), rect(0, 25, 32, 7, "s"), hline(0, 25, 32, "S"), rect(0, 30, 32, 2, "U"), rect(0, 9, 8, 16, "K"), rect(0, 10, 7, 15, "Z"), rect(1, 13, 4, 4, "Y"), rect(1, 19, 4, 4, "Y"), stamp("_tree", 18, 8, {}), stamp("_kip", 8, 14))
+scene("logo", { w: 32, h: 32 }, grad(0, 0, 32, 26, "0123", "v", 0.5), circ(25, 8, 4, "Y"), rect(0, 26, 32, 6, "s"), hline(0, 26, 32, "S"), rect(0, 30, 32, 2, "U"),
+  // the café behind him
+  rect(2, 5, 19, 21, "k"), rect(3, 6, 17, 20, "d"), rect(1, 4, 21, 2, "W"), hline(1, 6, 21, "k"), rect(5, 8, 4, 5, "k"), rect(6, 9, 2, 3, "x"), rect(14, 8, 4, 5, "k"), rect(15, 9, 2, 3, "x"),
+  stamp("_kip", 11, 14))

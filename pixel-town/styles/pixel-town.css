@@ -2,7 +2,7 @@
    addon's script keeps to a whole number of the screen's own pixels. Corners are cut by one pixel, never rounded. */
 html[data-pk-theme="pixel-town:main-street"] {
   --pt-scene: url('../images/street.png');
-  --pt-halo: #FBCDA0;
+  --pt-sign: rgba(253, 220, 178, 0.88);
   --pt-foot: #7D6456;                  /* what is under the scene */
   --pt-next: url('../images/next_day.png');
   --pt-ground: url('../images/ground_day.png');
@@ -20,7 +20,7 @@ html[data-pk-theme="pixel-town:main-street"] {
 }
 html[data-pk-theme="pixel-town:rooftop"] {
   --pt-scene: url('../images/roof.png');
-  --pt-halo: #14163C;
+  --pt-sign: rgba(20, 22, 60, 0.84);
   --pt-foot: #1B1C46;
   --pt-next: url('../images/next_night.png');
   --pt-ground: url('../images/ground_night.png');
@@ -38,6 +38,7 @@ html[data-pk-theme="pixel-town:rooftop"] {
 }
 html[data-pk-theme^="pixel-town:"] {
   --pt-px: 3px;
+  --pt-dot: 2px;   /* the smaller pixel of the icons inside buttons */
   /* An outline one pixel wide with its corners missing, drawn round the outside. */
   --pt-box: 0 calc(-1 * var(--pt-px)) 0 0 var(--pt-ink), 0 var(--pt-px) 0 0 var(--pt-ink), calc(-1 * var(--pt-px)) 0 0 0 var(--pt-ink), var(--pt-px) 0 0 0 var(--pt-ink);
   /* The same shape for things that would lose an outline drawn outside them: their own border, cut at the corners. */
@@ -46,6 +47,9 @@ html[data-pk-theme^="pixel-town:"] {
 html[data-pk-theme^="pixel-town:"] ::selection { background: color-mix(in srgb, var(--pt-pick) 60%, transparent); }
 html[data-pk-theme^="pixel-town:"] :focus-visible { outline-color: var(--accent); }
 
+/* Nothing in the town is round, except what is drawn inside Kip's own room. */
+html[data-pk-theme^="pixel-town:"] body *:not(.dash-companion-card *) { border-radius: 0 !important; }
+
 /* Letters. Titles and figures are pixels; what you read is Lexend, made to be easy to read. */
 html[data-pk-theme^="pixel-town:"] body { --font-mono: var(--font-sans); }
 html[data-pk-theme^="pixel-town:"] :is(pre, code, samp, svg, .code-block, .doc-preview-pre, .pk-transclude-src) { --font-mono: 'JetBrains Mono', 'SF Mono', ui-monospace, Consolas, monospace; }
@@ -53,6 +57,7 @@ html[data-pk-theme^="pixel-town:"] :is(pre, code, samp, svg, .code-block, .doc-p
 html[data-pk-theme^="pixel-town:"] :is(.mono, .stat-value, .cal-day-num, .pk-pomo-time, .nav-badge, .task-due, .uni-tt-block-meta, .spotlight-countdown-digits, td, time) { font-variant-numeric: tabular-nums; }
 html[data-pk-theme^="pixel-town:"] :is(.win-platform-badge, .field-label, .stat-label, .spotlight-countdown-label, .cal-month-weekday, .uni-tt-header > div, .pk-cal-weekdays span, .companion-pulse-label) { font-size: 12px; font-weight: 500; letter-spacing: 0; text-transform: none; }
 html[data-pk-theme^="pixel-town:"] :is(.dash-title, .toolbar-title, .cal-period-title, .brand-name, .section-heading, .spotlight-title, .stat-value, .pk-pomo-time, .pk-pomo-phase, .pk-ov-ring-text strong, .cal-day-num, .spotlight-countdown-digits, .nav-section-label, .dash-date, .uni-tt-block-code) { font-family: var(--font-display); font-weight: 400; letter-spacing: 0; }
+html[data-pk-theme^="pixel-town:"] :is(h1, h2, h3, h4, .pk-doc-title, .modal-title) { letter-spacing: 0; }
 /* Each size sets the letters' own pixels at one, two or three of a third of --pt-px. */
 html[data-pk-theme^="pixel-town:"] :is(.dash-date, .nav-section-label, .cal-day-num, .uni-tt-block-code) { font-family: 'Town Pixel', var(--font-display); }
 html[data-pk-theme^="pixel-town:"] :is(.dash-date, .nav-section-label) { text-transform: none; }
@@ -67,7 +72,8 @@ html[data-pk-theme^="pixel-town:"] .pk-nb-editor .pk-prose { font-family: 'Town 
 html[data-pk-theme^="pixel-town:"] :is(.nav-btn, .btn, .card, .task-row, .study-deck-item, .input, .select) { letter-spacing: -0.012em; }
 
 /* The page, with clouds (or stars) behind its title. */
-html[data-pk-theme^="pixel-town:"] .main-column { background: var(--pt-title) right 34px top 58px / calc(150 * var(--pt-px)) calc(34 * var(--pt-px)) no-repeat var(--bg-canvas); image-rendering: pixelated; }
+html[data-pk-theme^="pixel-town:"] .main-column { background: var(--bg-canvas); }
+html[data-pk-theme^="pixel-town:"] .main-column:has(#view-dashboard.active) { background: var(--pt-title) right 34px top 58px / calc(150 * var(--pt-px)) calc(34 * var(--pt-px)) no-repeat var(--bg-canvas); image-rendering: pixelated; }
 html[data-pk-theme^="pixel-town:"] .toolbar { border-bottom: var(--pt-px) solid var(--pt-ink); }
 
 /* The sidebar is the view from Kip's window, standing on the street or the roof. */
@@ -79,14 +85,37 @@ html[data-pk-theme^="pixel-town:"] .sidebar {
 html[data-pk-theme="pixel-town:main-street"] .sidebar { --text-primary: #2B1712; --text-secondary: #43281A; --text-tertiary: #55372A; --accent: #A83C1E; --accent-on: #FFFFFF; --bg-hover: rgba(255, 250, 240, 0.42); }
 html[data-pk-theme="pixel-town:rooftop"] .sidebar { --text-secondary: #DCDCF0; --text-tertiary: #BFC2E2; --bg-hover: rgba(143, 149, 214, 0.2); }
 html[data-pk-theme^="pixel-town:"] .nav-btn { font-size: 13.5px; font-weight: 500; border-radius: 0; clip-path: var(--pt-cut); }
-/* The names stand in front of the view, so each has an outline of sky, like a caption in a game. */
-html[data-pk-theme^="pixel-town:"] .sidebar .nav-btn:not(.active) .nav-btn-left { filter: drop-shadow(1px 0 0 var(--pt-halo)) drop-shadow(-1px 0 0 var(--pt-halo)) drop-shadow(0 1px 0 var(--pt-halo)) drop-shadow(0 -1px 0 var(--pt-halo)); }
-html[data-pk-theme^="pixel-town:"] .sidebar .footer-icon-btn .nav-btn-left { filter: none !important; }
+/* The names that come down in front of the houses stand on a sign the colour of the sky. */
+html[data-pk-theme^="pixel-town:"] .sidebar-nav { gap: 0; }
+html[data-pk-theme^="pixel-town:"] .sidebar-nav .nav-btn:not(.active) { clip-path: none; background-image: linear-gradient(transparent calc(100vh - 134 * var(--pt-px)), var(--pt-sign) 0); background-attachment: fixed; }
 html[data-pk-theme^="pixel-town:"] .nav-btn.active { background: var(--pt-pick); box-shadow: inset 0 calc(-1 * var(--pt-px)) 0 0 rgba(120, 60, 0, 0.32), inset 0 var(--pt-px) 0 0 rgba(255, 255, 255, 0.5); color: var(--pt-pick-ink); font-weight: 600; --text-tertiary: var(--pt-pick-ink); --ai: var(--pt-pick-ink); }
 html[data-pk-theme^="pixel-town:"] .nav-btn.active::before { content: none; }
 html[data-pk-theme^="pixel-town:"] .nav-btn.active .nav-icon { color: inherit; }
-html[data-pk-theme^="pixel-town:"] :is(.nav-btn[data-nav="dashboard"], .nav-btn[data-nav="tasks"], .nav-btn[data-nav="calendar"], .nav-btn[data-nav="study"], .nav-btn[data-nav="ide"], .nav-btn[data-nav="settings"], .nav-btn[data-nav="help"]) .nav-icon { width: calc(7 * var(--pt-px)); height: calc(7 * var(--pt-px)); background: currentColor; -webkit-mask: var(--pt-icon) 0 0 / 100% 100%; mask: var(--pt-icon) 0 0 / 100% 100%; image-rendering: pixelated; }
-html[data-pk-theme^="pixel-town:"] :is(.nav-btn[data-nav="dashboard"], .nav-btn[data-nav="tasks"], .nav-btn[data-nav="calendar"], .nav-btn[data-nav="study"], .nav-btn[data-nav="ide"], .nav-btn[data-nav="settings"], .nav-btn[data-nav="help"]) .nav-icon > * { visibility: hidden; }
+/* PolyKit's own icons, drawn again on seven pixels. An addon's page keeps the icon it came with. */
+html[data-pk-theme^="pixel-town:"] :is(.nav-btn[data-nav="dashboard"] .nav-icon svg,
+  .nav-btn[data-nav="tasks"] .nav-icon svg,
+  .nav-btn[data-nav="calendar"] .nav-icon svg,
+  .nav-btn[data-nav="study"] .nav-icon svg,
+  .nav-btn[data-nav="ide"] .nav-icon svg,
+  .nav-btn[data-nav="settings"] .nav-icon svg,
+  .nav-btn[data-nav="help"] .nav-icon svg,
+  #btn-spotlight .toolbar-search-icon,
+  #btn-pomodoro .pomo-logo-svg,
+  #btn-sync-all .sync-icon-svg,
+  #btn-sidebar-toggle svg,
+  #btn-bento-edit svg) { flex: none; width: calc(7 * var(--pt-px)); height: calc(7 * var(--pt-px)); background: currentColor; -webkit-mask: var(--pt-icon) 0 0 / 100% 100%; mask: var(--pt-icon) 0 0 / 100% 100%; image-rendering: pixelated; }
+html[data-pk-theme^="pixel-town:"] :is(.nav-btn[data-nav="dashboard"] .nav-icon svg,
+  .nav-btn[data-nav="tasks"] .nav-icon svg,
+  .nav-btn[data-nav="calendar"] .nav-icon svg,
+  .nav-btn[data-nav="study"] .nav-icon svg,
+  .nav-btn[data-nav="ide"] .nav-icon svg,
+  .nav-btn[data-nav="settings"] .nav-icon svg,
+  .nav-btn[data-nav="help"] .nav-icon svg,
+  #btn-spotlight .toolbar-search-icon,
+  #btn-pomodoro .pomo-logo-svg,
+  #btn-sync-all .sync-icon-svg,
+  #btn-sidebar-toggle svg,
+  #btn-bento-edit svg) > * { visibility: hidden; }
 html[data-pk-theme^="pixel-town:"] .nav-btn[data-nav="dashboard"] { --pt-icon: url('../images/icon_today.png'); }
 html[data-pk-theme^="pixel-town:"] .nav-btn[data-nav="tasks"] { --pt-icon: url('../images/icon_tasks.png'); }
 html[data-pk-theme^="pixel-town:"] .nav-btn[data-nav="calendar"] { --pt-icon: url('../images/icon_calendar.png'); }
@@ -94,12 +123,21 @@ html[data-pk-theme^="pixel-town:"] .nav-btn[data-nav="study"] { --pt-icon: url('
 html[data-pk-theme^="pixel-town:"] .nav-btn[data-nav="ide"] { --pt-icon: url('../images/icon_ai.png'); }
 html[data-pk-theme^="pixel-town:"] .nav-btn[data-nav="settings"] { --pt-icon: url('../images/icon_settings.png'); }
 html[data-pk-theme^="pixel-town:"] .nav-btn[data-nav="help"] { --pt-icon: url('../images/icon_help.png'); }
+html[data-pk-theme^="pixel-town:"] :is(#btn-spotlight .toolbar-search-icon, #btn-pomodoro .pomo-logo-svg, #btn-sync-all .sync-icon-svg, #btn-sidebar-toggle svg, #btn-bento-edit svg) { width: calc(7 * var(--pt-dot)); height: calc(7 * var(--pt-dot)); }
+html[data-pk-theme^="pixel-town:"] #btn-spotlight { --pt-icon: url('../images/icon_search.png'); }
+html[data-pk-theme^="pixel-town:"] #btn-pomodoro { --pt-icon: url('../images/icon_timer.png'); }
+html[data-pk-theme^="pixel-town:"] #btn-sync-all { --pt-icon: url('../images/icon_sync.png'); }
+html[data-pk-theme^="pixel-town:"] #btn-sidebar-toggle { --pt-icon: url('../images/icon_sidebar.png'); }
+html[data-pk-theme^="pixel-town:"] #btn-bento-edit { --pt-icon: url('../images/icon_edit.png'); }
+html[data-pk-theme^="pixel-town:"] .nav-icon { width: calc(7 * var(--pt-px)); height: calc(7 * var(--pt-px)); }
+/* Every other icon keeps its drawing and loses its round ends and soft edges. */
+html[data-pk-theme^="pixel-town:"] svg[stroke-linecap]:not(.katex svg) { shape-rendering: crispEdges; stroke-linecap: square; stroke-linejoin: miter; }
 html[data-pk-theme^="pixel-town:"] .sidebar .nav-badge { border-radius: 0; background: #C04F2E; color: #FFFFFF; font-weight: 600; clip-path: var(--pt-cut); padding-inline: 7px; }
 html[data-pk-theme^="pixel-town:"] .sidebar-footer { border-top: 0; }
 html[data-pk-theme^="pixel-town:"] .sidebar :is(.account-dock-card, .footer-icon-btn) { border: 0; border-radius: 0; background: var(--bg-card); box-shadow: var(--pt-box); clip-path: none; }
 html[data-pk-theme="pixel-town:main-street"] .sidebar :is(.account-dock-card, .footer-icon-btn) { --text-primary: #38231A; --text-secondary: #5C4335; }
 html[data-pk-theme^="pixel-town:"] .sidebar .footer-icon-btn:is(:hover, .active) { background: var(--pt-pick); color: var(--pt-pick-ink); }
-html[data-pk-theme^="pixel-town:"] .sidebar .account-avatar { border: 0; border-radius: 0; background: #58B2BA; color: #0F1130; font-family: var(--font-display); font-weight: 600; clip-path: var(--pt-cut); }
+html[data-pk-theme^="pixel-town:"] .sidebar .account-avatar { border: 0; border-radius: 0; background: #58B2BA; color: #0F1130; font-size: 12px; font-weight: 700; clip-path: var(--pt-cut); }
 html[data-pk-theme^="pixel-town:"] .app-shell.sidebar-collapsed .account-dock-card { background: transparent; box-shadow: none; }
 
 /* Cards, sheets and menus are windows with a one pixel outline. */
@@ -202,11 +240,12 @@ html[data-pk-theme^="pixel-town:"] .pk-pomo:is([data-phase="short_break"], [data
 html[data-pk-theme^="pixel-town:"] .pk-pomo-phase { color: var(--text-primary); }
 html[data-pk-theme^="pixel-town:"] .pk-pomo-dial svg { filter: url(#pixel-town-ring); }
 html[data-pk-theme^="pixel-town:"] .pk-pomo-ticks { stroke: transparent; }
-html[data-pk-theme^="pixel-town:"] .pk-pomo-ticks.is-major { stroke: var(--pt-ink); stroke-width: 5; }
+html[data-pk-theme^="pixel-town:"] .pk-pomo-ticks.is-major { stroke: var(--pt-ink); stroke-width: 4.6; stroke-dasharray: 0 1; stroke-linecap: round; }
 html[data-pk-theme^="pixel-town:"] .pk-pomo-track { stroke: var(--pt-soft); stroke-width: 10; }
 html[data-pk-theme^="pixel-town:"] .pk-pomo-fill { stroke-width: 10; stroke-linecap: butt; }
 html[data-pk-theme^="pixel-town:"] .pk-pomo-time { font-size: calc(18.667 * var(--pt-px)); }
-html[data-pk-theme^="pixel-town:"] .pk-pomo-cycle i { border-radius: 0; }
+html[data-pk-theme^="pixel-town:"] .pk-ov-ring .pk-ov-ring-track { stroke: var(--pt-soft); }
+html[data-pk-theme^="pixel-town:"] .pk-ov-ring svg { filter: url(#pixel-town-ring); }
 
 /* PolyKit lays the soft accent over things that must stay visible: cards in customize mode, selected table cells and an
    area marked in the PDF reader. */
