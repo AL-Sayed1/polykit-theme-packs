@@ -226,6 +226,7 @@ sprite("icon_calendar", ".w...w.\nwwwwwww\nwwwwwww\nw.....w\nw.w.w.w\nw.....w\nw
 sprite("icon_study", "ww...ww\nw.www.w\nw..w..w\nw..w..w\nw..w..w\nwwwwwww\n...w...")
 sprite("icon_ai", "...w...\n...w...\n..www..\nwwwwwww\n..www..\n...w...\n...w...")
 sprite("icon_settings", "..w.w..\n.wwwww.\nww...ww\n.w...w.\nww...ww\n.wwwww.\n..w.w..")
+sprite("icon_addons", ".www...\n.www...\nwwwww..\nwwwwwww\n.wwwwww\nwwwww..\nww.ww..")
 sprite("icon_help", ".wwwww.\nww...ww\n.....ww\n...www.\n...w...\n.......\n...w...")
 sprite("icon_search", ".www...\nw...w..\nw...w..\nw...w..\n.www...\n....ww.\n.....ww")
 sprite("icon_timer", "..www..\n.w...w.\nw..w..w\nw..w..w\nw..ww.w\n.w...w.\n..www..")
