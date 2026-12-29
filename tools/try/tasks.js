@@ -18,7 +18,7 @@ const PAGES = {
   today: "q('[data-cal-mode=\"month\"]').click(); await wait(200); await nav('dashboard'); q('.pk-bento-cell[data-widget=\"timetable\"]').scrollIntoView({block:'start'}); await wait(600);",
 };
 module.exports = async (d, args) => {
-  const looks = args.filter((a) => a.includes(':')), only = args.filter((a) => PAGES[a]);
+  const looks = args.filter((a) => a.includes(':') || a === 'light' || a === 'dark'), only = args.filter((a) => PAGES[a]);
   await d.size(1280, 800);
   for (const look of looks.length ? looks : LOOKS) for (const size of args.includes('small') ? [[1040, 640]] : args.includes('both') ? [[1280, 800], [1040, 640]] : [[1280, 800]]) {
     await d.size(...size);
