@@ -1,6 +1,6 @@
 'use strict';
 const fs = require('node:fs'), path = require('node:path'), { execFileSync } = require('node:child_process');
-const { app, screen } = require('electron');
+const { app, nativeImage, screen } = require('electron');
 const ROOT = process.env.PK_ROOT, OUT = process.env.TRY_OUT;
 const { installFetchRewriter } = require(path.join(ROOT, 'tests/e2e/helpers/fetchRewriter'));
 app.setPath('userData', process.env.POLYKIT_ELECTRON_USER_DATA);
@@ -11,13 +11,14 @@ app.on('browser-window-created', (_, w) => {
   windows.push(w);
   w.webContents.on('console-message', (e) => { if (e.level === 'error') console.log('[page]', String(e.message).slice(0, 300)); });
 });
+const note = console.log; console.log = (...a) => { note(...a); fs.appendFileSync(path.join(OUT, 'log.txt'), `${a.join(' ')}\n`); };
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const HELP = "const wait=(ms)=>new Promise(r=>setTimeout(r,ms));const el=(i)=>document.getElementById(i);const q=(s)=>document.querySelector(s);const nav=async(v)=>{q('[data-nav=\"'+v+'\"]').click();await wait(900)};";
 const d = {
   wait, out: OUT, platform: process.platform,
   js: (code) => windows[0].webContents.executeJavaScript(`(async()=>{${HELP}${code}})()`, true),
   // The page as PolyKit draws it.
-  shot: async (name) => { const i = await windows[0].webContents.capturePage(); fs.writeFileSync(path.join(OUT, `${name}.jpg`), i.toJPEG(92)); },
+  shot: async (name, full = false) => { let i = await windows[0].webContents.capturePage(); if (process.env.TRY_SMALL && !full) i = i.resize({ width: 1100, quality: 'best' }); fs.writeFileSync(path.join(OUT, `${name}.jpg`), i.toJPEG(process.env.TRY_SMALL ? 78 : 92)); },
   // Words that are hard to read: each one's colour against the colour there is most of behind it, under 4.5:1 (3:1 when large).
   contrast: async () => {
     const words = await d.js(`const out=[]; const walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
@@ -47,6 +48,9 @@ const d = {
     w.show(); w.focus(); w.moveTop(); await wait(500);
     if (process.platform === 'darwin') { const b = w.getBounds(); execFileSync('screencapture', ['-x', `-R${b.x},${b.y},${b.width},${b.height}`, file]); }
     else if (process.platform === 'win32') execFileSync('powershell', ['-NoProfile', '-Command', `Add-Type -AssemblyName System.Windows.Forms,System.Drawing; $s=[Windows.Forms.SystemInformation]::VirtualScreen; $b=New-Object Drawing.Bitmap $s.Width,$s.Height; [Drawing.Graphics]::FromImage($b).CopyFromScreen($s.X,$s.Y,0,0,$b.Size); $b.Save('${file}')`]);
+    let i = nativeImage.createFromBuffer(fs.readFileSync(file)); const px = i.getSize();
+    if (process.platform === 'win32') { const b = screen.dipToScreenRect(w, w.getBounds()), x = Math.max(0, b.x), y = Math.max(0, b.y); i = i.crop({ x, y, width: Math.min(b.width, px.width - x), height: Math.min(b.height, px.height - y) }); }
+    fs.rmSync(file); fs.writeFileSync(file.replace(/png$/, 'jpg'), i.toJPEG(84));
   },
   size: async (w, h) => { windows[0].setContentSize(w, h); windows[0].center(); await wait(500); return windows[0].getContentSize(); },
   reload: async () => { const c = windows[0].webContents; await new Promise((r) => { c.once('did-finish-load', r); c.reloadIgnoringCache(); }); await wait(4500); },
