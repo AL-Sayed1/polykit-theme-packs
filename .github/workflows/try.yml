@@ -1,0 +1,73 @@
+name: Try the themes
+
+# Opens PolyKit from its source on Windows and macOS with every theme here, and keeps pictures of its pages.
+# Runs only on this branch: it is never part of a release.
+on:
+  push:
+    branches: [theme-tests]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: try-themes
+  cancel-in-progress: true
+
+jobs:
+  try:
+    name: ${{ matrix.os }}, ${{ matrix.scale || 'its own scale' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-latest, scale: '1', groups: 'screens,small,plain,tour' }
+          - { os: windows-latest, scale: '1.25', groups: 'screens,campus' }
+          - { os: windows-latest, scale: '1.5', groups: 'screens,small' }
+          - { os: macos-latest, groups: 'screens,small,plain,tour' }
+          - { os: macos-latest, scale: '2', groups: 'small,campus' }
+          - { os: xcode-27, groups: 'screens' } # macOS 27
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: themes }
+      - uses: actions/checkout@v4
+        with: { repository: AL-Sayed1/polykit, ref: v4.4.0, path: polykit }
+      - uses: actions/checkout@v4
+        with: { repository: AL-Sayed1/polykit-moodle-addon, path: moodle }
+      - uses: actions/checkout@v4
+        with: { repository: AL-Sayed1/polykit-canvas-addon, ref: v4.4.0, path: canvas }
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: polykit/package-lock.json
+      - run: npm ci
+        working-directory: polykit
+      - name: A bigger screen, and morning on the clock
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          try { Set-DisplayResolution -Width 1920 -Height 1080 -Force } catch { Write-Host $_ }
+          $h = (Get-Date).ToUniversalTime().Hour - 9
+          $zones = @{ 1='Cape Verde Standard Time'; 2='UTC-02'; 3='SA Eastern Standard Time'; 4='SA Western Standard Time'; 5='SA Pacific Standard Time'; 6='Central America Standard Time'; 7='US Mountain Standard Time'; 8='UTC-08'; 9='UTC-09'; 10='Hawaiian Standard Time'; 11='UTC-11' }
+          if ($zones[$h]) { tzutil /s $zones[$h] }
+      - name: Take the pictures
+        shell: bash
+        env:
+          PK_ROOT: ${{ github.workspace }}/polykit
+          ADDONS: ${{ contains(matrix.groups, 'campus') && format('{0}/moodle,{0}/canvas', github.workspace) || '' }}
+          TRY_SCALE: ${{ matrix.scale }}
+          TRY_ARGS: ${{ matrix.groups }}
+        run: |
+          unset ELECTRON_RUN_AS_NODE
+          if [ "$RUNNER_OS" = macOS ]; then
+            h=$(( 10#$(date -u +%H) - 9 )); export TZ="Etc/GMT+$h"; [ $h -lt 0 ] && export TZ="Etc/GMT$h"
+          fi
+          node themes/tools/try/launch.js themes/tools/try/look.js pictures
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.os }}-${{ matrix.scale || 'own' }}
+          path: pictures
+          retention-days: 3
