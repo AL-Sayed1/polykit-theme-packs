@@ -1,0 +1,58 @@
+&^ .dash-date { font-family: var(--font-display); text-transform: none; letter-spacing: 0; }
+&^ :is(.toolbar-title, .brand-name, .section-heading, .spotlight-title, .pk-pomo-time, .pk-pomo-phase, .stat-value, .cal-day-num, .nav-section-label, .nav-btn, .btn, .spotlight-countdown-digits, .spotlight-countdown-label, .uni-tt-block-code) { font-family: var(--font-display); }
+&^ body { --font-mono: var(--font-sans); }
+&^ .nav-section-label, &^ .win-platform-badge, &^ .spotlight-countdown-label { text-transform: none; letter-spacing: 0; }
+&^ .sidebar { border-right: 0; }
+&^ .sidebar-nav::after { content: ''; flex: 1 1 0; min-height: 0; max-height: 340px; pointer-events: none; }
+&^ .sidebar-collapsed .sidebar-nav::after { content: none; }
+&^ .nav-btn { isolation: isolate; }
+&^ .spotlight-card:is(*, :has(.spotlight-countdown)) { position: relative; isolation: isolate; }
+&^ .spotlight-countdown-digits { background: none; color: var(--hero-accent); }
+/* Coloured paper, cut out and layered, each sheet with its own small shadow. */
+&d { --sg-side: url('../images/side-day.webp'); --sg-hero: url('../images/hero-day.webp'); --sg-foot: #22785A; --sg-disc: #FFC83D; --sg-disc-ink: #3A2A00; --sg-ray: #FF9E2C; }
+&n { --sg-side: url('../images/side-night.webp'); --sg-hero: url('../images/hero-night.webp'); --sg-foot: #1A234F; --sg-disc: #FFE9A8; --sg-disc-ink: #2A2340; --sg-ray: #4B4C8F; }
+&^ .dash-date { color: #C2432F; font-size: 18px; font-weight: 400; }
+&n .dash-date { color: var(--accent); }
+&^ .dash-title { font-family: var(--font-display); font-size: 56px; font-weight: 900; letter-spacing: 0; line-height: 1.1; }
+&^ :is(.toolbar-title, .brand-name) { font-size: 23px; font-weight: 900; letter-spacing: 0.005em; }
+&^ .section-heading { font-size: 21px; font-weight: 900; letter-spacing: 0.005em; }
+&^ :is(.nav-btn, .btn, .uni-tt-block-code, .cal-day-num) { font-family: var(--font-sans); }
+&^ .pk-pomo-phase { font-size: 19px; font-weight: 900; }
+&^ .nav-section-label { font-size: 16px; font-weight: 400; }
+&^ .sidebar { background: linear-gradient(var(--sg-foot), var(--sg-foot)) 0 100% / 100% 117px no-repeat, var(--sg-side) left 0 bottom 116px / 100% auto no-repeat, var(--bg-sidebar); box-shadow: 3px 0 9px rgba(40, 30, 60, 0.28); z-index: 2; }
+&d .sidebar { --text-primary: #17324A; --text-secondary: #24435C; --text-tertiary: #345068; --bg-hover: rgba(255,255,255,0.4); --accent: #EE6352; --accent-on: #fff; }
+&^ .sidebar-nav { padding-bottom: 0; }
+&^ .sidebar-nav::after { content: none; }
+&^ .sidebar { padding-inline: 0; padding-bottom: 0; }
+&^ .sidebar > * { margin-inline: 10px; }
+&^ .sidebar .sidebar-footer { margin: 0; padding: 0 10px 12px; border-top: 0; background: var(--sg-foot); }
+&^ .sidebar .sidebar-footer :is(.account-dock-card, .footer-icon-btn) { --text-primary: #fff; --text-secondary: #E6F3EC; --text-tertiary: #D3E8DD; --border-hairline: rgba(255,255,255,0.24); border: 0; background: rgba(255,255,255,0.15); color: #fff; box-shadow: 0 1px 2px rgba(10, 30, 30, 0.25), 0 3px 5px -1px rgba(10, 30, 30, 0.35); }
+&^ .nav-btn { font-weight: 500; font-size: 14px; }
+&^ .nav-btn.active { background: transparent; color: #17324A; font-weight: 700; box-shadow: none; --text-tertiary: #17324A; --ai: #17324A; }
+&n .nav-btn.active { color: #2A1F05; --ai: #2A1F05; }
+&^ .nav-btn.active .nav-icon { color: inherit; }
+&^ .nav-btn.active::before { content: ''; position: absolute; inset: 0; z-index: -1; width: auto; height: auto; border-radius: 9px 7px 10px 6px; background: #FFFFFF; box-shadow: 0 2px 2px rgba(30, 40, 70, 0.16), 0 5px 8px -2px rgba(30, 40, 70, 0.3); clip-path: none; transform: none; }
+&n .nav-btn.active::before { background: #FFD36B; }
+&^ .sidebar .account-avatar { border: 0; border-radius: 50%; background: #FFC83D; color: #3A2A00; }
+&^ :is(.card:not(.dash-companion-card), .stat-card, .settings-group) { border: 0; border-radius: 13px 11px 14px 10px; }
+&^ .dash-companion-card { border: 0; border-radius: 13px; box-shadow: var(--shadow-card); }
+&^ .spotlight-card:is(*, :has(.spotlight-countdown)) { border: 0; border-radius: 13px; background: var(--sg-hero) center bottom / cover; box-shadow: var(--shadow-card); }
+&^ .spotlight-title { font-weight: 900; letter-spacing: 0.005em; }
+&^ .spotlight-countdown-digits { font-weight: 900; letter-spacing: 0.02em; }
+@container (min-width: 621px) and (min-height: 140px) { &^ .spotlight-countdown-digits { font-size: 46px; line-height: 1; } &^ .spotlight-title { font-size: 31px; } &^ .spotlight-countdown-label { font-size: 17px; } }
+&^ :is(.btn:not(.btn-ghost, .btn-pin, .pk-big), .btn-toolbar-icon, .btn-toolbar-pomo, .btn-toolbar-addon, .pk-pomo-presets button) { border: 0; border-radius: 9px 7px 10px 6px; background-color: var(--bg-elevated); font-weight: 600; box-shadow: 0 1px 1px rgba(40, 30, 50, 0.18), 0 3px 5px -1px rgba(40, 30, 50, 0.28); }
+&^ .btn-primary:not(.pk-big) { background-color: var(--accent); }
+&^ .pk-pomo-presets button[aria-pressed="true"] { background: #FFC83D; color: #3A2A00; }
+&^ .pk-pomo { --pk-pomo-tone: #EE6352; }
+/* The timer is the sun by day and the moon by night. */
+&^ .pk-pomo-dial { position: relative; isolation: isolate; }
+&^ .pk-pomo-dial::before { content: ''; position: absolute; z-index: -1; left: 50%; top: 50%; width: min(66cqw, 66cqh, 180px); aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: var(--sg-disc); box-shadow: 0 3px 4px rgba(40, 30, 50, 0.2), 0 9px 14px -3px rgba(40, 30, 50, 0.34); }
+&^ .pk-pomo-ticks { stroke: var(--sg-ray); }
+&^ .pk-pomo-ticks.is-major { stroke: var(--sg-ray); stroke-width: 5; stroke-linecap: round; }
+&^ .pk-pomo-track { stroke: transparent; }
+&^ .pk-pomo-fill { stroke-width: 9; }
+&^ .pk-pomo-time { color: var(--sg-disc-ink); font-weight: 900; font-size: 42px; }
+&^ .uni-tt-block { border: 0; border-radius: 8px 6px 9px 6px; box-shadow: 0 1px 1px rgba(40, 30, 50, 0.16), 0 3px 5px -1px rgba(40, 30, 50, 0.26); }
+&^ :is(.input, .select) { border-radius: 8px 6px 9px 6px; }
+&^ .pk-pomo-phase { color: var(--text-primary); }
+&^ .pk-pomo-ticks { stroke-width: 2.4; }

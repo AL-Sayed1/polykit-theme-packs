@@ -1,0 +1,10 @@
+&^ .dash-date { font-family: var(--font-display); text-transform: none; letter-spacing: 0; }
+&^ :is(.toolbar-title, .brand-name, .section-heading, .spotlight-title, .pk-pomo-time, .pk-pomo-phase, .stat-value, .cal-day-num, .nav-section-label, .nav-btn, .btn, .spotlight-countdown-digits, .spotlight-countdown-label, .uni-tt-block-code) { font-family: var(--font-display); }
+&^ body { --font-mono: var(--font-sans); }
+&^ .nav-section-label, &^ .win-platform-badge, &^ .spotlight-countdown-label { text-transform: none; letter-spacing: 0; }
+&^ .sidebar { border-right: 0; }
+&^ .sidebar-nav::after { content: ''; flex: 1 1 0; min-height: 0; max-height: 340px; pointer-events: none; }
+&^ .sidebar-collapsed .sidebar-nav::after { content: none; }
+&^ .nav-btn { isolation: isolate; }
+&^ .spotlight-card:is(*, :has(.spotlight-countdown)) { position: relative; isolation: isolate; }
+&^ .spotlight-countdown-digits { background: none; color: var(--hero-accent); }

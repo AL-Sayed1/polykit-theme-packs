@@ -1,0 +1,17 @@
+{
+  "id": "scissors-glue",
+  "name": "Scissors & Glue",
+  "version": "0.1.0",
+  "description": "A sketch.",
+  "author": "AL-Sayed1",
+  "polykit": ">=3.1.0",
+  "renderer": {
+    "scripts": [
+      "app/app.js"
+    ],
+    "styles": [
+      "styles/font.css",
+      "styles/scissors-glue.css"
+    ]
+  }
+}
