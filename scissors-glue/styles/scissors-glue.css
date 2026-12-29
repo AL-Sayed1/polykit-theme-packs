@@ -310,6 +310,7 @@ html[data-pk-theme^="scissors-glue:"] {
   .pk-cp-chip:not(.is-task) i { width: 4px; align-self: stretch; height: auto; margin: 0 0 0 -5px; border-radius: 5px 0 0 3px; }
   .is-roomy .pk-cp-chip:not(.is-task) i { margin-block: -2px; }
   :is(.pk-cp-chip, .pk-cp-block).is-task i { width: 11px; height: 11px; border: 2px solid var(--c); background: var(--sg-inside); }
+  .pk-cp-chip.is-plan i { border-style: dashed; }
   :is(.pk-cp-chip, .pk-cp-block).is-task.is-done i { border-color: var(--sg-task); background: var(--sg-task); }
 
   /* The week: classes are slips glued on, and the sun (or the moon) crosses the day. */

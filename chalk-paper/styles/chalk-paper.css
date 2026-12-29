@@ -378,6 +378,7 @@ html[data-pk-theme^="chalk-paper:"] {
   .pk-cp-chip:not(.is-task):hover i { opacity: calc(var(--cp-tint) * 2.3); }
   .pk-cp-chip.is-allday { background: none; }
   :is(.pk-cp-chip, .pk-cp-block).is-task i { width: 11px; height: 11px; border: 1.5px solid var(--c); border-radius: 3px 2px 4px 2px; background: var(--bg-input); }
+  .pk-cp-chip.is-plan i { border-style: dashed; }
   :is(.pk-cp-chip, .pk-cp-block).is-task.is-done i { border-color: var(--cp-line); background: var(--cp-tick) center / 150% no-repeat; }
 
   /* The week. */
