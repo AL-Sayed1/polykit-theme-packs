@@ -84,9 +84,21 @@ test('text is readable on the tinted event blocks (4.5:1)', async () => {
   }
 });
 
+// The selectors that nothing but an @rule is wrapped round: what is nested in another is inside the theme already.
+function outerSelectors(css) {
+  const open = [], found = [];
+  for (const [, text, mark] of css.matchAll(/([^{};]*)([{};])/g)) {
+    if (mark === '}') open.pop();
+    if (mark !== '{') continue;
+    if (!text.trim().startsWith('@') && open.every((o) => o.startsWith('@') && !o.startsWith('@keyframes'))) found.push(text.trim());
+    open.push(text.trim());
+  }
+  return found;
+}
+
 test('the styles stay inside the Duo-ish themes, and the packed fonts are there', () => {
   const css = fs.readFileSync(path.join(ROOT, 'styles', 'duo-ish.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
-  for (const [, selector] of css.matchAll(/([^{}]+)\{/g)) assert.match(selector.trim(), /^(:where\()?html\[data-pk-theme\^?="duo-ish:/);
+  for (const selector of outerSelectors(css)) assert.match(selector, /^(:where\()?html\[data-pk-theme\^?="duo-ish:/);
   const fonts = [...fs.readFileSync(path.join(ROOT, 'styles', 'font.css'), 'utf8').matchAll(/url\('([^']+)'\)/g)].map((m) => m[1]);
   assert.strictEqual(fonts.length, 2);
   for (const f of fonts) assert.strictEqual(fs.readFileSync(path.join(ROOT, 'styles', f)).subarray(0, 4).toString(), 'wOF2');

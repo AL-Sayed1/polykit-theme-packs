@@ -1,3 +1,4 @@
 - The switch that holds the sky still now shows in Settings > Appearance only while Aurora or Aurora Dawn is on.
 - The sky dims behind Canvas too, as it does behind Moodle, and a little behind Tasks, Calendar and Settings.
 - Small labels are darker in Aurora Dawn, so they are easier to read.
+- The new Tasks and Calendar pages of PolyKit 4.4 in glass, with light on today, on the open task and on the time it is now.

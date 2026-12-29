@@ -149,7 +149,15 @@ html[data-pk-theme="linen-sage:linen"] .spotlight-card { --ls-seam: #7F9069; bac
 html[data-pk-theme="linen-sage:moss"] .spotlight-card { --ls-seam: #7F9873; background-color: #34483A; }
 html[data-pk-theme^="linen-sage:"] .spotlight-countdown-digits { background: none; color: var(--hero-accent); }
 @container (min-width: 860px) {
-  html[data-pk-theme^="linen-sage:"] .spotlight-card { --ls-top: var(--ls-garland); --ls-top-at: right 200px top 42%; --ls-top-size: auto min(132px, 84%); }
+  html[data-pk-theme^="linen-sage:"] .spotlight-card { --ls-top: var(--ls-garland); --ls-top-at: right 200px top 42%; --ls-top-size: auto min(120px, 78%); }
+  html[data-pk-theme^="linen-sage:"] .spotlight-main { max-width: calc(100cqw - 556px); }
+}
+/* A long name takes a second line and stays clear of the picture. */
+@container (min-width: 621px) {
+  html[data-pk-theme^="linen-sage:"] .spotlight-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+@container (min-width: 621px) and (min-height: 148px) {
+  html[data-pk-theme^="linen-sage:"] .spotlight-title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal; line-height: 1.15; }
 }
 
 /* Cut edges: nothing is rounder than a trimmed corner. */
@@ -265,6 +273,7 @@ html[data-pk-theme^="linen-sage:"] {
   .is-dragging-task .pk-week-day { outline: 1.5px dashed var(--border-strong); outline-offset: -4px; }
 
   /* A list. */
+  .pk-task:is(.is-open, .is-selected) { --text-tertiary: var(--text-secondary); }
   .pk-task-fold { border-radius: 3px; }
   .pk-task-fold h2 { font: italic 500 19px/1.25 var(--font-display); }
   .pk-task-card { padding: 5px; }

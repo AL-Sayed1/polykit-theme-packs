@@ -1,3 +1,5 @@
 - New switch in Settings > Appearance: turn off the sage sprig in the sidebar for a plain one. It shows while Linen or Moss is on.
 - Course codes in Moodle and Canvas are easier to read in Linen.
 - On a Mac, the window's buttons stay clear of the stitching when the sidebar is narrow.
+- The new Tasks and Calendar pages of PolyKit 4.4 in cloth: the week is a woven ribbon, the month is stitched into days, and today is ringed in madder thread.
+- A long class name no longer runs over the garland in Up next.

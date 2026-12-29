@@ -248,6 +248,7 @@ html[data-pk-theme^="scissors-glue:"] {
   .pk-week-day.is-drop, .pk-cp-stage .is-drop { background: color-mix(in srgb, var(--sg-pick) 55%, var(--bg-card)); box-shadow: var(--shadow-card); }
 
   /* A list is one sheet, with a line to cut along between two tasks. */
+  .pk-task:is(.is-open, .is-selected) { --text-tertiary: var(--text-secondary); }
   .pk-task-fold h2 { font: 900 20px/1.25 var(--font-display); }
   .pk-task-fold small { font-size: 12.5px; }
   .pk-task-card { border-radius: var(--sg-cut-big); }

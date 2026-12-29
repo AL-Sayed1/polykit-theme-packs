@@ -357,6 +357,7 @@ html[data-pk-theme^="duo-ish:"] {
   .is-dragging-task .pk-week-day { --duo-ish-edge: var(--duo-ish-pick-line); }
 
   /* A list. */
+  .pk-task:is(.is-open, .is-selected) { --text-tertiary: var(--text-secondary); }
   .pk-task-fold h2, .pk-cp-agenda h3 { font: 800 16px/1.4 var(--font-sans); }
   .pk-task-section > header .pk-quiet-link { font-weight: 800; }
   .pk-task-card { padding: 2px 2px 4px; border-radius: 16px; }

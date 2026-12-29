@@ -165,7 +165,15 @@ html[data-pk-theme="chalk-paper:exercise-book"] .spotlight-card::after {
   pointer-events: none;
 }
 @container (min-width: 860px) {
-  html[data-pk-theme^="chalk-paper:"] .spotlight-card::before { content: ''; position: absolute; inset: 14px 205px 14px auto; width: min(400px, 36%); background: var(--cp-plane) center / contain no-repeat; pointer-events: none; }
+  html[data-pk-theme^="chalk-paper:"] .spotlight-card::before { content: ''; position: absolute; inset: 14px 205px 14px auto; width: min(400px, 32%); background: var(--cp-plane) center / contain no-repeat; pointer-events: none; }
+  html[data-pk-theme^="chalk-paper:"] .spotlight-main { max-width: calc(100cqw - min(400px, 32cqw) - 244px); }
+}
+/* A long name takes a second line and stays clear of the picture. */
+@container (min-width: 621px) {
+  html[data-pk-theme^="chalk-paper:"] .spotlight-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+@container (min-width: 621px) and (min-height: 148px) {
+  html[data-pk-theme^="chalk-paper:"] .spotlight-title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal; line-height: 1.15; }
 }
 html[data-pk-theme^="chalk-paper:"] .spotlight-countdown-digits { background: none; color: var(--hero-accent); font-family: var(--font-display); font-weight: 700; letter-spacing: -0.01em; }
 @container (min-width: 621px) and (min-height: 140px) {
@@ -305,6 +313,7 @@ html[data-pk-theme^="chalk-paper:"] {
   .is-dragging-task .pk-week-day { box-shadow: inset 0 0 0 1.5px var(--border-strong); }
 
   /* A list. */
+  .pk-task:is(.is-open, .is-selected) { --text-tertiary: var(--text-secondary); }
   .pk-task-fold h2 { font: 700 17px/1.35 var(--font-display); }
   :is(.pk-task-card, .pk-cp-week, .pk-popover, .pk-task-bar) { border: 0; border-radius: 3px; background-color: var(--bg-card); background-image: var(--cp-across), var(--cp-across), var(--cp-down), var(--cp-down); background-position: 0 1px, -170px calc(100% - 1px), 1px 0, calc(100% - 1px) -210px; background-size: 480px 7px, 480px 7px, 7px 480px, 7px 480px; background-repeat: repeat-x, repeat-x, repeat-y, repeat-y; }
   :is(.pk-popover, .pk-task-bar) { background-color: var(--bg-elevated); }

@@ -315,6 +315,7 @@ html[data-pk-theme^="pixel-town:"] {
   .pk-cp-stage .is-drop { background: color-mix(in srgb, var(--pt-pick) 40%, var(--bg-card)); box-shadow: inset 0 0 0 var(--pt-px) var(--pt-ink); }
 
   /* A list is one window, its tasks a line of pixels apart. */
+  .pk-task:is(.is-open, .is-selected) { --text-tertiary: var(--text-secondary); }
   #tasks-main-list { gap: 24px; }
   .pk-task-section > header { margin-bottom: 7px; }
   .pk-task-fold h2 { font: 700 calc(10 * var(--pt-type))/1.2 var(--font-display); }
