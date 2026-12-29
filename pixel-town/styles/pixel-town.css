@@ -367,6 +367,7 @@ html[data-pk-theme^="pixel-town:"] {
   .pk-cp-chip:not(.is-task) i { align-self: stretch; width: var(--pt-px); height: auto; margin-left: -5px; }
   .is-roomy .pk-cp-chip:not(.is-task) i { margin-block: -2px; }
   :is(.pk-cp-chip, .pk-cp-block).is-task i { width: calc(6 * var(--pt-dot)); height: calc(6 * var(--pt-dot)); border: var(--pt-dot) solid var(--c); background: var(--bg-input); }
+  .pk-cp-chip.is-plan i { border-style: dashed; }
   :is(.pk-cp-chip, .pk-cp-block).is-task.is-done i { border-color: var(--pt-task); background: var(--pt-task); }
 
   /* The week. */
