@@ -110,6 +110,7 @@ html[data-pk-theme^="chalk-paper:"] .sidebar-nav::after {
   max-height: 270px;
   margin: auto 0 8px;
   background: var(--cp-cover) center bottom / contain no-repeat;
+  mask: linear-gradient(#000 0 0) 0 -100000% / 100% max(100%, 96px) no-repeat;   /* with less room than this it is gone, not tiny */
   pointer-events: none;
 }
 html[data-pk-theme^="chalk-paper:"] .sidebar-collapsed .sidebar-nav::after { content: none; }
