@@ -1,0 +1,214 @@
+/* Pixel Town. Applies only while Main Street or Rooftop is in use. Everything is drawn with one pixel, --pt-px, which the
+   addon's script keeps to a whole number of the screen's own pixels. Corners are cut by one pixel, never rounded. */
+html[data-pk-theme="pixel-town:main-street"] {
+  --pt-scene: url('../images/street.png');
+  --pt-halo: #FBCDA0;
+  --pt-foot: #7D6456;                  /* what is under the scene */
+  --pt-next: url('../images/next_day.png');
+  --pt-ground: url('../images/ground_day.png');
+  --pt-title: url('../images/title_day.png');
+  --pt-ink: #4A2E22;                   /* outlines */
+  --pt-soft: #D8BD96;                  /* outlines of what is inside a card */
+  --pt-low: rgba(74, 46, 34, 0.2);     /* the side of a button away from the light, and the one towards it */
+  --pt-high: rgba(255, 255, 255, 0.6);
+  --pt-pick: #FFC45C;                  /* what you have picked, and its ink */
+  --pt-pick-ink: #38231A;
+  --pt-class: #58B2BA;                 /* classes and tasks in the calendar */
+  --pt-task: #4F9A63;
+  --pt-tint: 0.24;
+  --pt-timer: #E0693F;
+}
+html[data-pk-theme="pixel-town:rooftop"] {
+  --pt-scene: url('../images/roof.png');
+  --pt-halo: #14163C;
+  --pt-foot: #1B1C46;
+  --pt-next: url('../images/next_night.png');
+  --pt-ground: url('../images/ground_night.png');
+  --pt-title: url('../images/title_night.png');
+  --pt-ink: #5A5FA6;
+  --pt-soft: #3B3F7F;
+  --pt-low: rgba(6, 7, 24, 0.4);
+  --pt-high: rgba(255, 255, 255, 0.2);
+  --pt-pick: #FFC45C;
+  --pt-pick-ink: #2B1712;
+  --pt-class: #7A86E8;
+  --pt-task: #5FB57A;
+  --pt-tint: 0.3;
+  --pt-timer: #FF8470;
+}
+html[data-pk-theme^="pixel-town:"] {
+  --pt-px: 3px;
+  /* An outline one pixel wide with its corners missing, drawn round the outside. */
+  --pt-box: 0 calc(-1 * var(--pt-px)) 0 0 var(--pt-ink), 0 var(--pt-px) 0 0 var(--pt-ink), calc(-1 * var(--pt-px)) 0 0 0 var(--pt-ink), var(--pt-px) 0 0 0 var(--pt-ink);
+  /* The same shape for things that would lose an outline drawn outside them: their own border, cut at the corners. */
+  --pt-cut: polygon(0 var(--pt-px), var(--pt-px) var(--pt-px), var(--pt-px) 0, calc(100% - var(--pt-px)) 0, calc(100% - var(--pt-px)) var(--pt-px), 100% var(--pt-px), 100% calc(100% - var(--pt-px)), calc(100% - var(--pt-px)) calc(100% - var(--pt-px)), calc(100% - var(--pt-px)) 100%, var(--pt-px) 100%, var(--pt-px) calc(100% - var(--pt-px)), 0 calc(100% - var(--pt-px)));
+}
+html[data-pk-theme^="pixel-town:"] ::selection { background: color-mix(in srgb, var(--pt-pick) 60%, transparent); }
+html[data-pk-theme^="pixel-town:"] :focus-visible { outline-color: var(--accent); }
+
+/* Letters. Titles and figures are pixels; what you read is Lexend, made to be easy to read. */
+html[data-pk-theme^="pixel-town:"] body { --font-mono: var(--font-sans); }
+html[data-pk-theme^="pixel-town:"] :is(pre, code, samp, svg, .code-block, .doc-preview-pre, .pk-transclude-src) { --font-mono: 'JetBrains Mono', 'SF Mono', ui-monospace, Consolas, monospace; }
+:where(html[data-pk-theme^="pixel-town:"]) :where(button, input, select, textarea) { font-family: inherit; }
+html[data-pk-theme^="pixel-town:"] :is(.mono, .stat-value, .cal-day-num, .pk-pomo-time, .nav-badge, .task-due, .uni-tt-block-meta, .spotlight-countdown-digits, td, time) { font-variant-numeric: tabular-nums; }
+html[data-pk-theme^="pixel-town:"] :is(.win-platform-badge, .field-label, .stat-label, .spotlight-countdown-label, .cal-month-weekday, .uni-tt-header > div, .pk-cal-weekdays span, .companion-pulse-label) { font-size: 12px; font-weight: 500; letter-spacing: 0; text-transform: none; }
+html[data-pk-theme^="pixel-town:"] :is(.dash-title, .toolbar-title, .cal-period-title, .brand-name, .section-heading, .spotlight-title, .stat-value, .pk-pomo-time, .pk-pomo-phase, .pk-ov-ring-text strong, .cal-day-num, .spotlight-countdown-digits, .nav-section-label, .dash-date, .uni-tt-block-code) { font-family: var(--font-display); font-weight: 400; letter-spacing: 0; }
+/* Each size sets the letters' own pixels at one, two or three of a third of --pt-px. */
+html[data-pk-theme^="pixel-town:"] :is(.dash-date, .nav-section-label, .cal-day-num, .uni-tt-block-code) { font-family: 'Town Pixel', var(--font-display); }
+html[data-pk-theme^="pixel-town:"] :is(.dash-date, .nav-section-label) { text-transform: none; }
+html[data-pk-theme^="pixel-town:"] .dash-date { color: var(--red-fg); font-size: calc(6.222 * var(--pt-px)); }
+html[data-pk-theme="pixel-town:rooftop"] .dash-date { color: var(--accent); }
+html[data-pk-theme^="pixel-town:"] .dash-title { font-family: 'Town Pixel', var(--font-display); font-size: calc(18.667 * var(--pt-px)); line-height: 1; }
+html[data-pk-theme^="pixel-town:"] :is(.toolbar-title, .cal-period-title, .brand-name, .section-heading, .pk-pomo-phase, .stat-value) { font-size: calc(9 * var(--pt-px)); line-height: 1.1; }
+html[data-pk-theme^="pixel-town:"] .section-heading { font-size: calc(9 * var(--pt-px)); }
+html[data-pk-theme^="pixel-town:"] .nav-section-label { font-size: calc(6.222 * var(--pt-px)); }
+html[data-pk-theme^="pixel-town:"] :is(.pk-pomo-time, .spotlight-countdown-digits) { font-family: 'Town Clock', 'Town Pixel', var(--font-display); }
+html[data-pk-theme^="pixel-town:"] .pk-nb-editor .pk-prose { font-family: 'Town Text', 'Plus Jakarta Sans', var(--font-arabic); }
+html[data-pk-theme^="pixel-town:"] :is(.nav-btn, .btn, .card, .task-row, .study-deck-item, .input, .select) { letter-spacing: -0.012em; }
+
+/* The page, with clouds (or stars) behind its title. */
+html[data-pk-theme^="pixel-town:"] .main-column { background: var(--pt-title) right 34px top 58px / calc(150 * var(--pt-px)) calc(34 * var(--pt-px)) no-repeat var(--bg-canvas); image-rendering: pixelated; }
+html[data-pk-theme^="pixel-town:"] .toolbar { border-bottom: var(--pt-px) solid var(--pt-ink); }
+
+/* The sidebar is the view from Kip's window, standing on the street or the roof. */
+html[data-pk-theme^="pixel-town:"] .sidebar {
+  border-right: var(--pt-px) solid var(--pt-ink);
+  background: var(--pt-scene) center bottom calc(9 * var(--pt-px)) / calc(120 * var(--pt-px)) calc(190 * var(--pt-px)) no-repeat, linear-gradient(transparent calc(100% - 12 * var(--pt-px)), var(--pt-foot) calc(100% - 12 * var(--pt-px))), var(--bg-sidebar);
+  image-rendering: pixelated;
+}
+html[data-pk-theme="pixel-town:main-street"] .sidebar { --text-primary: #2B1712; --text-secondary: #43281A; --text-tertiary: #55372A; --accent: #A83C1E; --accent-on: #FFFFFF; --bg-hover: rgba(255, 250, 240, 0.42); }
+html[data-pk-theme="pixel-town:rooftop"] .sidebar { --text-secondary: #DCDCF0; --text-tertiary: #BFC2E2; --bg-hover: rgba(143, 149, 214, 0.2); }
+html[data-pk-theme^="pixel-town:"] .nav-btn { font-size: 13.5px; font-weight: 500; border-radius: 0; clip-path: var(--pt-cut); }
+/* The names stand in front of the view, so each has an outline of sky, like a caption in a game. */
+html[data-pk-theme^="pixel-town:"] .sidebar .nav-btn:not(.active) .nav-btn-left { filter: drop-shadow(1px 0 0 var(--pt-halo)) drop-shadow(-1px 0 0 var(--pt-halo)) drop-shadow(0 1px 0 var(--pt-halo)) drop-shadow(0 -1px 0 var(--pt-halo)); }
+html[data-pk-theme^="pixel-town:"] .sidebar .footer-icon-btn .nav-btn-left { filter: none !important; }
+html[data-pk-theme^="pixel-town:"] .nav-btn.active { background: var(--pt-pick); box-shadow: inset 0 calc(-1 * var(--pt-px)) 0 0 rgba(120, 60, 0, 0.32), inset 0 var(--pt-px) 0 0 rgba(255, 255, 255, 0.5); color: var(--pt-pick-ink); font-weight: 600; --text-tertiary: var(--pt-pick-ink); --ai: var(--pt-pick-ink); }
+html[data-pk-theme^="pixel-town:"] .nav-btn.active::before { content: none; }
+html[data-pk-theme^="pixel-town:"] .nav-btn.active .nav-icon { color: inherit; }
+html[data-pk-theme^="pixel-town:"] :is(.nav-btn[data-nav="dashboard"], .nav-btn[data-nav="tasks"], .nav-btn[data-nav="calendar"], .nav-btn[data-nav="study"], .nav-btn[data-nav="ide"], .nav-btn[data-nav="settings"], .nav-btn[data-nav="help"]) .nav-icon { width: calc(7 * var(--pt-px)); height: calc(7 * var(--pt-px)); background: currentColor; -webkit-mask: var(--pt-icon) 0 0 / 100% 100%; mask: var(--pt-icon) 0 0 / 100% 100%; image-rendering: pixelated; }
+html[data-pk-theme^="pixel-town:"] :is(.nav-btn[data-nav="dashboard"], .nav-btn[data-nav="tasks"], .nav-btn[data-nav="calendar"], .nav-btn[data-nav="study"], .nav-btn[data-nav="ide"], .nav-btn[data-nav="settings"], .nav-btn[data-nav="help"]) .nav-icon > * { visibility: hidden; }
+html[data-pk-theme^="pixel-town:"] .nav-btn[data-nav="dashboard"] { --pt-icon: url('../images/icon_today.png'); }
+html[data-pk-theme^="pixel-town:"] .nav-btn[data-nav="tasks"] { --pt-icon: url('../images/icon_tasks.png'); }
+html[data-pk-theme^="pixel-town:"] .nav-btn[data-nav="calendar"] { --pt-icon: url('../images/icon_calendar.png'); }
+html[data-pk-theme^="pixel-town:"] .nav-btn[data-nav="study"] { --pt-icon: url('../images/icon_study.png'); }
+html[data-pk-theme^="pixel-town:"] .nav-btn[data-nav="ide"] { --pt-icon: url('../images/icon_ai.png'); }
+html[data-pk-theme^="pixel-town:"] .nav-btn[data-nav="settings"] { --pt-icon: url('../images/icon_settings.png'); }
+html[data-pk-theme^="pixel-town:"] .nav-btn[data-nav="help"] { --pt-icon: url('../images/icon_help.png'); }
+html[data-pk-theme^="pixel-town:"] .sidebar .nav-badge { border-radius: 0; background: #C04F2E; color: #FFFFFF; font-weight: 600; clip-path: var(--pt-cut); padding-inline: 7px; }
+html[data-pk-theme^="pixel-town:"] .sidebar-footer { border-top: 0; }
+html[data-pk-theme^="pixel-town:"] .sidebar :is(.account-dock-card, .footer-icon-btn) { border: 0; border-radius: 0; background: var(--bg-card); box-shadow: var(--pt-box); clip-path: none; }
+html[data-pk-theme="pixel-town:main-street"] .sidebar :is(.account-dock-card, .footer-icon-btn) { --text-primary: #38231A; --text-secondary: #5C4335; }
+html[data-pk-theme^="pixel-town:"] .sidebar .footer-icon-btn:is(:hover, .active) { background: var(--pt-pick); color: var(--pt-pick-ink); }
+html[data-pk-theme^="pixel-town:"] .sidebar .account-avatar { border: 0; border-radius: 0; background: #58B2BA; color: #0F1130; font-family: var(--font-display); font-weight: 600; clip-path: var(--pt-cut); }
+html[data-pk-theme^="pixel-town:"] .app-shell.sidebar-collapsed .account-dock-card { background: transparent; box-shadow: none; }
+
+/* Cards, sheets and menus are windows with a one pixel outline. */
+html[data-pk-theme^="pixel-town:"] :is(.card:not(.dash-companion-card), .stat-card, .settings-group, .cal-toolbar, .cal-filter-bar, .quizzes-toolbar, .study-arena-card, .cta-banner, .pk-ribbon-strip, .study-flashcard-box, .pk-summary-row, .study-exam-pacing-banner, .pk-doc-head, .pk-store-foot, .modal, .sheet, .spotlight-modal, .pk-menu, .toast) { border: 0; border-radius: 0; box-shadow: var(--pt-box), 0 calc(2 * var(--pt-px)) 0 0 var(--pt-low); }
+html[data-pk-theme^="pixel-town:"] .dash-companion-card { border: 0; border-radius: 0; box-shadow: var(--pt-box), 0 calc(2 * var(--pt-px)) 0 0 var(--pt-low); }
+html[data-pk-theme^="pixel-town:"] .uni-timetable-scroll { border: var(--pt-px) solid var(--pt-soft); border-radius: 0; }
+html[data-pk-theme^="pixel-town:"] .pk-settings .pk-set-side { padding: 12px; background: var(--bg-card); box-shadow: var(--pt-box); }
+
+/* Up next: the bus on its way to class, or the last train over the roofs. */
+html[data-pk-theme^="pixel-town:"] .spotlight-card:is(*, :has(.spotlight-countdown)) {
+  position: relative;
+  border: 0;
+  border-radius: 0;
+  background: var(--pt-ground) 0 100% / calc(24 * var(--pt-px)) calc(8 * var(--pt-px)) repeat-x var(--pt-sky, #FDDCB2);
+  box-shadow: var(--pt-box), 0 calc(2 * var(--pt-px)) 0 0 var(--pt-low);
+  image-rendering: pixelated;
+}
+html[data-pk-theme="pixel-town:rooftop"] .spotlight-card { --pt-sky: #232658; }
+html[data-pk-theme^="pixel-town:"] .spotlight-card > * { position: relative; }
+html[data-pk-theme^="pixel-town:"] .spotlight-countdown-digits { background: none; color: var(--hero-accent); }
+@container (min-width: 621px) and (min-height: 140px) {
+  html[data-pk-theme^="pixel-town:"] .spotlight-card { padding-bottom: calc(18px + 8 * var(--pt-px)); }
+  html[data-pk-theme^="pixel-town:"] .spotlight-countdown-digits { font-size: calc(12.444 * var(--pt-px)); line-height: 1; }
+  html[data-pk-theme^="pixel-town:"] .spotlight-title { font-size: calc(9 * var(--pt-px)); line-height: 1.1; }
+}
+@container (min-width: 860px) {
+  html[data-pk-theme^="pixel-town:"] .spotlight-card::before { content: ''; position: absolute; right: 180px; bottom: calc(8 * var(--pt-px)); width: calc(124 * var(--pt-px)); height: calc(42 * var(--pt-px)); background: var(--pt-next) 0 0 / 100% 100% no-repeat; pointer-events: none; }
+}
+
+/* Boxes inside cards, and everything you press. */
+html[data-pk-theme^="pixel-town:"] :is(.input, .select, .textarea, .segmented, .task-row, .study-deck-item, .pk-row, .quiz-card, .study-mcq-opt, .study-match-row, .study-order-row, .study-dd-chip, .study-exam-hist-card, .imported-ics-row, .instructor-mini-card, .pk-nb-book, .pk-nb-card, .pk-ov-course, .pk-ov-deck, .pk-ov-event, .pk-ov-streak, .pk-ov-journal, .pk-study-stats > div, .study-daily-hero-btn, .companion-pulse-tile, .pk-set-searchbox, .pk-docs-search, .pk-doc-card, .pk-doc-map-card, .pk-doc-related-card, .pk-doc-pager-link, .master-item, .theme-swatch-card, .code-block, .cal-week-col) { border: var(--pt-px) solid var(--pt-soft); border-radius: 0; clip-path: var(--pt-cut); }
+html[data-pk-theme^="pixel-town:"] :is(.input, .select, .textarea):focus { border-color: var(--accent); outline: 0; box-shadow: none; }
+html[data-pk-theme^="pixel-town:"] :is(.kbd, .study-type-badge, .study-deck-chip, .cal-sub-chip, .pk-doc-key, .pk-nb-row, .pk-set-tab, .pk-docs-navlink, .spotlight-item, .segmented button, .pk-cal-day, .outlook-event-row, .pinned-card, .class-card, .pk-side-create-btn, [class*="pill"]) { border-radius: 0; }
+html[data-pk-theme^="pixel-town:"] :is(.pill, .cal-layer-pill, .study-type-badge, .study-deck-chip) { clip-path: var(--pt-cut); }
+html[data-pk-theme^="pixel-town:"] :is(.btn:not(.btn-ghost, .btn-pin, .pk-big), .btn-toolbar-icon, .btn-toolbar-pomo, .btn-toolbar-addon, .study-fsrs-rate-btn, .pk-pomo-presets button) {
+  border: var(--pt-px) solid var(--pt-ink);
+  border-radius: 0;
+  box-shadow: inset 0 calc(-1 * var(--pt-px)) 0 0 var(--pt-low);
+  clip-path: var(--pt-cut);
+  font-weight: 600;
+}
+html[data-pk-theme^="pixel-town:"] .btn { font-size: 12.5px; }
+html[data-pk-theme^="pixel-town:"] .btn-ghost { border-radius: 0; }
+html[data-pk-theme^="pixel-town:"] .btn-primary:not(.pk-big) { border-color: color-mix(in srgb, var(--accent) 62%, #14173A); box-shadow: inset 0 calc(-1 * var(--pt-px)) 0 0 rgba(20, 10, 30, 0.26), inset 0 var(--pt-px) 0 0 rgba(255, 255, 255, 0.3); }
+html[data-pk-theme="pixel-town:rooftop"] .btn-primary:not(.pk-big) { border-color: #A66A1C; }
+html[data-pk-theme^="pixel-town:"] .btn-danger { border-color: currentColor; }
+html[data-pk-theme^="pixel-town:"] :is(.btn:not(.btn-ghost, .btn-pin, .pk-big), .pk-pomo-presets button, .study-fsrs-rate-btn):active:not(:disabled) { box-shadow: inset 0 var(--pt-px) 0 0 var(--pt-low); transform: translateY(1px); }
+
+/* What you have picked. */
+html[data-pk-theme^="pixel-town:"] :is(.pk-set-tab.is-active, .pk-docs-navlink.is-active, .pk-nb-row.is-selected, .master-item.selected, .spotlight-item.spotlight-active, .segmented button.active, .pk-pomo-presets button[aria-pressed="true"]) { background: var(--pt-pick); box-shadow: none; color: var(--pt-pick-ink); --text-primary: var(--pt-pick-ink); --text-secondary: var(--pt-pick-ink); --text-tertiary: var(--pt-pick-ink); --accent: var(--pt-pick-ink); }
+html[data-pk-theme^="pixel-town:"] :is(.pk-set-tab.is-active, .pk-docs-navlink.is-active, .pk-nb-row.is-selected, .spotlight-item.spotlight-active) { clip-path: var(--pt-cut); }
+html[data-pk-theme^="pixel-town:"] :is(.pk-set-tab, .pk-docs-navlink, .pk-nb-row, .master-item, .spotlight-item)::before { border-radius: 0; }
+html[data-pk-theme^="pixel-town:"] :is(.pk-docs-navlink.is-active svg) { color: inherit; }
+html[data-pk-theme^="pixel-town:"] :is(.study-deck-item.active, .study-daily-hero-btn) { border-color: var(--pt-ink); background: var(--bg-active-row); }
+html[data-pk-theme^="pixel-town:"] :is(.pk-study-tabs, .pk-store-tabs) button.active { border-bottom: var(--pt-px) solid var(--accent); color: var(--text-primary); font-weight: 600; }
+
+/* Tick boxes and switches. */
+html[data-pk-theme^="pixel-town:"] .task-check { position: relative; width: calc(7 * var(--pt-px)); height: calc(7 * var(--pt-px)); border: var(--pt-px) solid var(--pt-ink); border-radius: 0; background: var(--bg-input); clip-path: var(--pt-cut); }
+html[data-pk-theme^="pixel-town:"] .task-check:checked { border-color: var(--pt-task); background: var(--pt-task); }
+html[data-pk-theme^="pixel-town:"] .task-check:checked::after { content: ''; position: absolute; inset: 0; width: auto; height: auto; border: 0; transform: none; background: #FFFFFF; -webkit-mask: url('../images/tick.png') center / 100% 100% no-repeat; mask: url('../images/tick.png') center / 100% 100% no-repeat; image-rendering: pixelated; }
+html[data-pk-theme^="pixel-town:"] :is(.toggle-switch, .toggle-switch::after) { border-radius: 0; }
+html[data-pk-theme^="pixel-town:"] .toggle-switch { border: 0; box-shadow: inset 0 0 0 var(--pt-px) var(--pt-ink); clip-path: var(--pt-cut); }
+html[data-pk-theme^="pixel-town:"] .toggle-switch::after { top: 6px; left: 6px; width: 10px; height: 10px; }
+html[data-pk-theme^="pixel-town:"] .toggle-switch:checked { box-shadow: none; }
+html[data-pk-theme^="pixel-town:"] .toggle-switch-sm::after { top: 5px; left: 5px; width: 8px; height: 8px; }
+
+/* Calendar. Tasks are green and classes blue; PolyKit gives both the same green. An event takes its colour from its left
+   border, the only place PolyKit sets it. */
+html[data-pk-theme^="pixel-town:"] :is(.cal-event-chip, .cal-inspector-item, .cal-layer-swatch, .pk-cal-event) { --accent: var(--pt-task); --green: var(--pt-class); --blue: var(--course-c4); --ai: var(--course-c4); }
+html[data-pk-theme^="pixel-town:"] .cal-layer-swatch { width: calc(3 * var(--pt-px)); height: calc(3 * var(--pt-px)); border-radius: 0; }
+html[data-pk-theme^="pixel-town:"] :is(.cal-month-grid, .cal-month-weekdays) { gap: 0; }
+html[data-pk-theme^="pixel-town:"] .cal-month-grid { padding: 0 var(--pt-px) var(--pt-px) 0; }
+html[data-pk-theme^="pixel-town:"] .cal-day-cell { position: relative; margin: 0 calc(-1 * var(--pt-px)) calc(-1 * var(--pt-px)) 0; border: var(--pt-px) solid var(--pt-soft); border-radius: 0; background: transparent; }
+html[data-pk-theme^="pixel-town:"] .cal-day-cell:hover { background: var(--bg-hover); }
+html[data-pk-theme^="pixel-town:"] .cal-day-cell.is-selected { z-index: 1; border-color: var(--accent); background: var(--bg-active-row); box-shadow: none; }
+html[data-pk-theme^="pixel-town:"] .cal-week-col { background: transparent; }
+html[data-pk-theme^="pixel-town:"] .cal-week-col.is-selected { border-color: var(--accent); background: transparent; }
+html[data-pk-theme^="pixel-town:"] .cal-day-num { font-size: calc(6.222 * var(--pt-px)); }
+html[data-pk-theme^="pixel-town:"] :is(.cal-day-cell.is-today .cal-day-num, .cal-week-col-head .cal-day-num[style*="background"]) { border-radius: 0; background: var(--pt-timer) !important; color: #FFFFFF !important; clip-path: var(--pt-cut); }
+html[data-pk-theme="pixel-town:rooftop"] :is(.cal-day-cell.is-today .cal-day-num, .cal-week-col-head .cal-day-num[style*="background"]) { background: var(--pt-pick) !important; color: var(--pt-pick-ink) !important; }
+html[data-pk-theme^="pixel-town:"] :is(.cal-event-chip, .cal-inspector-item, .outlook-event-row, .pinned-card, .class-card) { position: relative; isolation: isolate; border-width: 0 0 0 calc(2 * var(--pt-px)) !important; border-radius: 0; background: transparent; overflow: hidden; }
+html[data-pk-theme^="pixel-town:"] .cal-event-chip { border-left-width: var(--pt-px) !important; font-weight: 500; }
+html[data-pk-theme^="pixel-town:"] :is(.cal-event-chip, .cal-inspector-item, .outlook-event-row, .pinned-card, .class-card)::before { content: ''; position: absolute; inset: 0; z-index: -1; border-left: 3000px solid; border-left-color: inherit; opacity: var(--pt-tint); pointer-events: none; }
+html[data-pk-theme^="pixel-town:"] :is(.cal-event-chip, .cal-inspector-item) { --text-tertiary: var(--text-secondary); }
+html[data-pk-theme^="pixel-town:"] .uni-tt-block { border: 0; border-top: var(--pt-px) solid var(--tt-border, var(--accent)); border-radius: 0; background: linear-gradient(var(--tt-bg, transparent), var(--tt-bg, transparent)), var(--bg-card); clip-path: var(--pt-cut); }
+html[data-pk-theme^="pixel-town:"] .uni-tt-block-code { font-size: calc(6.222 * var(--pt-px)); line-height: 1; }
+
+/* Answers. */
+html[data-pk-theme^="pixel-town:"] :is(.study-mcq-opt, .study-dd-chip).is-selected:not(.is-correct, .is-wrong) { border-color: var(--accent); background: var(--bg-active-row); }
+
+/* Meters fill up block by block. */
+html[data-pk-theme^="pixel-town:"] :is(.study-progress-track, .pk-ov-bar) { height: calc(5 * var(--pt-px)); border: var(--pt-px) solid var(--pt-ink); border-radius: 0; background: var(--bg-input); clip-path: var(--pt-cut); }
+html[data-pk-theme^="pixel-town:"] :is(.study-progress-fill, .pk-ov-bar span) { border-radius: 0; -webkit-mask: linear-gradient(90deg, #000 calc(4 * var(--pt-px)), transparent 0) 0 0 / calc(5 * var(--pt-px)) 100%; mask: linear-gradient(90deg, #000 calc(4 * var(--pt-px)), transparent 0) 0 0 / calc(5 * var(--pt-px)) 100%; }
+html[data-pk-theme^="pixel-town:"] .pk-ov-day .pk-ov-day-fill { border-radius: 0; background: var(--pt-class); -webkit-mask: linear-gradient(0deg, #000 calc(2 * var(--pt-px)), transparent 0) 0 100% / 100% calc(3 * var(--pt-px)); mask: linear-gradient(0deg, #000 calc(2 * var(--pt-px)), transparent 0) 0 100% / 100% calc(3 * var(--pt-px)); }
+html[data-pk-theme^="pixel-town:"] .pk-ov-day.is-today .pk-ov-day-fill { background: var(--pt-timer); }
+
+/* The focus timer, turned into pixels by the script's filter. */
+html[data-pk-theme^="pixel-town:"] .pk-pomo { --pk-pomo-tone: var(--pt-timer); }
+html[data-pk-theme^="pixel-town:"] .pk-pomo:is([data-phase="short_break"], [data-phase="long_break"]) { --pk-pomo-tone: var(--pt-task); }
+html[data-pk-theme^="pixel-town:"] .pk-pomo-phase { color: var(--text-primary); }
+html[data-pk-theme^="pixel-town:"] .pk-pomo-dial svg { filter: url(#pixel-town-ring); }
+html[data-pk-theme^="pixel-town:"] .pk-pomo-ticks { stroke: transparent; }
+html[data-pk-theme^="pixel-town:"] .pk-pomo-ticks.is-major { stroke: var(--pt-ink); stroke-width: 5; }
+html[data-pk-theme^="pixel-town:"] .pk-pomo-track { stroke: var(--pt-soft); stroke-width: 10; }
+html[data-pk-theme^="pixel-town:"] .pk-pomo-fill { stroke-width: 10; stroke-linecap: butt; }
+html[data-pk-theme^="pixel-town:"] .pk-pomo-time { font-size: calc(18.667 * var(--pt-px)); }
+html[data-pk-theme^="pixel-town:"] .pk-pomo-cycle i { border-radius: 0; }
+
+/* PolyKit lays the soft accent over things that must stay visible: cards in customize mode, selected table cells and an
+   area marked in the PDF reader. */
+html[data-pk-theme^="pixel-town:"] :is(.pk-bento-edit, .pk-sd-b-edit, .pk-rd-area),
+html[data-pk-theme^="pixel-town:"] .selectedCell::after { --accent-soft: color-mix(in srgb, var(--accent) 15%, transparent); }
