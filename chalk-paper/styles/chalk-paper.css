@@ -190,6 +190,8 @@ html[data-pk-theme^="chalk-paper:"] .btn-danger { border-color: currentColor; }
 html[data-pk-theme^="chalk-paper:"] :is(.pk-set-tab.is-active, .pk-docs-navlink.is-active, .pk-nb-row.is-selected, .master-item.selected, .spotlight-item.spotlight-active, .segmented button.active, .pk-pomo-presets button[aria-pressed="true"]) { position: relative; isolation: isolate; border-color: transparent; background: transparent; color: var(--cp-mark-ink); box-shadow: none; --text-primary: var(--cp-mark-ink); --text-secondary: var(--cp-mark-ink); --text-tertiary: var(--cp-mark-ink); --accent: var(--cp-mark-ink); --bg-elevated: transparent; }
 html[data-pk-theme^="chalk-paper:"] :is(.pk-set-tab.is-active, .pk-docs-navlink.is-active, .pk-nb-row.is-selected, .master-item.selected, .spotlight-item.spotlight-active, .segmented button.active, .pk-pomo-presets button[aria-pressed="true"])::before { content: ''; position: absolute; inset: 0; z-index: -1; width: auto; height: auto; border-radius: 0; background: var(--cp-mark); -webkit-mask: var(--cp-fill) 0 0 / 100% 100%; mask: var(--cp-fill) 0 0 / 100% 100%; }
 html[data-pk-theme^="chalk-paper:"] .pk-docs-navlink.is-active svg { color: inherit; }
+/* Rows with small words get a smooth stroke, so the chalk's grain is not behind them. */
+html[data-pk-theme="chalk-paper:blackboard"] .master-item.selected { --cp-fill: url('../images/marker.webp'); }
 html[data-pk-theme^="chalk-paper:"] .master-item.selected :is([style*="color"], [class*="pill"]) { color: inherit !important; }
 html[data-pk-theme^="chalk-paper:"] .master-item.selected [class*="pill"] { border-color: transparent; background: color-mix(in srgb, currentColor 13%, transparent); }
 html[data-pk-theme^="chalk-paper:"] .segmented { background: transparent; }
