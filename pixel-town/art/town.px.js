@@ -1,5 +1,5 @@
 // Pixel Town: the street and the roof outside Kip's window. Drawn with claude-pxl (github.com/crsolver/claude-pxl, MIT).
-// Build: node <claude-pxl>/bin/pxl.js build town.px.js, then node ../../tools/pixel-town-art.js puts the pictures in ../images.
+// Build: node ../../tools/pixel-town-art.js puts the pictures in ../images.
 pal({
   k: "#2b1712", K: "#4a2e22",                                             // ink
   a: "#5a2010", b: "#8f3820", c: "#c04f2e", d: "#e0693f", e: "#f59a70",   // Kip, and brick
@@ -234,7 +234,7 @@ sprite("icon_sidebar", "wwwwwww\nw.w...w\nw.w.w.w\nw.ww..w\nw.w.w.w\nw.w...w\nww
 sprite("icon_edit", ".....w.\n....www\n...www.\n..www..\n.www...\nwww....\nww.....")
 sprite("tick", ".....w\n....ww\nw..ww.\nwwww..\n.ww...")
 // ---- logo ------------------------------------------------------------------------------------------------------------
-scene("logo", { w: 32, h: 32 }, grad(0, 0, 32, 26, "0123", "v", 0.5), circ(25, 8, 4, "Y"), rect(0, 26, 32, 6, "s"), hline(0, 26, 32, "S"), rect(0, 30, 32, 2, "U"),
-  // the café behind him
-  rect(2, 5, 19, 21, "k"), rect(3, 6, 17, 20, "d"), rect(1, 4, 21, 2, "W"), hline(1, 6, 21, "k"), rect(5, 8, 4, 5, "k"), rect(6, 9, 2, 3, "x"), rect(14, 8, 4, 5, "k"), rect(15, 9, 2, 3, "x"),
-  stamp("_kip", 11, 14))
+scene("logo", { w: 32, h: 32 }, grad(0, 0, 32, 26, "0123", "v", 0.5), circ(26, 7, 4, "Y"), rect(0, 26, 32, 6, "s"), hline(0, 26, 32, "S"), rect(0, 30, 32, 2, "U"),
+  // the shop behind him
+  rect(1, 4, 21, 22, "k"), rect(2, 5, 19, 21, "Z"), rect(0, 3, 23, 2, "k"), rect(1, 3, 21, 1, "W"), rect(4, 7, 5, 5, "k"), rect(5, 8, 3, 3, "Y"), rect(13, 7, 5, 5, "k"), rect(14, 8, 3, 3, "Y"),
+  stamp("_kip", 12, 14))

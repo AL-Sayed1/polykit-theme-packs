@@ -20,22 +20,22 @@ html[data-pk-theme="pixel-town:main-street"] {
   --pt-timer: #E0693F;
 }
 html[data-pk-theme="pixel-town:rooftop"] {
-  --pt-cast: rgba(122, 134, 232, 0.36);
+  --pt-cast: rgba(116, 128, 196, 0.34);
   --pt-scene: url('../images/roof.png');
   --pt-sign: rgba(20, 22, 60, 0.84);
   --pt-foot: #1B1C46;
   --pt-next: url('../images/next_night.png');
   --pt-ground: url('../images/ground_night.png');
   --pt-title: url('../images/title_night.png');
-  --pt-ink: #5A5FA6;
-  --pt-soft: #3B3F7F;
+  --pt-ink: #3F446C;
+  --pt-soft: #2C3050;
   --pt-low: rgba(6, 7, 24, 0.4);
   --pt-high: rgba(255, 255, 255, 0.2);
   --pt-pick: #FFC45C;
   --pt-pick-ink: #2B1712;
-  --pt-class: #7A86E8;
-  --pt-task: #5FB57A;
-  --pt-tint: 0.3;
+  --pt-class: #7480C4;
+  --pt-task: #5AA374;
+  --pt-tint: 0.26;
   --pt-timer: #FF8470;
 }
 html[data-pk-theme^="pixel-town:"] {
@@ -61,15 +61,23 @@ html[data-pk-theme^="pixel-town:"] :is(.mono, .stat-value, .cal-day-num, .pk-pom
 html[data-pk-theme^="pixel-town:"] :is(.win-platform-badge, .field-label, .stat-label, .spotlight-countdown-label, .cal-month-weekday, .uni-tt-header > div, .pk-cal-weekdays span, .companion-pulse-label) { font-size: 12px; font-weight: 500; letter-spacing: 0; text-transform: none; }
 /* Town Blocks, drawn for this theme by tools/town-blocks.py, is for titles, figures and the sidebar. Its letter is ten
    pixels high, so ten --pt-dot make each of its pixels one dot, and it is sharp at any zoom. */
-html[data-pk-theme^="pixel-town:"] :is(h1, h2, h3, h4, .dash-title, .toolbar-title, .cal-period-title, .brand-name, .section-heading, .spotlight-title, .stat-value, .pk-pomo-time, .pk-pomo-phase, .cal-day-num, .spotlight-countdown-digits, .dash-date, .pk-nb-title, .modal-title) { font-family: var(--font-display); font-weight: 700; letter-spacing: 0; }
-html[data-pk-theme^="pixel-town:"] :is(.toolbar-title, .cal-period-title, .section-heading, .pk-pomo-phase, .stat-value, .cal-day-num, .dash-date) { font-size: calc(10 * var(--pt-dot)); line-height: 1.2; }
-html[data-pk-theme^="pixel-town:"] .cal-day-num { font-weight: 400; }
+html[data-pk-theme^="pixel-town:"] :is(h1, h2, .dash-title, .toolbar-title, .cal-period-title, .brand-name, .section-heading, .spotlight-title, .stat-value, .pk-pomo-time, .pk-pomo-phase, .cal-day-num, .spotlight-countdown-digits, .dash-date, .pk-nb-title, .modal-title) { font-family: var(--font-display); font-weight: 700; letter-spacing: 0; }
+html[data-pk-theme^="pixel-town:"] :is(.toolbar-title, .cal-period-title, .section-heading, .pk-pomo-phase, .stat-value, .dash-date) { font-size: calc(10 * var(--pt-dot)); line-height: 1.2; }
+html[data-pk-theme^="pixel-town:"] .cal-day-num { width: auto; min-width: calc(8 * var(--pt-type)); padding-inline: calc(2 * var(--pt-type)); font-family: 'Town Blocks Narrow', var(--font-display); font-size: calc(10 * var(--pt-type)); font-weight: 400; white-space: nowrap; }
+html[data-pk-theme^="pixel-town:"] :is(.pk-set-heading, .pk-doc-sec h2, #view-study h2:not(.pk-prose h2)) { font-size: calc(10 * var(--pt-dot)); line-height: 1.2; }
+html[data-pk-theme^="pixel-town:"] .view:not(#view-dashboard) h1 { font-size: calc(10 * var(--pt-px)); line-height: 1.2; text-shadow: none; }
+html[data-pk-theme^="pixel-town:"] .pk-doc-head .pk-doc-title { font-size: calc(20 * var(--pt-dot)); line-height: 1.2; }
+/* Too small for pixels: these headings are Lexend. */
+html[data-pk-theme^="pixel-town:"] :is(h3, h4, #view-ide h2, #view-help strong, .pill) { font-family: var(--font-sans); letter-spacing: 0; }
+html[data-pk-theme^="pixel-town:"] :is(#view-ide h2, .pk-nb-panel-title) { font-size: 14px; font-weight: 700; }
 html[data-pk-theme^="pixel-town:"] .dash-date { text-transform: none; color: var(--red-fg); font-weight: 400; }
 html[data-pk-theme="pixel-town:rooftop"] .dash-date { color: var(--accent); }
 html[data-pk-theme^="pixel-town:"] :is(.dash-title, .pk-pomo-time) { font-size: calc(20 * var(--pt-dot)); line-height: 1.2; text-shadow: calc(2 * var(--pt-dot)) calc(2 * var(--pt-dot)) 0 var(--pt-cast); }
 /* In a note the title is the only pixel lettering: its headings are Lexend like the rest of it. */
 html[data-pk-theme^="pixel-town:"] .pk-nb-title { font-size: calc(15 * var(--pt-px)); line-height: 1.2; }
 html[data-pk-theme^="pixel-town:"] .pk-prose { --font-display: var(--font-sans); }
+html[data-pk-theme="pixel-town:rooftop"] .pk-nb-main { background: var(--bg-canvas); }
+html[data-pk-theme="pixel-town:rooftop"] .pk-prose :is(th, td) { border-color: var(--pt-ink); }
 html[data-pk-theme^="pixel-town:"] .pk-nb-editor .pk-prose { font-family: 'Town Text', 'Plus Jakarta Sans', var(--font-arabic); }
 html[data-pk-theme^="pixel-town:"] :is(.nav-btn, .btn, .card, .task-row, .study-deck-item, .input, .select) { letter-spacing: -0.012em; }
 
@@ -87,7 +95,8 @@ html[data-pk-theme^="pixel-town:"] .sidebar {
 html[data-pk-theme^="pixel-town:"].pixel-town-plain .sidebar { background: var(--bg-sidebar); }
 html[data-pk-theme^="pixel-town:"].pixel-town-plain .sidebar-nav .nav-btn:not(.active) { background-image: none; }
 html[data-pk-theme="pixel-town:main-street"] .sidebar { --text-primary: #2B1712; --text-secondary: #43281A; --text-tertiary: #55372A; --accent: #A83C1E; --accent-on: #FFFFFF; --bg-hover: rgba(255, 250, 240, 0.42); }
-html[data-pk-theme="pixel-town:rooftop"] .sidebar { --text-secondary: #DCDCF0; --text-tertiary: #BFC2E2; --bg-hover: rgba(143, 149, 214, 0.2); }
+/* The strong blue belongs to the night outside: the rest of the window is a quieter, greyer one to read on. */
+html[data-pk-theme="pixel-town:rooftop"] .sidebar { --pt-ink: #4A4F8C; --bg-card: #1F2350; --text-primary: #FBF3E0; --text-secondary: #DCDCF0; --text-tertiary: #BFC2E2; --bg-hover: rgba(143, 149, 214, 0.2); }
 /* Its words are Town Blocks in the narrow cut, on the largest whole pixel that leaves room for a page's name. */
 html[data-pk-theme^="pixel-town:"] .sidebar { --font-sans: 'Town Blocks Narrow', 'Town Text', 'Segoe UI', system-ui, sans-serif; --font-mono: var(--font-sans); --font-display: var(--font-sans); font-family: var(--font-sans); }
 html[data-pk-theme^="pixel-town:"] .sidebar :is(.nav-btn, .nav-section-label, .nav-badge, .brand-sub, .win-platform-badge, .account-name, .account-avatar, .sidebar-update-btn, .account-portal-chips *) { font-family: var(--font-sans); font-size: calc(10 * var(--pt-type)); font-weight: 400; letter-spacing: 0; text-transform: none; line-height: 1.2; }
@@ -168,7 +177,7 @@ html[data-pk-theme^="pixel-town:"] .spotlight-card:is(*, :has(.spotlight-countdo
   box-shadow: var(--pt-box), 0 calc(2 * var(--pt-px)) 0 0 var(--pt-low);
   image-rendering: pixelated;
 }
-html[data-pk-theme="pixel-town:rooftop"] .spotlight-card { --pt-sky: #232658; }
+html[data-pk-theme="pixel-town:rooftop"] .spotlight-card { --pt-sky: #1F2242; }
 html[data-pk-theme^="pixel-town:"] .spotlight-card > * { position: relative; }
 html[data-pk-theme^="pixel-town:"] .spotlight-countdown-digits { background: none; color: var(--hero-accent); }
 @container (min-width: 621px) and (min-height: 140px) {

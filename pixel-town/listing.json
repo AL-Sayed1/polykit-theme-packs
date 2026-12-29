@@ -1,0 +1,31 @@
+{
+  "category": "Themes",
+  "tags": [
+    "Light",
+    "Dark",
+    "Pixel art"
+  ],
+  "summary": "The town outside Kip's window, in pixels.",
+  "description": [
+    "Main Street is the corner outside Kip's flat on a warm morning: the café is open and the bus is on its way to your next class. Rooftop is the top of the same building at night, with string lights, a telescope and the last train.",
+    "Titles, numbers and the sidebar are in Town Blocks, letters drawn for this theme. What you read at length stays in a plain, clear font."
+  ],
+  "pictures": [
+    {
+      "file": "store/1.webp",
+      "caption": "Main Street, by day"
+    },
+    {
+      "file": "store/2.webp",
+      "caption": "Rooftop, by night"
+    },
+    {
+      "file": "store/3.webp",
+      "caption": "Notes at night"
+    },
+    {
+      "file": "store/4.webp",
+      "caption": "The calendar by day"
+    }
+  ]
+}
