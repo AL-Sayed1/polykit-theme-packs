@@ -10,7 +10,7 @@ module.exports = async (d, args) => {
     const r = await window.polykit.dashboard.saveLayout({ expectedRevision: now.revision, layout: { ...now.layout, exact: true, before: undefined, away: undefined, base: undefined, breakpoints: { lg: rows.map(([widget, x, y, w, h]) => ({ i: widget, widget, x, y, w, h })) } } }); return r.success || r.message;`)));
   await d.reload();
   const looks = args.filter((a) => a.includes(':') || a === 'light' || a === 'dark');
-  for (const look of looks.length ? looks : LOOKS) for (const [w, h] of [[1280, 1900], [900, 2600]]) {
+  for (const look of looks.length ? looks : LOOKS) for (const [w, h] of args.includes('parts') ? [[1280, 1900]] : [[1280, 1900], [900, 2600]]) {
     const name = `${look.replace(':', '-')}.${w}`;
     console.log(name, (await d.size(w, h)).join('x'));
     await d.js(`await PolyKitThemes.use('${look}'); await document.fonts.ready; await nav('dashboard'); await wait(1200); q('.workspace')?.scrollTo(0,0); await wait(300);`);
@@ -19,6 +19,11 @@ module.exports = async (d, args) => {
         const i = q('.pk-notes-jot input'); i.focus(); i.value = text; i.dispatchEvent(new Event('input', { bubbles: true })); i.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })); i.form?.requestSubmit(); await wait(700); }
       q('.pk-review #btn-practice-reveal')?.click(); q('.pk-ahead-add')?.click(); await wait(700);`);
     if (args.includes('edit')) await d.js(`[...document.querySelectorAll('#view-dashboard .btn')].find((b) => /Customize/.test(b.textContent))?.click(); await wait(900);`);
+    // The runners' screens are small, so the lower cards get pictures of their own.
+    if (args.includes('parts')) for (const card of ['my-day', 'week-ahead']) {
+      await d.js(`q('.pk-bento-cell[data-widget="${card}"]').scrollIntoView({ block: 'start' }); await wait(400);`);
+      await d.shot(`${name}.${card}`);
+    }
     await d.shot(name);
     if (args.includes('contrast')) for (const line of await d.contrast()) console.log('READ', name, line);
   }
