@@ -101,6 +101,8 @@ html[data-pk-theme="chalk-paper:exercise-book"] .sidebar {
 }
 html[data-pk-theme="chalk-paper:blackboard"] .sidebar { background-image: var(--cp-down), var(--cp-page); background-position: right 3px top, 0 0; background-size: 7px 480px, var(--cp-page-size); background-repeat: repeat-y, repeat; }
 html[data-pk-theme^="chalk-paper:"] .app-shell:not(.sidebar-collapsed) .sidebar { padding-right: 21px; }
+/* On a Mac the narrow sidebar holds the window's buttons: it is a little wider, so they stay clear of the spine. */
+html[data-pk-theme^="chalk-paper:"] .platform-darwin .app-shell.sidebar-collapsed .sidebar { width: 92px; min-width: 92px; padding-right: 20px; }
 html[data-pk-theme^="chalk-paper:"] .sidebar-nav::after {
   content: '';
   flex: 1 1 0;
