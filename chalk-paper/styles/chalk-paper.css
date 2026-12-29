@@ -100,7 +100,7 @@ html[data-pk-theme="chalk-paper:exercise-book"] .sidebar {
   color: var(--text-primary);
 }
 html[data-pk-theme="chalk-paper:blackboard"] .sidebar { background-image: var(--cp-down), var(--cp-page); background-position: right 3px top, 0 0; background-size: 7px 480px, var(--cp-page-size); background-repeat: repeat-y, repeat; }
-html[data-pk-theme^="chalk-paper:"] .app-shell:not(.sidebar-collapsed) .sidebar { padding-right: 24px; }
+html[data-pk-theme^="chalk-paper:"] .app-shell:not(.sidebar-collapsed) .sidebar { padding-right: 21px; }
 html[data-pk-theme^="chalk-paper:"] .sidebar-nav::after {
   content: '';
   flex: 1 1 0;
@@ -111,7 +111,7 @@ html[data-pk-theme^="chalk-paper:"] .sidebar-nav::after {
   pointer-events: none;
 }
 html[data-pk-theme^="chalk-paper:"] .sidebar-collapsed .sidebar-nav::after { content: none; }
-html[data-pk-theme^="chalk-paper:"] .nav-btn { isolation: isolate; font-size: 14px; }
+html[data-pk-theme^="chalk-paper:"] .nav-btn { isolation: isolate; font-size: 13.5px; }
 html[data-pk-theme^="chalk-paper:"] .nav-btn.active { background: transparent; color: var(--cp-mark-ink); font-weight: 700; box-shadow: none; --text-tertiary: var(--cp-mark-ink); --ai: var(--cp-mark-ink); }
 html[data-pk-theme^="chalk-paper:"] .nav-btn.active::before { content: ''; position: absolute; inset: 0 -3px; z-index: -1; width: auto; height: auto; border-radius: 0; background: var(--cp-mark); -webkit-mask: var(--cp-fill) 0 0 / 100% 100%; mask: var(--cp-fill) 0 0 / 100% 100%; transform: none; }
 html[data-pk-theme="chalk-paper:exercise-book"] .sidebar .nav-btn.active::before { background: #FFFDF4; }
@@ -164,7 +164,7 @@ html[data-pk-theme="chalk-paper:exercise-book"] .spotlight-card::after {
   html[data-pk-theme^="chalk-paper:"] .spotlight-card::before { content: ''; position: absolute; inset: 14px 205px 14px auto; width: min(400px, 36%); background: var(--cp-plane) center / contain no-repeat; pointer-events: none; }
 }
 html[data-pk-theme^="chalk-paper:"] .spotlight-countdown-digits { background: none; color: var(--hero-accent); font-family: var(--font-display); font-weight: 700; letter-spacing: -0.01em; }
-@container (min-width: 621px) and (min-height: 171px) {
+@container (min-width: 621px) and (min-height: 140px) {
   html[data-pk-theme^="chalk-paper:"] .spotlight-countdown-digits { font-size: 38px; }
   html[data-pk-theme^="chalk-paper:"] .spotlight-title { font-size: 24px; }
 }

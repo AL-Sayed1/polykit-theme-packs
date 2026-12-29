@@ -162,7 +162,7 @@ html[data-pk-theme="courtyard:lantern"] .spotlight-card:is(*, :has(.spotlight-co
 }
 html[data-pk-theme^="courtyard:"] .spotlight-card > * { position: relative; }
 html[data-pk-theme^="courtyard:"] .spotlight-countdown-digits { background: none; color: var(--hero-accent); font-weight: 500; letter-spacing: 0.01em; }
-@container (min-width: 621px) and (min-height: 171px) {
+@container (min-width: 621px) and (min-height: 140px) {
   html[data-pk-theme^="courtyard:"] .spotlight-countdown-digits { font-size: 36px; }
   html[data-pk-theme^="courtyard:"] .spotlight-title { font-size: 25px; }
 }

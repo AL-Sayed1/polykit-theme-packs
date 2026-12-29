@@ -228,7 +228,7 @@ html[data-pk-theme^="departures:"] .spotlight-countdown-digits {
 /* The fold runs across the figures too. */
 html[data-pk-theme^="departures:"] .spotlight-countdown-digits { position: relative; }
 html[data-pk-theme^="departures:"] .spotlight-countdown-digits::after { content: ''; position: absolute; inset: calc(50% - 1px) 0 auto; height: 1.5px; background: rgba(10, 12, 15, 0.85); }
-@container (min-width: 621px) and (min-height: 171px) {
+@container (min-width: 621px) and (min-height: 140px) {
   html[data-pk-theme^="departures:"] .spotlight-countdown-label { margin-bottom: 5px; }
   html[data-pk-theme^="departures:"] .spotlight-countdown-digits { font-size: 34px; }
 }
@@ -246,7 +246,7 @@ html[data-pk-theme="departures:last-train"] .spotlight-countdown-digits {
   filter: drop-shadow(0 0 5px rgba(255, 170, 40, 0.45));
 }
 html[data-pk-theme="departures:last-train"] .spotlight-countdown-digits::after { content: none; }
-@container (min-width: 621px) and (min-height: 171px) {
+@container (min-width: 621px) and (min-height: 140px) {
   html[data-pk-theme="departures:last-train"] .spotlight-countdown-digits { font-size: 40px; }
 }
 @container (max-width: 620px) {
