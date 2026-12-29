@@ -11,7 +11,7 @@ Four theme addons for [PolyKit](https://github.com/AL-Sayed1/polykit). Each one 
 
 ## Install
 
-In PolyKit, open **Settings > Addons > Browse Addons** and press **Install** on a pack. Or download its `.pkaddon` file from the [releases](https://github.com/AL-Sayed1/polykit-theme-packs/releases) and choose it under **Settings > Addons**. Restart PolyKit when asked, then pick a theme in **Settings > Appearance**. Picking Light, Dark or System goes back to PolyKit's own themes.
+In PolyKit, open the Addon Store from **Settings > Addons**, press **Get** on a pack, then **Use Theme**. Or download its `.pkaddon` file from the [releases](https://github.com/AL-Sayed1/polykit-theme-packs/releases) and double-click it. The themes are also in **Settings > Appearance**. Picking Light, Dark or System goes back to PolyKit's own themes.
 
 ## Build
 
