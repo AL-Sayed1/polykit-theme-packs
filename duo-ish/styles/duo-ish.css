@@ -446,3 +446,26 @@ html[data-pk-theme^="duo-ish:"] {
     .pk-cp-week-day { gap: 1px; font-size: 11.5px; }
   }
 }
+
+/* Today's cards: Your Day, Next Exam, Week Ahead, Quick Review and Notes. Today is a gold coin, like in the calendar. */
+html[data-pk-theme^="duo-ish:"] {
+  .pk-day-row .task-check { border-radius: 50%; }
+  .pk-day-title, .pk-day-what b { font-weight: 700; }
+  .pk-day-mark { width: 5px; }
+  .pk-exam-count { padding-block: 7px 9px; border-radius: 12px; background: var(--amber-soft); box-shadow: inset 0 0 0 2px var(--duo-ish-gold-line), inset 0 -4px 0 var(--duo-ish-gold-line); color: var(--text-primary); }
+  .pk-exam-count b { color: var(--duo-ish-streak); }
+  .pk-exam-count b { font-weight: 900; }
+  .pk-exam-bar { height: 12px; background: var(--duo-ish-line); }
+  .pk-exam-bar .is-ready { border-radius: 99px; background: linear-gradient(transparent 25%, rgba(255, 255, 255, 0.34) 0 45%, transparent 0), var(--duo-ish-go); }
+  .pk-ahead-day + .pk-ahead-day { border-left-width: 2px; border-color: var(--duo-ish-line); }
+  .is-rows .pk-ahead-day + .pk-ahead-day { border-top-width: 2px; border-left-width: 0; }
+  .pk-ahead-head { align-items: center; font-weight: 700; }
+  .pk-ahead-head b { font-weight: 800; }
+  .pk-ahead-day.is-today .pk-ahead-head b { display: grid; place-items: center; min-width: 27px; height: 27px; margin: -1px 0; border-radius: 50%; background: var(--duo-ish-gold); box-shadow: inset 0 -2px 0 rgba(140, 90, 0, 0.34); color: var(--duo-ish-gold-ink); font-size: 15px; line-height: 1; }
+  .is-rows .pk-ahead-day { grid-template-columns: 74px minmax(0, 1fr) 22px; }
+  .is-rows .pk-ahead-day.is-today .pk-ahead-head b { min-width: 24px; height: 24px; margin: 0 0 0 -2px; font-size: 13px; }
+  .pk-ahead-it { border-radius: 7px; font-weight: 700; }
+  .study-fsrs-rate-key { color: var(--text-secondary); opacity: 1 !important; }
+  .btn-primary .mono { opacity: 1 !important; }
+  .pk-review .study-fsrs-rating-bar { margin: 0 -4px; padding: 8px 4px 6px; }
+}

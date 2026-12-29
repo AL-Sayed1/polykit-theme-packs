@@ -1,0 +1,3 @@
+- The "Bring your courses in" banner on Today is one sheet, no longer a sheet on a sheet.
+- The small number cards on Today keep their whole shadow.
+- The new cards on Today, like Next Exam and Week Ahead, are cut from paper: a yellow slip counts down to your exam, and the sun marks today.

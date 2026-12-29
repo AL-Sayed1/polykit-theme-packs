@@ -123,3 +123,23 @@ html[data-pk-theme^="kip-terminal:"] {
   html[data-pk-theme^="kip-terminal:"] .pk-cp-week-day { gap: 2px; font-size: 11px; }
   html[data-pk-theme^="kip-terminal:"] .pk-cp-week-day .pk-cp-num { min-width: 21px; height: 21px; padding: 0 2px; font-size: 13px; }
 }
+
+/* Today's cards: Your Day, Next Exam, Week Ahead, Quick Review and Notes. */
+html[data-pk-theme^="kip-terminal:"] {
+  .pk-day-row .task-check { position: relative; border-radius: 2px; }
+  .pk-day-title::before { content: '# '; }
+  .pk-day-mark { border-radius: 0; }
+  :is(.pk-day-row, .pk-notes-row, .pk-exam-next, .pk-ahead-add) { border-radius: 3px; }
+  .pk-exam-count { border: 1px solid var(--accent); border-radius: 2px; background: none; }
+  .pk-exam-bar { height: 10px; border: 1px solid var(--border-strong); border-radius: 0; background: none; }
+  .pk-exam-bar i { -webkit-mask: repeating-linear-gradient(90deg, #000 0 6px, transparent 6px 8px); mask: repeating-linear-gradient(90deg, #000 0 6px, transparent 6px 8px); }
+  .pk-ahead-day + .pk-ahead-day { border-left: 1px dashed var(--border-medium); }
+  .is-rows .pk-ahead-day { grid-template-columns: 84px minmax(0, 1fr) 22px; }
+  .is-rows .pk-ahead-day + .pk-ahead-day { border-top: 1px dashed var(--border-medium); border-left: 0; }
+  .is-rows .pk-ahead-head { white-space: nowrap; }
+  .pk-ahead-day.is-today .pk-ahead-head b { white-space: nowrap; }
+  .pk-ahead-day.is-today .pk-ahead-head b::before { content: '['; }
+  .pk-ahead-day.is-today .pk-ahead-head b::after { content: ']'; }
+  .pk-ahead-it { border-radius: 0; }
+  .pk-review .study-fsrs-rating-bar { margin: 0 -4px; padding: 8px 4px 6px; }
+}

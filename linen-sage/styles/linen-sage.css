@@ -356,3 +356,27 @@ html[data-pk-theme^="linen-sage:"] {
     .pk-cp-week-day .pk-cp-num { min-width: 23px; padding: 0 2px; }
   }
 }
+
+/* Today's cards: Your Day, Next Exam, Week Ahead, Quick Review and Notes. The days left to an exam are a woven label, today is ringed
+   in madder thread, and a row of stitches parts one day from the next. */
+html[data-pk-theme^="linen-sage:"] {
+  .pk-day-title { font: italic 500 15px/1.3 var(--font-display); letter-spacing: 0; text-transform: none; }
+  .pk-day-mark { width: 3px; border-radius: 0; -webkit-mask: repeating-linear-gradient(180deg, #000 0 6px, transparent 6px 9px); mask: repeating-linear-gradient(180deg, #000 0 6px, transparent 6px 9px); }
+  :is(.pk-day-row, .pk-notes-row, .pk-exam-next, .pk-ahead-add) { border-radius: 3px; }
+  .pk-exam-count { border-radius: 2px; background: var(--bg-active-row); outline: 1px dashed var(--ls-label-thread); outline-offset: -4px; }
+  .pk-exam-count b { font-style: italic; font-weight: 500; }
+  .pk-exam-bar { height: 9px; border-radius: 1px; }
+  .pk-exam-bar i { background-image: repeating-linear-gradient(105deg, transparent 0 2px, rgba(255, 253, 247, 0.32) 2px 3.5px); }
+  .pk-ahead-day + .pk-ahead-day { border-color: transparent; background: var(--ls-stitch-down) 0 0 / 1px 100% no-repeat; }
+  .is-rows .pk-ahead-day + .pk-ahead-day { background: var(--ls-stitch) 0 0 / 100% 1px no-repeat; }
+  .pk-ahead-head { align-items: center; }
+  .pk-ahead-head b { font: italic 500 21px/27px var(--font-display); font-variant-numeric: lining-nums; }
+  .pk-ahead-day.is-today .pk-ahead-head b { box-sizing: border-box; min-width: 30px; height: 30px; margin: -2px 0 -1px; border: 1.5px dashed var(--ls-madder); border-radius: 50%; color: var(--text-primary); font-size: 18px; text-align: center; }
+  .is-rows .pk-ahead-day { grid-template-columns: 74px minmax(0, 1fr) 22px; }
+  .is-rows .pk-ahead-head b { font-size: 17px; }
+  .is-rows .pk-ahead-day.is-today .pk-ahead-head b { min-width: 24px; height: 24px; margin: 0 0 0 -3px; font-size: 14px; line-height: 20px; }
+  .pk-ahead-it { border-radius: 2px; }
+  .pk-ahead-it.is-plan { box-shadow: none; outline: 1px dashed var(--border-strong); outline-offset: -1px; }
+  .uni-tt-block:is(.is-next, .is-on) { outline-style: dashed; }
+  .pk-review .study-fsrs-rating-bar { margin: 0 -4px; padding: 8px 4px 6px; }
+}

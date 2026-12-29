@@ -1,0 +1,2 @@
+- The new cards on Today, like Next Exam and Week Ahead, fit the theme: today is a gold coin, and the days to your exam stand on a gold tile.
+- The small key hints on buttons are easier to read.

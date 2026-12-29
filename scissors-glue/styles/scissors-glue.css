@@ -343,3 +343,35 @@ html[data-pk-theme^="scissors-glue:"] {
     .pk-cp-week-day { gap: 1px; font-size: 11.5px; }
   }
 }
+
+/* Today's cards: Your Day, Next Exam, Week Ahead, Quick Review and Notes. The days left to an exam are a slip of yellow paper,
+   today is the sun (or the moon), and what is planned lies on the week as strips. */
+html[data-pk-theme^="scissors-glue:"] {
+  .pk-lms-onboard-banner .pk-summary-row { padding: 0; border-radius: 0; background: none; box-shadow: none; }
+  /* This row of small cards cuts off what hangs over its edge, so it has room for their shadows. */
+  .stats-grid { box-sizing: border-box; width: calc(100% + 16px); height: calc(100% + 14px); max-height: none; margin: -2px -8px -12px; padding: 2px 8px 12px; }
+  .pk-day-title { font: 600 13px/1.4 var(--font-sans); letter-spacing: 0; text-transform: none; }
+  .pk-day-mark { width: 5px; border-radius: 3px 2px 3px 2px; box-shadow: var(--sg-sheet); }
+  .pk-day-row, .pk-notes-row, .pk-exam-next { border-radius: var(--sg-cut); }
+  .pk-day-row.is-on { background: color-mix(in srgb, var(--day-color, var(--accent)) 16%, var(--bg-card)); box-shadow: var(--sg-sheet); }
+  .pk-exam-count { border-radius: var(--sg-cut); background: var(--sg-pick); color: var(--sg-pick-ink); box-shadow: var(--sg-sheet); transform: rotate(-2deg); }
+  .pk-exam-count b { font-weight: 900; }
+  .pk-exam-bar { height: 12px; background: var(--sg-inside); box-shadow: var(--sg-hole); }
+  .pk-exam-bar i { background-image: repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.24) 0 8px, transparent 8px 18px); }
+  .pk-ahead-day + .pk-ahead-day { border-color: transparent; background: linear-gradient(var(--sg-line) 60%, transparent 0) 0 0 / 1.5px 13px repeat-y; }
+  .is-rows .pk-ahead-day + .pk-ahead-day { background: linear-gradient(90deg, var(--sg-line) 60%, transparent 0) 0 0 / 13px 1.5px repeat-x; }
+  .pk-ahead-head { align-items: center; }
+  .pk-ahead-head b { font-weight: 900; }
+  .pk-ahead-day.is-today .pk-ahead-head b { display: grid; place-items: center; min-width: 27px; height: 27px; margin: -1px 0; border-radius: 50%; background: var(--sg-disc); box-shadow: 0 1px 2px rgba(40, 30, 50, 0.3); color: var(--sg-disc-ink); font-size: 16px; line-height: 1; }
+  .is-rows .pk-ahead-day { grid-template-columns: 72px minmax(0, 1fr) 22px; }
+  .is-rows .pk-ahead-day.is-today .pk-ahead-head b { min-width: 22px; height: 22px; margin: 0 0 0 -2px; font-size: 13px; }
+  .pk-ahead-it { border-radius: 5px 4px 6px 3px; background: color-mix(in srgb, var(--sg-task) 24%, var(--bg-card)); }
+  button.pk-ahead-it:hover { background: color-mix(in srgb, var(--sg-task) 38%, var(--bg-card)); }
+  .pk-ahead-it.is-exam { background: var(--red-soft); }
+  .pk-ahead-it.is-event { background: color-mix(in srgb, var(--it-color, var(--sg-class)) 24%, var(--bg-card)); }
+  .pk-ahead-it.is-plan { background: none; box-shadow: none; outline: 1.5px dashed var(--sg-line); outline-offset: -1.5px; }
+  .uni-tt-now::before { top: -6px; left: -7px; width: 14px; height: 14px; background: var(--sg-disc); box-shadow: 0 0 0 1.5px var(--sg-ray); }
+  .study-fsrs-rate-key { color: var(--text-secondary); opacity: 1 !important; }
+  .btn-primary .mono { opacity: 1 !important; }
+  .pk-review .study-fsrs-rating-bar { margin: 0 -4px; padding: 8px 4px 6px; }
+}
