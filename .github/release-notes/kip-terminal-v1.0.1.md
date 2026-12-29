@@ -1,0 +1,1 @@
+- The CRT effect switch now shows in Settings > Appearance only while a Kip Terminal theme is on.

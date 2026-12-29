@@ -1,7 +1,7 @@
 {
   "id": "kip-terminal",
   "name": "Kip Terminal",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "PolyKit as an old amber CRT terminal, the same glow as Kip's face. A dark Phosphor theme and a light Paper theme, every word in monospace, and a CRT screen effect (scanlines and curved-glass shading) you can switch on and off.",
   "author": "AL-Sayed1",
   "homepage": "https://github.com/AL-Sayed1/polykit-theme-packs",

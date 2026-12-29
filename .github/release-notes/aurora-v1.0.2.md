@@ -1,0 +1,1 @@
+- The switch that holds the sky still now shows in Settings > Appearance only while Aurora or Aurora Dawn is on.

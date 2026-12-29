@@ -28,9 +28,12 @@ test('the settings row turns the CRT effect off and on', async () => {
     const box = row.row.querySelector('#kip-terminal-crt-toggle');
     assert.ok(box, 'the toggle is in the row');
     assert.strictEqual(box.checked, true);
+    assert.ok(row.row.classList.contains('hidden'), 'another theme is on');
+    row.row.ownerDocument.documentElement.setAttribute('data-pk-theme', 'kip-terminal:phosphor');
     h.app.type(box, false);
     await h.settle();
     assert.strictEqual(box.checked, false);
+    assert.ok(!row.row.classList.contains('hidden'));
     assert.deepStrictEqual(h.problems.filter((p) => p.level === 'error'), []);
   } finally {
     await h.close();

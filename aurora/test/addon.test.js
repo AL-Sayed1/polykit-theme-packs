@@ -23,9 +23,13 @@ test('the drift setting can be turned off', async () => {
   try {
     const box = h.app.settingsRows[0].row.querySelector('#aurora-drift-toggle');
     assert.strictEqual(box.checked, true);
+    const { row } = h.app.settingsRows[0];
+    assert.ok(row.classList.contains('hidden'), 'another theme is on');
+    row.ownerDocument.documentElement.setAttribute('data-pk-theme', 'aurora:night');
     h.app.type(box, false);
     await h.settle();
     assert.strictEqual(box.checked, false);
+    assert.ok(!row.classList.contains('hidden'));
     assert.deepStrictEqual(h.problems.filter((p) => p.level === 'error'), []);
   } finally {
     await h.close();

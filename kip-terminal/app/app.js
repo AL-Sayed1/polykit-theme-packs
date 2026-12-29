@@ -149,6 +149,8 @@ PolyKitAddons.register('kip-terminal', async (api) => {
       layer = null;
     }
     if (box) box.checked = enabled();
+    // The switch is there while one of these themes is on. PolyKit gives an addon's rows a card of their own, which goes with it.
+    for (const el of [row, row.parentElement]) el?.classList.toggle('hidden', !ours());
   };
 
   const setEnabled = (on) => {
