@@ -1,0 +1,1 @@
+- The sky dims behind Help, Notebooks and Decks, so text stays easy to read.

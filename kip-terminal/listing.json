@@ -1,4 +1,22 @@
 {
   "category": "Themes",
-  "summary": "An amber CRT terminal, dark or light, with switchable scanlines and glass shading."
+  "tags": [
+    "Dark",
+    "Light",
+    "Retro"
+  ],
+  "summary": "An amber screen from 1983, scanlines and all.",
+  "description": [
+    "Everything in glowing amber monospace, with scanlines you can switch off when your eyes ask for it."
+  ],
+  "pictures": [
+    {
+      "file": "store/1.webp",
+      "caption": "Phosphor, for late nights"
+    },
+    {
+      "file": "store/2.webp",
+      "caption": "Paper, for daylight"
+    }
+  ]
 }

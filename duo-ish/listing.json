@@ -1,4 +1,26 @@
 {
   "category": "Themes",
-  "summary": "Bright green, chunky buttons that press down and rounded letters, by day or by night."
+  "tags": [
+    "Light",
+    "Dark",
+    "Playful"
+  ],
+  "summary": "Bright green, round letters and buttons that go click.",
+  "description": [
+    "Thick outlines, bold letters and chunky buttons that press down. For days when studying should feel like a game."
+  ],
+  "pictures": [
+    {
+      "file": "store/1.webp",
+      "caption": "Duo-ish by day"
+    },
+    {
+      "file": "store/2.webp",
+      "caption": "Duo-ish by night"
+    },
+    {
+      "file": "store/3.webp",
+      "caption": "Tasks, with buttons that press down"
+    }
+  ]
 }

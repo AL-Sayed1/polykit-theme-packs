@@ -1,4 +1,26 @@
 {
   "category": "Themes",
-  "summary": "Stitched linen and embroidered sage by day, dark green wool by night."
+  "tags": [
+    "Light",
+    "Dark",
+    "Calm"
+  ],
+  "summary": "Stitched linen by day, dark green wool by night.",
+  "description": [
+    "Undyed flax, sage book cloth and embroidered leaves, with stitched hems around every card. The night side is dark green wool."
+  ],
+  "pictures": [
+    {
+      "file": "store/1.webp",
+      "caption": "Linen, by day"
+    },
+    {
+      "file": "store/2.webp",
+      "caption": "Moss, by night"
+    },
+    {
+      "file": "store/3.webp",
+      "caption": "The Study Hub in linen"
+    }
+  ]
 }

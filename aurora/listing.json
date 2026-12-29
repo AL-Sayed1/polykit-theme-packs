@@ -1,4 +1,26 @@
 {
   "category": "Themes",
-  "summary": "The northern lights drift behind frosted glass, at night or at first light."
+  "tags": [
+    "Dark",
+    "Light",
+    "Animated"
+  ],
+  "summary": "The northern lights drift behind frosted glass.",
+  "description": [
+    "A slow, quiet sky behind your day: green and violet at night, pale and pink at first light. Hold it still in Settings if you like it calm."
+  ],
+  "pictures": [
+    {
+      "file": "store/1.webp",
+      "caption": "Aurora, for the evening"
+    },
+    {
+      "file": "store/2.webp",
+      "caption": "Aurora Dawn, for the morning"
+    },
+    {
+      "file": "store/3.webp",
+      "caption": "The Study Hub at first light"
+    }
+  ]
 }
