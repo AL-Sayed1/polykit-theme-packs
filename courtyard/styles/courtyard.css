@@ -1,0 +1,253 @@
+/* Courtyard. Applies only while Courtyard or Lantern is in use. Everything here is plaster, glazed tile or brass: a tiled wall
+   at the foot of the sidebar, three niches in Up next, a ring of tiles round the focus timer, and a mosaic border on cards. */
+html[data-pk-theme="courtyard:noon"] {
+  --cy-plaster: url('../images/plaster-day.webp');
+  --cy-light: linear-gradient(transparent, transparent);
+  --cy-tiles: url('../images/tiles-day.webp');
+  --cy-merlons: url('../images/merlons-day.svg');
+  --cy-border: url('../images/border-day.svg');
+  --cy-arches: url('../images/arches-day.webp');
+  --cy-ring: url('../images/ring-day.webp');
+  --cy-glaze: #1B4C91;             /* a glazed tile you can press, and its ink */
+  --cy-glaze-ink: #FFFFFF;
+  --cy-shine: rgba(255, 255, 255, 0.17);
+  --cy-foot: rgba(12, 20, 40, 0.34);
+  --cy-brass: #C08A2E;
+  --cy-star: #E2A233;              /* today, and its ink */
+  --cy-star-ink: #1D2338;
+  --cy-class: #1C6FA8;             /* classes and tasks in the calendar */
+  --cy-task: #1E8A5C;
+  --cy-tint: 0.15;
+  --cy-plate: #FDFBF5;
+}
+html[data-pk-theme="courtyard:lantern"] {
+  --cy-plaster: url('../images/plaster-night.webp');
+  --cy-light: url('../images/lantern-light.webp');
+  --cy-tiles: url('../images/tiles-night.webp');
+  --cy-merlons: url('../images/merlons-night.svg');
+  --cy-border: url('../images/border-night.svg');
+  --cy-arches: url('../images/arches-night.webp');
+  --cy-ring: url('../images/ring-night.webp');
+  --cy-glaze: #F0B95A;
+  --cy-glaze-ink: #1A1608;
+  --cy-shine: rgba(255, 255, 255, 0.24);
+  --cy-foot: rgba(70, 36, 0, 0.4);
+  --cy-brass: #B9853A;
+  --cy-star: #F0B95A;
+  --cy-star-ink: #1A1608;
+  --cy-class: #6FA8EE;
+  --cy-task: #6CC596;
+  --cy-tint: 0.19;
+  --cy-plate: #121B35;
+}
+/* An eight-pointed star: two squares, one turned. */
+html[data-pk-theme^="courtyard:"] {
+  --cy-khatam: polygon(50% 0, 64.6% 14.6%, 85.4% 14.6%, 85.4% 35.4%, 100% 50%, 85.4% 64.6%, 85.4% 85.4%, 64.6% 85.4%, 50% 100%, 35.4% 85.4%, 14.6% 85.4%, 14.6% 64.6%, 0 50%, 14.6% 35.4%, 14.6% 14.6%, 35.4% 14.6%);
+}
+html[data-pk-theme^="courtyard:"] ::selection { background: color-mix(in srgb, var(--accent) 28%, transparent); }
+html[data-pk-theme^="courtyard:"] :focus-visible { outline-color: var(--accent); }
+
+/* Letters. Even-width figures are Mada's default, so clocks keep still; only code (and Kip's screen, an SVG) needs a monospaced face. */
+html[data-pk-theme^="courtyard:"] body { --font-mono: var(--font-sans); }
+html[data-pk-theme^="courtyard:"] :is(pre, code, samp, svg, .code-block, .doc-preview-pre, .pk-transclude-src) { --font-mono: 'JetBrains Mono', 'SF Mono', ui-monospace, Consolas, monospace; }
+:where(html[data-pk-theme^="courtyard:"]) :where(button, input, select, textarea) { font-family: inherit; }
+html[data-pk-theme^="courtyard:"] :is(.dash-date, .nav-section-label, .win-platform-badge, .field-label, .stat-label, .spotlight-countdown-label, .cal-month-weekday, .uni-tt-header > div, .pk-cal-weekdays span, .companion-pulse-label) {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+html[data-pk-theme^="courtyard:"] .dash-date { font-size: 12.5px; color: var(--cy-brass-ink, var(--accent)); }
+html[data-pk-theme^="courtyard:"] .dash-title { font-size: 46px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.12; }
+html[data-pk-theme^="courtyard:"] :is(.toolbar-title, .cal-period-title) { font-family: var(--font-display); font-size: 20px; font-weight: 600; letter-spacing: 0; }
+html[data-pk-theme^="courtyard:"] .brand-name { font-size: 20px; font-weight: 600; letter-spacing: 0; }
+html[data-pk-theme^="courtyard:"] .section-heading { font-family: var(--font-display); font-size: 17px; font-weight: 600; letter-spacing: 0; }
+html[data-pk-theme^="courtyard:"] .spotlight-title { font-family: var(--font-display); font-size: 25px; font-weight: 600; letter-spacing: 0; }
+html[data-pk-theme^="courtyard:"] .pk-nb-editor .pk-prose { font-family: 'Courtyard Text', 'Plus Jakarta Sans', var(--font-arabic); }
+
+/* The wall: worked plaster, and after dark the lamp's stars on it. */
+html[data-pk-theme^="courtyard:"] .main-column {
+  background-image: var(--cy-light), var(--cy-plaster);
+  background-position: right top, 0 0;
+  background-size: 1300px 900px, 512px 512px;
+  background-repeat: no-repeat, repeat;
+}
+html[data-pk-theme^="courtyard:"] .pk-settings .pk-set-side { padding: 12px; border-radius: 8px; background: var(--bg-card); box-shadow: var(--shadow-card); }
+
+/* The sidebar's wall is tiled from the floor up, with stepped battlements along the top row. The addon's script measures how high. */
+html[data-pk-theme^="courtyard:"] .sidebar {
+  position: relative;
+  isolation: isolate;
+  border-right-color: color-mix(in srgb, var(--cy-brass) 45%, transparent);
+  background-color: var(--bg-sidebar);
+  background-image: var(--cy-merlons), var(--cy-plaster);
+  background-position: left 0 bottom var(--cy-tiled, 170px), 0 0;
+  background-size: 36px 24px, 512px 512px;
+  background-repeat: repeat-x, repeat;
+}
+html[data-pk-theme^="courtyard:"] .sidebar::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  z-index: -1;
+  height: var(--cy-tiled, 170px);
+  background: var(--cy-tiles) center top / 180px 155.7px;
+  box-shadow: inset 0 9px 9px -9px rgba(20, 14, 0, 0.6);
+  pointer-events: none;
+}
+html[data-pk-theme="courtyard:lantern"] .sidebar::after { background-image: radial-gradient(90% 80% at 80% 0, rgba(255, 176, 80, 0.2), transparent 70%), var(--cy-tiles); background-size: 100% 100%, 180px 155.7px; }
+html[data-pk-theme^="courtyard:"] .sidebar :is(.account-dock-card, .footer-icon-btn:not(.active)) { border-color: transparent; background: var(--cy-plate); box-shadow: 0 0 0 1px rgba(20, 24, 40, 0.22), 0 2px 5px rgba(12, 14, 26, 0.28); }
+html[data-pk-theme^="courtyard:"] .sidebar .footer-icon-btn:not(.active):hover { background: var(--bg-elevated); }
+html[data-pk-theme^="courtyard:"] .sidebar .sidebar-footer { border-top-color: transparent; }
+html[data-pk-theme^="courtyard:"] .app-shell.sidebar-collapsed .account-dock-card { box-shadow: 0 0 0 1px rgba(20, 24, 40, 0.22), 0 2px 5px rgba(12, 14, 26, 0.28); }
+
+/* What you press is a glazed tile: light along its top, a darker foot, and it sinks when pressed. */
+html[data-pk-theme^="courtyard:"] :is(.btn-primary:not(.is-syncing, .pk-big), .sidebar .nav-btn.active) {
+  border-color: transparent;
+  background: linear-gradient(180deg, var(--cy-shine), rgba(255, 255, 255, 0.05) 46%, transparent 54%), var(--cy-glaze);
+  color: var(--cy-glaze-ink);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 -2px 0 var(--cy-foot), 0 1px 3px rgba(12, 14, 26, 0.32);
+}
+html[data-pk-theme^="courtyard:"] .btn-primary:not(.is-syncing, .pk-big):hover:not(:disabled) { background: linear-gradient(180deg, var(--cy-shine), rgba(255, 255, 255, 0.05) 46%, transparent 54%), var(--accent-hover); }
+html[data-pk-theme^="courtyard:"] .btn-primary:not(.is-syncing, .pk-big):active:not(:disabled) { transform: translateY(1px); box-shadow: inset 0 2px 3px var(--cy-foot); }
+html[data-pk-theme^="courtyard:"] .sidebar .nav-btn.active { --ai: var(--cy-glaze-ink); font-weight: 700; }
+html[data-pk-theme^="courtyard:"] .sidebar .nav-btn.active :is(.nav-icon, .nav-btn-left) { color: inherit; }
+html[data-pk-theme^="courtyard:"] .sidebar .nav-btn.active .nav-badge { background: var(--cy-glaze-ink); color: var(--cy-glaze); }
+html[data-pk-theme="courtyard:lantern"] .sidebar .nav-btn.active .nav-badge { color: var(--cy-star); }
+html[data-pk-theme^="courtyard:"] .nav-btn.active::before { content: none; }
+html[data-pk-theme^="courtyard:"] .spotlight-card .btn-primary:not(.is-syncing) { --cy-glaze: var(--hero-primary-bg); --cy-glaze-ink: var(--hero-primary-fg); --accent-hover: var(--hero-primary-hover); }
+html[data-pk-theme^="courtyard:"] .btn { font-size: 13.5px; font-weight: 600; }
+html[data-pk-theme^="courtyard:"] .btn-primary { font-weight: 700; }
+
+/* Cards are plaster panels with a mosaic border along the top. */
+html[data-pk-theme^="courtyard:"] :is(.card:not(.dash-companion-card), .stat-card) {
+  position: relative;
+  background-image: linear-gradient(var(--cy-brass), var(--cy-brass)), var(--cy-border);
+  background-position: 0 8px, left 0 top 0;
+  background-size: 100% 1px, 40px 8px;
+  background-repeat: no-repeat, repeat-x;
+}
+html[data-pk-theme^="courtyard:"] .card > .section-heading > span:first-child::before {
+  content: '';
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  margin-inline-end: 8px;
+  background: var(--cy-brass);
+  clip-path: var(--cy-khatam);
+  vertical-align: -1px;
+}
+
+/* Up next: a wall with three tiled niches, between the class and the countdown where there is room for them. */
+html[data-pk-theme^="courtyard:"] .spotlight-card:is(*, :has(.spotlight-countdown)) {
+  position: relative;
+  border: 0;
+  border-radius: 8px;
+  background: radial-gradient(120% 180% at 62% 0, rgba(255, 255, 255, 0.1), transparent 60%), #13505A;
+  box-shadow: inset 0 0 0 1px #0A3038, inset 0 0 0 5px #13505A, inset 0 0 0 6px var(--cy-brass), 0 8px 18px -10px rgba(40, 30, 10, 0.55);
+}
+html[data-pk-theme="courtyard:lantern"] .spotlight-card:is(*, :has(.spotlight-countdown)) {
+  background: radial-gradient(46% 130% at 62% 78%, rgba(255, 160, 60, 0.2), transparent 72%), #0C1530;
+  box-shadow: inset 0 0 0 1px #050A18, inset 0 0 0 5px #0C1530, inset 0 0 0 6px var(--cy-brass), 0 8px 18px -10px rgba(3, 6, 16, 0.8);
+}
+@container (min-width: 860px) {
+  html[data-pk-theme^="courtyard:"] .spotlight-card::before {
+    content: '';
+    position: absolute;
+    inset: 6px 200px 6px auto;
+    width: min(356px, 38%);
+    background: var(--cy-arches) center bottom / contain no-repeat;
+    pointer-events: none;
+  }
+}
+html[data-pk-theme^="courtyard:"] .spotlight-card > * { position: relative; }
+html[data-pk-theme^="courtyard:"] .spotlight-countdown-digits { background: none; color: var(--hero-accent); font-size: 36px; font-weight: 500; letter-spacing: 0.01em; }
+html[data-pk-theme="courtyard:lantern"] .spotlight-countdown-digits { text-shadow: 0 0 16px rgba(255, 176, 80, 0.45); }
+
+/* Corners: cut plaster. */
+html[data-pk-theme^="courtyard:"] :is(.card, .stat-card, .dash-companion-card, .cal-toolbar, .cal-filter-bar, .settings-group, .quizzes-toolbar, .study-arena-card, .cta-banner, .pk-ribbon-strip, .uni-timetable-scroll, .study-flashcard-box, .theme-swatch-card, .pk-summary-row, .study-exam-pacing-banner, .companion-speech-bubble, .pk-doc-head, .modal, .sheet, .spotlight-modal, .pk-menu, .toast, .code-block) { border-radius: 8px; }
+html[data-pk-theme^="courtyard:"] :is(.btn, .nav-btn, .input, .select, .textarea, .segmented, .segmented button, [class*="pill"], .nav-badge, .cal-inspector-item, .study-type-badge, .study-deck-chip, .cal-sub-chip, .kbd, .task-row, .study-deck-item, .pk-row, .pk-cal-day, .quiz-card, .study-mcq-opt, .study-match-row, .study-order-row, .study-dd-chip, .study-exam-hist-card, .study-fsrs-rate-btn, .imported-ics-row, .instructor-mini-card, .pk-nb-book, .pk-nb-card, .pk-nb-row, .pk-ov-course, .pk-ov-deck, .pk-ov-event, .pk-ov-streak, .pk-ov-journal, .pk-study-stats > div, .pk-side-create-btn, .account-dock-card, .btn-toolbar-icon, .btn-toolbar-pomo, .btn-toolbar-addon, .study-daily-hero-btn, .companion-pulse-tile, .pk-set-searchbox, .pk-settings .pk-set-tab, .pk-pomo-presets button, .cal-week-col, .master-item, .spotlight-item, .pk-docs-search, .pk-docs-navlink, .pk-doc-card, .pk-doc-map-card, .pk-doc-related-card, .pk-doc-key, .pk-doc-pager-link, .outlook-event-row, .pinned-card, .class-card) { border-radius: 5px; }
+html[data-pk-theme^="courtyard:"] .account-avatar { border-radius: 0; clip-path: var(--cy-khatam); width: 40px; height: 40px; font-size: 11px; background: var(--cy-star); color: var(--cy-star-ink); }
+
+/* What you have picked is turquoise plaster with a brass edge. */
+html[data-pk-theme^="courtyard:"] :is(.pk-set-tab.is-active, .pk-docs-navlink.is-active, .pk-nb-row.is-selected, .master-item.selected, .spotlight-item.spotlight-active, .study-deck-item.active, .study-daily-hero-btn) { background: var(--bg-active-row); color: var(--text-primary); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cy-brass) 70%, transparent); }
+html[data-pk-theme^="courtyard:"] .pk-docs-navlink.is-active::before { content: none; }
+html[data-pk-theme^="courtyard:"] .pk-docs-navlink.is-active svg { color: inherit; }
+/* Study Hub's tabs are arches. */
+html[data-pk-theme^="courtyard:"] .pk-study-tabs button.active { border-bottom-color: transparent; border-radius: 14px 14px 0 0 / 18px 18px 0 0; background: linear-gradient(var(--cy-brass), var(--cy-brass)) 0 100% / 100% 3px no-repeat, var(--bg-active-row); color: var(--text-primary); }
+html[data-pk-theme^="courtyard:"] .pk-doc-head { background: #13505A; box-shadow: inset 0 0 0 1px #0A3038, inset 0 0 0 5px #13505A, inset 0 0 0 6px var(--cy-brass); }
+html[data-pk-theme="courtyard:lantern"] .pk-doc-head { background: #0C1530; box-shadow: inset 0 0 0 1px #050A18, inset 0 0 0 5px #0C1530, inset 0 0 0 6px var(--cy-brass); }
+html[data-pk-theme^="courtyard:"] .pk-doc-head::after { content: none; }
+html[data-pk-theme^="courtyard:"] .pk-lms-onboard-banner .pk-summary-row { padding: 0; border: 0; }
+html[data-pk-theme^="courtyard:"] .settings-row:has(+ .settings-row.hidden:last-child) { border-bottom: 0; }
+
+/* A finished task is a star. */
+html[data-pk-theme^="courtyard:"] .task-check { width: 20px; height: 20px; border-radius: 4px; }
+html[data-pk-theme^="courtyard:"] .task-check:checked { width: 24px; height: 24px; margin: 0 -2px -2px; border: 0; border-radius: 0; background: var(--green); clip-path: var(--cy-khatam); }
+
+/* Calendar. Today is a brass star. Tasks are green and classes blue; PolyKit gives both the same green. */
+html[data-pk-theme^="courtyard:"] :is(.cal-event-chip, .cal-inspector-item, .cal-layer-swatch, .pk-cal-event) { --accent: var(--cy-task); --green: var(--cy-class); --blue: var(--course-c4); --ai: var(--course-c4); }
+html[data-pk-theme^="courtyard:"] .cal-layer-swatch { width: 11px; height: 11px; border-radius: 0; clip-path: var(--cy-khatam); }
+html[data-pk-theme^="courtyard:"] .cal-day-cell { border-radius: 5px; background: var(--bg-card); }
+html[data-pk-theme^="courtyard:"] .cal-day-cell:hover { background: var(--bg-card-subtle); }
+html[data-pk-theme^="courtyard:"] :is(.cal-day-cell, .cal-week-col).is-selected { border-color: var(--cy-brass); background: var(--bg-active-row); box-shadow: none; }
+html[data-pk-theme^="courtyard:"] .cal-day-num { --accent: transparent; --accent-on: var(--cy-star-ink); font-size: 14px; font-weight: 600; }
+html[data-pk-theme^="courtyard:"] :is(.cal-day-cell.is-today .cal-day-num, .cal-week-col-head .cal-day-num[style*="background"]) { width: 30px; height: 30px; margin: -4px; border-radius: 0; background: var(--cy-star) !important; clip-path: var(--cy-khatam); font-size: 12.5px; font-weight: 700; }
+html[data-pk-theme^="courtyard:"] :is(.cal-event-chip, .cal-inspector-item, .outlook-event-row, .pinned-card, .class-card) { position: relative; isolation: isolate; overflow: hidden; border-left-width: 3px; background: var(--bg-card); }
+html[data-pk-theme^="courtyard:"] :is(.cal-event-chip, .cal-inspector-item, .outlook-event-row, .pinned-card, .class-card)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-left: 3000px solid;
+  border-left-color: inherit;
+  opacity: var(--cy-tint);
+  pointer-events: none;
+}
+html[data-pk-theme^="courtyard:"] .cal-event-chip { border-radius: 3px; font-size: 11px; font-weight: 600; }
+/* A class is one glazed tile of its course's colour. */
+html[data-pk-theme^="courtyard:"] .uni-tt-block {
+  border: 0;
+  border-radius: 5px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16), transparent 40%), linear-gradient(var(--tt-bg, transparent), var(--tt-bg, transparent)), var(--bg-card);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tt-border, var(--accent)) 45%, transparent), inset 0 3px 0 var(--tt-border, var(--accent)), 0 1px 2px rgba(12, 14, 26, 0.16);
+}
+html[data-pk-theme="courtyard:lantern"] .uni-tt-block { background: linear-gradient(var(--tt-bg, transparent), var(--tt-bg, transparent)), var(--bg-card); }
+
+/* Answers: picked is brass, right is green, wrong is terracotta. */
+html[data-pk-theme^="courtyard:"] :is(.study-mcq-opt, .study-dd-chip).is-selected:not(.is-correct, .is-wrong) { border-color: var(--cy-brass); background: var(--bg-active-row); box-shadow: inset 0 0 0 1px var(--cy-brass); }
+
+/* Meters are laid tile by tile. */
+html[data-pk-theme^="courtyard:"] :is(.study-progress-track, .pk-ov-bar) { position: relative; height: 10px; border-radius: 2px; background: var(--border-medium); }
+html[data-pk-theme^="courtyard:"] :is(.study-progress-fill, .pk-ov-bar span) { border-radius: 0; }
+html[data-pk-theme^="courtyard:"] :is(.study-progress-track, .pk-ov-bar)::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255, 255, 255, 0.34), transparent 45%), repeating-linear-gradient(90deg, transparent 0 10px, var(--bg-card) 10px 11.5px); pointer-events: none; }
+html[data-pk-theme^="courtyard:"] .pk-ov-day .pk-ov-day-fill { border-radius: 2px; background-image: repeating-linear-gradient(0deg, transparent 0 8px, var(--bg-card) 8px 9.5px); }
+
+/* The focus timer sits in a ring of tiles, which takes the place of PolyKit's tick marks. */
+html[data-pk-theme^="courtyard:"] .pk-pomo-dial::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: min(100cqw, 100cqh);
+  height: min(100cqw, 100cqh);
+  margin: auto;
+  border-radius: 50%;
+  background: var(--cy-ring) center / contain no-repeat;
+  box-shadow: 0 2px 7px -1px rgba(30, 22, 6, 0.4);
+}
+html[data-pk-theme^="courtyard:"] .pk-pomo { --pk-pomo-tone: var(--cy-brass); }
+html[data-pk-theme="courtyard:lantern"] .pk-pomo { --pk-pomo-tone: var(--cy-star); }
+html[data-pk-theme^="courtyard:"] .pk-pomo:is([data-phase="short_break"], [data-phase="long_break"]) { --pk-pomo-tone: var(--cy-task); }
+html[data-pk-theme^="courtyard:"] .pk-pomo-phase { color: var(--text-primary); }
+html[data-pk-theme^="courtyard:"] .pk-pomo-ticks { opacity: 0; }
+html[data-pk-theme^="courtyard:"] .pk-pomo-track { stroke: var(--border-hairline); stroke-width: 4; }
+html[data-pk-theme^="courtyard:"] .pk-pomo-fill { stroke-width: 4; }
+html[data-pk-theme^="courtyard:"] .pk-pomo-cycle i { width: 11px; height: 11px; border: 0; border-radius: 0; background: var(--border-strong); clip-path: var(--cy-khatam); }
+html[data-pk-theme^="courtyard:"] .pk-pomo-cycle i:is(.is-done, .is-current) { background: var(--pk-pomo-tone); }
+html[data-pk-theme^="courtyard:"] .pk-pomo-cycle i.is-current { opacity: 0.6; }
+
+/* PolyKit lays the soft accent over things that must stay visible: cards in customize mode, selected table cells and an
+   area marked in the PDF reader. */
+html[data-pk-theme^="courtyard:"] :is(.pk-bento-edit, .pk-sd-b-edit, .pk-rd-area),
+html[data-pk-theme^="courtyard:"] .selectedCell::after { --accent-soft: color-mix(in srgb, var(--accent) 15%, transparent); }
+html[data-pk-theme^="courtyard:"] .cal-stage-card { padding-top: 18px; }

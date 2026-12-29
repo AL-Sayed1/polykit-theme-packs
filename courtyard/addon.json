@@ -1,0 +1,31 @@
+{
+  "id": "courtyard",
+  "name": "Courtyard",
+  "version": "1.0.0",
+  "description": "A tiled courtyard to study in. Courtyard is midday: white plaster, a wall of glazed star tiles and brass-edged niches. Lantern is the same place after dark, when a pierced lamp throws stars across the wall. Every star is worked out from geometry, and headings have matching Arabic letters.",
+  "author": "AL-Sayed1",
+  "homepage": "https://github.com/AL-Sayed1/polykit-theme-packs",
+  "logo": "logo.png",
+  "polykit": ">=3.1.0",
+  "renderer": {
+    "scripts": [
+      "app/app.js"
+    ],
+    "styles": [
+      "styles/font.css",
+      "styles/courtyard.css"
+    ]
+  },
+  "windows": {
+    "kipPet": {
+      "styles": [
+        "styles/font.css"
+      ]
+    },
+    "kipPanel": {
+      "styles": [
+        "styles/font.css"
+      ]
+    }
+  }
+}
