@@ -45,7 +45,7 @@ html[data-pk-theme^="duo-ish:"] :is(pre, code, samp, svg, .code-block, .doc-prev
 }
 /* Headings and small labels are heavy. */
 html[data-pk-theme^="duo-ish:"] :is(h1, h2, h3, .dash-title, .toolbar-title, .section-heading, .pk-nb-title) { font-weight: 800; }
-html[data-pk-theme^="duo-ish:"] :is(.dash-date, .nav-section-label, .field-label, .nav-badge, .pill, .stat-label, .stat-value, .spotlight-countdown-digits, .cal-month-weekday, .cal-day-num, .uni-tt-header > div, .uni-tt-block-code, .pk-pomo-time, .pk-cal-weekdays span) { font-weight: 800; }
+html[data-pk-theme^="duo-ish:"] :is(.dash-date, .nav-section-label, .field-label, .nav-badge, .pill, .stat-label, .stat-value, .spotlight-countdown-digits, .uni-tt-header > div, .uni-tt-block-code, .pk-pomo-time, .pk-cal-weekdays span) { font-weight: 800; }
 /* Controls PolyKit gives no font would show the system's; :where keeps this weaker than any rule PolyKit does have. */
 :where(html[data-pk-theme^="duo-ish:"]) :where(button, input, select, textarea) { font-family: inherit; }
 
@@ -130,13 +130,13 @@ html[data-pk-theme^="duo-ish:"] .pk-study-tabs button.active { border-bottom-col
 /* Tiles: anything PolyKit draws as a thin grey box is a white (or slate) one with a thick outline and a lip.
    --duo-ish-edge is the outline's colour. The base rules sit in :where, so PolyKit's own states still win over them. */
 html[data-pk-theme^="duo-ish:"] { --duo-ish-edge: var(--duo-ish-line); }
-:where(html[data-pk-theme^="duo-ish:"]) :is(.task-row, .cal-day-cell, .cal-week-col, .study-deck-item, .pk-row, .pk-cal-day, .quiz-card, .study-mcq-opt, .study-match-row, .study-order-row, .study-dd-chip, .study-exam-hist-card, .imported-ics-row, .instructor-mini-card, .pk-nb-book, .pk-nb-card, .pk-side-create-btn, .account-dock-card, .btn-toolbar-icon, .btn-toolbar-pomo, .btn-toolbar-addon, .study-daily-hero-btn) {
+:where(html[data-pk-theme^="duo-ish:"]) :is(.study-deck-item, .pk-row, .pk-cal-day, .quiz-card, .study-mcq-opt, .study-match-row, .study-order-row, .study-dd-chip, .study-exam-hist-card, .imported-ics-row, .instructor-mini-card, .pk-nb-book, .pk-nb-card, .pk-side-create-btn, .account-dock-card, .btn-toolbar-icon, .btn-toolbar-pomo, .btn-toolbar-addon, .study-daily-hero-btn) {
   border-color: var(--duo-ish-edge);
   border-radius: 12px;
   background: var(--bg-card);
   box-shadow: inset 0 0 0 1px var(--duo-ish-edge), inset 0 -3px 0 var(--duo-ish-edge);
 }
-html[data-pk-theme^="duo-ish:"] :is(.task-row, .cal-day-cell, .cal-week-col, .study-deck-item, .pk-row, .quiz-card, .pk-nb-book, .pk-nb-card):hover {
+html[data-pk-theme^="duo-ish:"] :is(.study-deck-item, .pk-row, .quiz-card, .pk-nb-book, .pk-nb-card):hover {
   border-color: var(--duo-ish-edge);
   background: var(--bg-card-subtle);
 }
@@ -148,13 +148,12 @@ html[data-pk-theme^="duo-ish:"] :is(.pk-ov-course, .pk-ov-deck, .pk-ov-event, .p
   box-shadow: inset 0 0 0 1px var(--duo-ish-edge), inset 0 -3px 0 var(--duo-ish-edge);
 }
 html[data-pk-theme^="duo-ish:"] .pk-ov-event.is-soon { --duo-ish-edge: var(--duo-ish-gold-line); background: var(--amber-soft); }
-html[data-pk-theme^="duo-ish:"] .companion-pulse-tile { box-shadow: inset 0 -3px 0 var(--kip-card-tile-border); }
 html[data-pk-theme^="duo-ish:"] .sidebar .footer-icon-btn:not(.active) { background: var(--bg-card); box-shadow: inset 0 0 0 1px var(--duo-ish-line), inset 0 -3px 0 var(--duo-ish-line); }
 html[data-pk-theme^="duo-ish:"] .app-shell.sidebar-collapsed .account-dock-card { background: transparent; box-shadow: none; }
 
 /* Picked is blue, right is green, wrong is red: the fill, the outline and the lip together. (PolyKit marks some of its
    right and wrong rows !important.) */
-html[data-pk-theme^="duo-ish:"] :is(.task-row.is-selected, .cal-day-cell.is-selected, .cal-week-col.is-selected, .study-deck-item.active, .study-deck-item.is-combine-checked, .study-mcq-opt.is-selected, .study-dd-chip.is-selected, .study-exam-hist-card.is-active) {
+html[data-pk-theme^="duo-ish:"] :is(.study-deck-item.active, .study-deck-item.is-combine-checked, .study-mcq-opt.is-selected, .study-dd-chip.is-selected, .study-exam-hist-card.is-active) {
   --duo-ish-edge: var(--duo-ish-pick-line);
   border-color: var(--duo-ish-edge);
   background: var(--bg-active-row);
@@ -198,7 +197,7 @@ html[data-pk-theme^="duo-ish:"] .study-fsrs-rate-btn[data-rating="4"] { --duo-is
 html[data-pk-theme^="duo-ish:"] .study-fsrs-rate-btn.is-suggested { outline: 2px solid var(--duo-ish-focus); outline-offset: 1px; }
 
 /* Panels: the big boxes, on the same outline and lip. */
-html[data-pk-theme^="duo-ish:"] :is(.cal-toolbar, .cal-filter-bar, .settings-group, .quizzes-toolbar, .study-arena-card, .cta-banner) {
+html[data-pk-theme^="duo-ish:"] :is(.settings-group, .quizzes-toolbar, .study-arena-card, .cta-banner) {
   border-color: var(--duo-ish-line);
   border-radius: 16px;
   background: var(--bg-card);
@@ -220,12 +219,8 @@ html[data-pk-theme^="duo-ish:"] :is(.input:focus, .select:focus, .textarea:focus
 
 /* Calendar. Today is a gold coin. Kinds of event have a bright colour each; PolyKit names them by its accent, green,
    blue, red and AI colours, so those are set again on the event itself. */
-html[data-pk-theme^="duo-ish:"] .cal-day-num { --accent: var(--duo-ish-gold); --accent-on: var(--duo-ish-gold-ink); width: 24px; height: 24px; font-size: 12px; }
-html[data-pk-theme^="duo-ish:"] :is(.cal-day-cell, .pk-cal-day).is-today:not(.is-selected) { --duo-ish-edge: var(--duo-ish-gold-line); border-color: var(--duo-ish-edge); box-shadow: inset 0 0 0 1px var(--duo-ish-edge), inset 0 -3px 0 var(--duo-ish-edge); }
-html[data-pk-theme^="duo-ish:"] .cal-month-weekday { font-size: 11.5px; letter-spacing: 0.05em; }
-html[data-pk-theme^="duo-ish:"] .cal-layer-pill { border-color: var(--duo-ish-line); border-radius: 10px; font-weight: 700; }
-html[data-pk-theme^="duo-ish:"] .cal-layer-pill.active { box-shadow: inset 0 0 0 1px var(--duo-ish-line), inset 0 -2px 0 var(--duo-ish-line); }
-html[data-pk-theme^="duo-ish:"] :is(.cal-event-chip, .cal-inspector-item, .cal-layer-swatch, .pk-cal-event) {
+html[data-pk-theme^="duo-ish:"] .pk-cal-day.is-today:not(.is-selected) { --duo-ish-edge: var(--duo-ish-gold-line); border-color: var(--duo-ish-edge); box-shadow: inset 0 0 0 1px var(--duo-ish-edge), inset 0 -3px 0 var(--duo-ish-edge); }
+html[data-pk-theme^="duo-ish:"] :is(.cal-layer-swatch, .pk-cal-event) {
   --accent: var(--duo-ish-go);
   --green: var(--duo-ish-purple);
   --blue: var(--duo-ish-focus);
@@ -245,7 +240,7 @@ html[data-pk-theme^="duo-ish:"] .cal-layer-swatch { width: 10px; height: 10px; }
 
 /* Events: PolyKit gives them a coloured stripe on the left. Here the stripe's colour fills the whole block and its lip.
    Both layers take that colour with border-left-color: inherit, which is the only place an event's own colour is set. */
-html[data-pk-theme^="duo-ish:"] :is(.cal-event-chip, .cal-inspector-item, .outlook-event-row, .pinned-card, .class-card, .pk-cal-event, .pill[style*="border-left"]) {
+html[data-pk-theme^="duo-ish:"] :is(.pinned-card, .class-card, .pk-cal-event, .pill[style*="border-left"]) {
   --text-tertiary: var(--text-secondary);
   position: relative;
   isolation: isolate;
@@ -254,7 +249,7 @@ html[data-pk-theme^="duo-ish:"] :is(.cal-event-chip, .cal-inspector-item, .outlo
   background: var(--bg-card);
   color: var(--text-primary);
 }
-html[data-pk-theme^="duo-ish:"] :is(.cal-event-chip, .cal-inspector-item, .outlook-event-row, .pinned-card, .class-card, .pk-cal-event, .pill[style*="border-left"])::before {
+html[data-pk-theme^="duo-ish:"] :is(.pinned-card, .class-card, .pk-cal-event, .pill[style*="border-left"])::before {
   content: '';
   position: absolute;
   inset: 0;
@@ -264,7 +259,7 @@ html[data-pk-theme^="duo-ish:"] :is(.cal-event-chip, .cal-inspector-item, .outlo
   opacity: var(--duo-ish-tint);
   pointer-events: none;
 }
-html[data-pk-theme^="duo-ish:"] :is(.cal-event-chip, .cal-inspector-item, .outlook-event-row, .pinned-card, .class-card)::after {
+html[data-pk-theme^="duo-ish:"] :is(.pinned-card, .class-card)::after {
   content: '';
   position: absolute;
   inset: auto 0 0;
@@ -275,8 +270,7 @@ html[data-pk-theme^="duo-ish:"] :is(.cal-event-chip, .cal-inspector-item, .outlo
   opacity: 0.55;
   pointer-events: none;
 }
-html[data-pk-theme^="duo-ish:"] .cal-event-chip { padding: 3px 7px 5px; border-radius: 8px; font-weight: 700; }
-html[data-pk-theme^="duo-ish:"] :is(.cal-inspector-item, .outlook-event-row, .pinned-card, .class-card) { padding-bottom: 12px; border-radius: 12px; }
+html[data-pk-theme^="duo-ish:"] :is(.pinned-card, .class-card) { padding-bottom: 12px; border-radius: 12px; }
 html[data-pk-theme^="duo-ish:"] .pk-cal-event { border-radius: 5px; font-weight: 700; }
 :where(html[data-pk-theme^="duo-ish:"]) .uni-tt-block {
   border: 0;
