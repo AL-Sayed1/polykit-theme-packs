@@ -63,9 +63,9 @@ html[data-pk-theme^="scissors-glue:"] :focus-visible { outline-color: var(--acce
 html[data-pk-theme^="scissors-glue:"] body { --font-mono: var(--font-sans); }
 html[data-pk-theme^="scissors-glue:"] :is(pre, code, samp, svg, .code-block, .doc-preview-pre, .pk-transclude-src) { --font-mono: 'JetBrains Mono', 'SF Mono', ui-monospace, Consolas, monospace; }
 :where(html[data-pk-theme^="scissors-glue:"]) :where(button, input, select, textarea) { font-family: inherit; }
-html[data-pk-theme^="scissors-glue:"] :is(.mono, .stat-value, .cal-day-num, .pk-pomo-time, .nav-badge, .task-due, .uni-tt-block-meta, .spotlight-countdown-digits, td, time) { font-variant-numeric: tabular-nums; }
-html[data-pk-theme^="scissors-glue:"] :is(.win-platform-badge, .field-label, .stat-label, .cal-month-weekday, .uni-tt-header > div, .pk-cal-weekdays span, .companion-pulse-label) { font-size: 12px; font-weight: 600; letter-spacing: 0; text-transform: none; }
-html[data-pk-theme^="scissors-glue:"] :is(.dash-title, .dash-date, .toolbar-title, .cal-period-title, .brand-name, .section-heading, .spotlight-title, .spotlight-countdown-digits, .spotlight-countdown-label, .stat-value, .pk-pomo-time, .pk-pomo-phase, .nav-section-label, .cal-day-num, .pk-ov-ring-text strong) { font-family: var(--font-display); letter-spacing: 0.005em; text-transform: none; }
+html[data-pk-theme^="scissors-glue:"] :is(.mono, .stat-value, .pk-pomo-time, .nav-badge, .task-due, .uni-tt-block-meta, .spotlight-countdown-digits, td, time) { font-variant-numeric: tabular-nums; }
+html[data-pk-theme^="scissors-glue:"] :is(.win-platform-badge, .field-label, .stat-label, .uni-tt-header > div, .pk-cal-weekdays span) { font-size: 12px; font-weight: 600; letter-spacing: 0; text-transform: none; }
+html[data-pk-theme^="scissors-glue:"] :is(.dash-title, .dash-date, .toolbar-title, .cal-period-title, .brand-name, .section-heading, .spotlight-title, .spotlight-countdown-digits, .spotlight-countdown-label, .stat-value, .pk-pomo-time, .pk-pomo-phase, .nav-section-label, .pk-ov-ring-text strong) { font-family: var(--font-display); letter-spacing: 0.005em; text-transform: none; }
 html[data-pk-theme^="scissors-glue:"] :is(h1, h2, h3, h4) { letter-spacing: 0.005em; }
 html[data-pk-theme^="scissors-glue:"] .dash-date { color: var(--red-fg); font-size: 19px; font-weight: 400; }
 html[data-pk-theme="scissors-glue:moonlight"] .dash-date { color: var(--accent); }
@@ -110,7 +110,7 @@ html[data-pk-theme="scissors-glue:moonlight"] .sidebar .nav-badge { background: 
 html[data-pk-theme^="scissors-glue:"] .sidebar .account-avatar { border: 0; border-radius: 50%; background: #FFC83D; color: #3A2A00; }
 
 /* Sheets lie on the page. */
-html[data-pk-theme^="scissors-glue:"] :is(.card:not(.dash-companion-card), .stat-card, .settings-group, .cal-toolbar, .cal-filter-bar, .quizzes-toolbar, .study-arena-card, .cta-banner, .pk-ribbon-strip, .study-flashcard-box, .pk-summary-row, .study-exam-pacing-banner, .pk-doc-head, .pk-store-foot, .dash-companion-card) { border: 0; border-radius: var(--sg-cut-big); box-shadow: var(--shadow-card); }
+html[data-pk-theme^="scissors-glue:"] :is(.card:not(.dash-companion-card), .stat-card, .settings-group, .quizzes-toolbar, .study-arena-card, .cta-banner, .pk-ribbon-strip, .study-flashcard-box, .pk-summary-row, .study-exam-pacing-banner, .pk-doc-head, .pk-store-foot, .dash-companion-card) { border: 0; border-radius: var(--sg-cut-big); box-shadow: var(--shadow-card); }
 html[data-pk-theme^="scissors-glue:"] :is(.modal, .sheet, .spotlight-modal, .toast) { border: 0; border-radius: 16px 13px 17px 14px; }
 html[data-pk-theme^="scissors-glue:"] .pk-settings .pk-set-side { padding: 12px; border-radius: var(--sg-cut-big); background: var(--bg-card); box-shadow: var(--shadow-card); }
 html[data-pk-theme^="scissors-glue:"] .uni-timetable-scroll { border-radius: var(--sg-cut); }
@@ -137,8 +137,8 @@ html[data-pk-theme^="scissors-glue:"] .spotlight-countdown-digits { background: 
 }
 
 /* Slips of paper on a sheet. */
-html[data-pk-theme^="scissors-glue:"] :is(.task-row, .study-deck-item, .pk-row, .quiz-card, .study-mcq-opt, .study-match-row, .study-order-row, .study-dd-chip, .study-exam-hist-card, .imported-ics-row, .instructor-mini-card, .pk-nb-card, .pk-ov-course, .pk-ov-deck, .pk-ov-event, .pk-ov-streak, .study-daily-hero-btn, .companion-pulse-tile, .pk-doc-card, .pk-doc-map-card, .pk-doc-related-card, .pk-doc-pager-link, .master-item, .theme-swatch-card, .pk-study-stats > div, .pk-side-create-btn, .study-type-badge) { border-color: transparent; border-radius: var(--sg-cut); box-shadow: var(--sg-sheet); }
-html[data-pk-theme^="scissors-glue:"] :is(.task-row, .study-deck-item, .pk-nb-card, .pk-ov-course, .pk-ov-deck, .study-mcq-opt, .pk-doc-card, .pk-doc-map-card):nth-child(even) { border-radius: var(--sg-cut-b); }
+html[data-pk-theme^="scissors-glue:"] :is(.study-deck-item, .pk-row, .quiz-card, .study-mcq-opt, .study-match-row, .study-order-row, .study-dd-chip, .study-exam-hist-card, .imported-ics-row, .instructor-mini-card, .pk-nb-card, .pk-ov-course, .pk-ov-deck, .pk-ov-event, .pk-ov-streak, .study-daily-hero-btn, .pk-doc-card, .pk-doc-map-card, .pk-doc-related-card, .pk-doc-pager-link, .master-item, .theme-swatch-card, .pk-study-stats > div, .pk-side-create-btn, .study-type-badge) { border-color: transparent; border-radius: var(--sg-cut); box-shadow: var(--sg-sheet); }
+html[data-pk-theme^="scissors-glue:"] :is(.study-deck-item, .pk-nb-card, .pk-ov-course, .pk-ov-deck, .study-mcq-opt, .pk-doc-card, .pk-doc-map-card):nth-child(even) { border-radius: var(--sg-cut-b); }
 html[data-pk-theme^="scissors-glue:"] .spotlight-item { border-radius: var(--sg-cut); }
 
 /* Holes cut through it: what you write in, what fills up, what you switch. */
@@ -160,8 +160,8 @@ html[data-pk-theme^="scissors-glue:"] .toggle-switch:checked { background: var(-
 html[data-pk-theme^="scissors-glue:"] .toggle-switch-sm::after { top: 3px; left: 3px; }
 
 /* Buttons are thick paper: they lift when you point at them and lie flat when you press. */
-html[data-pk-theme^="scissors-glue:"] :is(.btn:not(.btn-ghost, .btn-pin, .pk-big), .btn-toolbar-icon, .btn-toolbar-pomo, .btn-toolbar-addon, .pk-pomo-presets button, .study-fsrs-rate-btn, .cal-layer-pill) { border: 0; border-radius: var(--sg-cut); font-weight: 600; box-shadow: var(--sg-sheet); transition: transform 120ms ease, box-shadow 120ms ease; }
-html[data-pk-theme^="scissors-glue:"] :is(.btn:not(.btn-ghost, .btn-pin, .pk-big, .btn-primary, .btn-danger, .btn-ai), .btn-toolbar-icon, .btn-toolbar-pomo, .btn-toolbar-addon, .pk-pomo-presets button, .study-fsrs-rate-btn, .cal-layer-pill) { background-color: var(--bg-elevated); }
+html[data-pk-theme^="scissors-glue:"] :is(.btn:not(.btn-ghost, .btn-pin, .pk-big), .btn-toolbar-icon, .btn-toolbar-pomo, .btn-toolbar-addon, .pk-pomo-presets button, .study-fsrs-rate-btn) { border: 0; border-radius: var(--sg-cut); font-weight: 600; box-shadow: var(--sg-sheet); transition: transform 120ms ease, box-shadow 120ms ease; }
+html[data-pk-theme^="scissors-glue:"] :is(.btn:not(.btn-ghost, .btn-pin, .pk-big, .btn-primary, .btn-danger, .btn-ai), .btn-toolbar-icon, .btn-toolbar-pomo, .btn-toolbar-addon, .pk-pomo-presets button, .study-fsrs-rate-btn) { background-color: var(--bg-elevated); }
 html[data-pk-theme^="scissors-glue:"] :is(.btn:not(.btn-ghost, .btn-pin, .pk-big), .btn-toolbar-icon, .pk-pomo-presets button, .study-fsrs-rate-btn):hover:not(:disabled) { transform: translateY(-1px); box-shadow: var(--shadow-card); }
 html[data-pk-theme^="scissors-glue:"] :is(.btn:not(.btn-ghost, .btn-pin, .pk-big), .btn-toolbar-icon, .pk-pomo-presets button, .study-fsrs-rate-btn):active:not(:disabled) { transform: translateY(1px); box-shadow: 0 1px 1px rgba(30, 20, 40, 0.25); }
 html[data-pk-theme^="scissors-glue:"] .btn-ghost { border-radius: var(--sg-cut); }
@@ -177,21 +177,10 @@ html[data-pk-theme^="scissors-glue:"] :is(.pk-study-tabs, .pk-store-tabs) button
 
 /* Calendar. Tasks are green and classes blue; PolyKit gives both the same green. An event takes its colour from its left
    border, the only place PolyKit sets it. */
-html[data-pk-theme^="scissors-glue:"] :is(.cal-event-chip, .cal-inspector-item, .cal-layer-swatch, .pk-cal-event) { --accent: var(--sg-task); --green: var(--sg-class); --blue: var(--course-c4); --ai: var(--course-c4); }
+html[data-pk-theme^="scissors-glue:"] :is(.cal-layer-swatch, .pk-cal-event) { --accent: var(--sg-task); --green: var(--sg-class); --blue: var(--course-c4); --ai: var(--course-c4); }
 html[data-pk-theme^="scissors-glue:"] .cal-layer-swatch { border-radius: 50%; }
-html[data-pk-theme^="scissors-glue:"] :is(.cal-month-grid, .cal-month-weekdays) { gap: 0; }
-html[data-pk-theme^="scissors-glue:"] .cal-day-cell { position: relative; margin: 0; border: 0; border-radius: 0; background: linear-gradient(90deg, var(--sg-line) 55%, transparent 0) 0 0 / 9px 1px repeat-x, linear-gradient(var(--sg-line) 55%, transparent 0) 0 0 / 1px 9px repeat-y; }
-html[data-pk-theme^="scissors-glue:"] .cal-day-cell:nth-child(7n + 1) { background-size: 9px 1px, 0 0; }
-html[data-pk-theme^="scissors-glue:"] .cal-day-cell:hover { background-color: var(--bg-hover); }
-html[data-pk-theme^="scissors-glue:"] .cal-day-cell.is-selected { z-index: 1; border-radius: var(--sg-cut); background: var(--bg-active-row); box-shadow: var(--sg-sheet); }
-html[data-pk-theme^="scissors-glue:"] .cal-week-col { border-color: transparent; border-radius: var(--sg-cut); background: var(--bg-card-subtle); box-shadow: var(--sg-sheet); }
-html[data-pk-theme^="scissors-glue:"] .cal-week-col.is-selected { background: var(--bg-active-row); }
-html[data-pk-theme^="scissors-glue:"] .cal-day-num { font-size: 17px; font-weight: 400; }
-html[data-pk-theme^="scissors-glue:"] :is(.cal-day-cell.is-today .cal-day-num, .cal-week-col-head .cal-day-num[style*="background"]) { width: 26px; height: 26px; margin: -2px; border-radius: 50%; background: var(--sg-disc) !important; color: var(--sg-disc-ink) !important; font-weight: 900; box-shadow: var(--sg-sheet); }
-html[data-pk-theme^="scissors-glue:"] :is(.cal-event-chip, .cal-inspector-item, .outlook-event-row, .pinned-card, .class-card) { position: relative; isolation: isolate; border-width: 0 0 0 5px !important; border-radius: 5px 7px 6px 4px; background: transparent; overflow: hidden; }
-html[data-pk-theme^="scissors-glue:"] .cal-event-chip { border-left-width: 4px !important; font-weight: 500; }
-html[data-pk-theme^="scissors-glue:"] :is(.cal-event-chip, .cal-inspector-item, .outlook-event-row, .pinned-card, .class-card)::before { content: ''; position: absolute; inset: 0; z-index: -1; border-left: 3000px solid; border-left-color: inherit; opacity: var(--sg-tint); pointer-events: none; }
-html[data-pk-theme^="scissors-glue:"] :is(.cal-event-chip, .cal-inspector-item) { --text-tertiary: var(--text-secondary); }
+html[data-pk-theme^="scissors-glue:"] :is(.pinned-card, .class-card) { position: relative; isolation: isolate; border-width: 0 0 0 5px !important; border-radius: 5px 7px 6px 4px; background: transparent; overflow: hidden; }
+html[data-pk-theme^="scissors-glue:"] :is(.pinned-card, .class-card)::before { content: ''; position: absolute; inset: 0; z-index: -1; border-left: 3000px solid; border-left-color: inherit; opacity: var(--sg-tint); pointer-events: none; }
 html[data-pk-theme^="scissors-glue:"] .uni-tt-block { border: 0; border-radius: 8px 6px 9px 6px; background: linear-gradient(var(--tt-bg, transparent), var(--tt-bg, transparent)), var(--bg-card); box-shadow: var(--sg-sheet); }
 html[data-pk-theme^="scissors-glue:"] .uni-tt-block-code { font-weight: 700; }
 
