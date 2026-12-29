@@ -36,7 +36,7 @@ jobs:
       - uses: actions/checkout@v4
         with: { repository: AL-Sayed1/polykit-moodle-addon, path: moodle }
       - uses: actions/checkout@v4
-        with: { repository: AL-Sayed1/polykit-canvas-addon, ref: v4.4.0, path: canvas }
+        with: { repository: AL-Sayed1/polykit-canvas-addon, path: canvas }
       - uses: actions/setup-node@v4
         with:
           node-version: 22
