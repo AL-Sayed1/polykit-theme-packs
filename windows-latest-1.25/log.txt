@@ -1,12 +1,12 @@
-displays [{"size":{"width":1228,"height":691},"work":{"x":0,"y":0,"width":1536,"height":826},"scale":1.25}]
-moodle {"success":true,"baseUrl":"http://127.0.0.1:63305/moodle","userInfo":{"userid":99001,"username":"s99001001","fullname":"Layla Al-Mansoor","sitename":"Example University Moodle","userpictureurl":""}}
-canvas {"success":false,"message":"Cannot read properties of undefined (reading 'deleteFile')"}
-chalk-paper-blackboard done
-READ pixel-town-main-street moodle-assignments 4.47 "Submitted" rgb(47,111,69) on rgb(224,223,201) [pill pill-submitted < row-flex]
-READ pixel-town-main-street moodle-assignments 4.47 "Graded" rgb(47,111,69) on rgb(224,223,201) [pill pill-submitted < row-flex]
-READ pixel-town-main-street moodle-quizzes 4.47 "1 open · 1" rgb(47,111,69) on rgb(224,223,201) [pill pill-submitted mono < ]
-READ pixel-town-main-street moodle-quizzes 4.47 "1 open · 1" rgb(47,111,69) on rgb(224,223,201) [pill pill-submitted mono < ]
-pixel-town-main-street done
-pixel-town-rooftop done
-scissors-glue-morning done
-scissors-glue-moonlight done
+kip-terminal-paper done
+kip-terminal-paper.small done
+kip-terminal-phosphor done
+kip-terminal-phosphor.small done
+linen-sage-linen done
+linen-sage-linen.small done
+linen-sage-moss done
+linen-sage-moss.small done
+aurora-dawn done
+aurora-dawn.small done
+aurora-night done
+aurora-night.small done
