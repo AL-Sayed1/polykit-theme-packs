@@ -1,2 +1,15 @@
 displays [{"size":{"width":1024,"height":768},"work":{"x":0,"y":31,"width":1024,"height":677},"scale":1}]
 kip-terminal-paper done
+kip-terminal-phosphor done
+linen-sage-linen done
+linen-sage-moss done
+aurora-dawn done
+aurora-night done
+duo-ish-light done
+duo-ish-dark done
+chalk-paper-exercise-book done
+chalk-paper-blackboard done
+pixel-town-main-street done
+pixel-town-rooftop done
+scissors-glue-morning done
+scissors-glue-moonlight done
