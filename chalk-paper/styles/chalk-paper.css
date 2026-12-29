@@ -187,9 +187,11 @@ html[data-pk-theme^="chalk-paper:"] .btn:not(.btn-ghost, .btn-pin, .pk-big):acti
 html[data-pk-theme^="chalk-paper:"] .btn-danger { border-color: currentColor; }
 
 /* What you have picked is highlighted, in one stroke. */
-html[data-pk-theme^="chalk-paper:"] :is(.pk-set-tab.is-active, .pk-docs-navlink.is-active, .pk-nb-row.is-selected, .master-item.selected, .spotlight-item.spotlight-active, .segmented button.active, .pk-pomo-presets button[aria-pressed="true"]) { position: relative; isolation: isolate; border-color: transparent; background: transparent; color: var(--cp-mark-ink); box-shadow: none; --text-secondary: var(--cp-mark-ink); --text-tertiary: var(--cp-mark-ink); --accent: var(--cp-mark-ink); --bg-elevated: transparent; }
+html[data-pk-theme^="chalk-paper:"] :is(.pk-set-tab.is-active, .pk-docs-navlink.is-active, .pk-nb-row.is-selected, .master-item.selected, .spotlight-item.spotlight-active, .segmented button.active, .pk-pomo-presets button[aria-pressed="true"]) { position: relative; isolation: isolate; border-color: transparent; background: transparent; color: var(--cp-mark-ink); box-shadow: none; --text-primary: var(--cp-mark-ink); --text-secondary: var(--cp-mark-ink); --text-tertiary: var(--cp-mark-ink); --accent: var(--cp-mark-ink); --bg-elevated: transparent; }
 html[data-pk-theme^="chalk-paper:"] :is(.pk-set-tab.is-active, .pk-docs-navlink.is-active, .pk-nb-row.is-selected, .master-item.selected, .spotlight-item.spotlight-active, .segmented button.active, .pk-pomo-presets button[aria-pressed="true"])::before { content: ''; position: absolute; inset: 0; z-index: -1; width: auto; height: auto; border-radius: 0; background: var(--cp-mark); -webkit-mask: var(--cp-fill) 0 0 / 100% 100%; mask: var(--cp-fill) 0 0 / 100% 100%; }
 html[data-pk-theme^="chalk-paper:"] .pk-docs-navlink.is-active svg { color: inherit; }
+html[data-pk-theme^="chalk-paper:"] .master-item.selected :is([style*="color"], [class*="pill"]) { color: inherit !important; }
+html[data-pk-theme^="chalk-paper:"] .master-item.selected [class*="pill"] { border-color: transparent; background: color-mix(in srgb, currentColor 13%, transparent); }
 html[data-pk-theme^="chalk-paper:"] .segmented { background: transparent; }
 html[data-pk-theme^="chalk-paper:"] .study-deck-item.active, html[data-pk-theme^="chalk-paper:"] .study-daily-hero-btn { border-color: var(--cp-line); background: var(--bg-active-row); }
 html[data-pk-theme^="chalk-paper:"] :is(.pk-study-tabs, .pk-store-tabs) button.active { position: relative; border-bottom-color: transparent; color: var(--text-primary); font-weight: 700; }
@@ -275,3 +277,7 @@ html[data-pk-theme^="chalk-paper:"] .pk-pomo-cycle i { border-color: var(--cp-li
 html[data-pk-theme^="chalk-paper:"] :is(.pk-bento-edit, .pk-sd-b-edit, .pk-rd-area),
 html[data-pk-theme^="chalk-paper:"] .selectedCell::after { --accent-soft: color-mix(in srgb, var(--accent) 15%, transparent); }
 html[data-pk-theme^="chalk-paper:"] .settings-group { border-color: transparent; }
+
+/* The seventh and eighth course colours, which the campus addons use and a theme sets here. */
+html[data-pk-theme="chalk-paper:exercise-book"] { --course-c6: #A3416E; --course-c7: #6E5200; }
+html[data-pk-theme="chalk-paper:blackboard"] { --course-c6: #F0A6C6; --course-c7: #E3C46C; }
