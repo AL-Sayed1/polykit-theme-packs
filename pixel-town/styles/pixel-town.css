@@ -82,8 +82,7 @@ html[data-pk-theme^="pixel-town:"] .pk-nb-editor .pk-prose { font-family: 'Town 
 html[data-pk-theme^="pixel-town:"] :is(.nav-btn, .btn, .card, .task-row, .study-deck-item, .input, .select) { letter-spacing: -0.012em; }
 
 /* The page, with clouds (or stars) behind its title. */
-html[data-pk-theme^="pixel-town:"] .main-column { background: var(--bg-canvas); }
-html[data-pk-theme^="pixel-town:"] .main-column:has(#view-dashboard.active) { background: var(--pt-title) right 34px top 58px / calc(150 * var(--pt-px)) calc(34 * var(--pt-px)) no-repeat var(--bg-canvas); image-rendering: pixelated; }
+html[data-pk-theme^="pixel-town:"] #view-dashboard { background: var(--pt-title) left max(500px, 100% - 150 * var(--pt-px)) top 8px / calc(150 * var(--pt-px)) calc(34 * var(--pt-px)) no-repeat; image-rendering: pixelated; }
 html[data-pk-theme^="pixel-town:"] .toolbar { border-bottom: var(--pt-px) solid var(--pt-ink); }
 
 /* The sidebar is the view from Kip's window, standing on the street or the roof. */
