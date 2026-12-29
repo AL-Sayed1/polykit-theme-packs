@@ -1,0 +1,31 @@
+{
+  "category": "Themes",
+  "tags": [
+    "Light",
+    "Dark",
+    "Handmade"
+  ],
+  "summary": "Your day, cut out of coloured paper.",
+  "description": [
+    "Morning has green paper hills, a round sun and a bus on its way to your next class. Moonlight is the same place after dark, with stars hanging on strings.",
+    "Cards lie on the page like sheets with a soft shadow, and nothing is cut quite straight. Your focus timer is the sun by day and the moon by night."
+  ],
+  "pictures": [
+    {
+      "file": "store/1.webp",
+      "caption": "Morning, by day"
+    },
+    {
+      "file": "store/2.webp",
+      "caption": "Moonlight, by night"
+    },
+    {
+      "file": "store/3.webp",
+      "caption": "Notes by day"
+    },
+    {
+      "file": "store/4.webp",
+      "caption": "The calendar by night"
+    }
+  ]
+}
