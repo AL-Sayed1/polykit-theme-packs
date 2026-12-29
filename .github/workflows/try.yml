@@ -21,13 +21,13 @@ jobs:
       matrix:
         include:
           - { os: windows-latest, scale: '1', groups: 'screens,small,plain,tour,contrast' }
-          - { os: windows-latest, scale: '1.25', groups: 'screens,campus,contrast' }
+          - { os: windows-latest, scale: '1.25', groups: 'screens,campus,contrast,chalk-paper:blackboard,pixel-town:main-street,pixel-town:rooftop,scissors-glue:morning,scissors-glue:moonlight' }
           - { os: windows-latest, scale: '1.5', groups: 'screens,small' }
           - { os: macos-latest, groups: 'screens,small,plain,tour,contrast' }
-          - { os: macos-latest, scale: '2', groups: 'small,campus' }
+          - { os: macos-latest, scale: '2', groups: 'small,campus,chalk-paper:exercise-book,pixel-town:main-street,scissors-glue:morning' }
           - { os: xcode-27, groups: 'screens' } # macOS 27
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 45
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with: { path: themes }
@@ -66,31 +66,23 @@ jobs:
             h=$(( 10#$(date -u +%H) - 9 )); export TZ="Etc/GMT+$h"; [ $h -lt 0 ] && export TZ="Etc/GMT$h"
           fi
           node themes/tools/try/launch.js themes/tools/try/look.js pictures
-      - uses: actions/upload-artifact@v4
+      - name: Keep the pictures on their own branch
         if: always()
-        with:
-          name: ${{ matrix.os }}-${{ matrix.scale || 'own' }}
-          path: pictures
-          retention-days: 3
-
-  keep:
-    name: Keep the pictures on their own branch
-    needs: try
-    if: always()
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/download-artifact@v4
-        with: { path: pictures }
-      - env:
+        shell: bash
+        env:
           GH_TOKEN: ${{ github.token }}
+          NAME: ${{ matrix.os }}-${{ matrix.scale || 'own' }}
         run: |
           url="https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY"
-          git clone -q --depth 1 -b theme-test-pictures "$url" out || { git init -q out; git -C out checkout -q --orphan theme-test-pictures; git -C out remote add origin "$url"; }
-          find out -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
-          cp -r pictures/* out/
-          cd out
-          git config user.name AL-Sayed1
-          git config user.email 153854740+AL-Sayed1@users.noreply.github.com
-          git add -A
-          git commit -qm "Pictures of every theme on Windows and macOS (run $GITHUB_RUN_NUMBER)"
-          git push -q origin HEAD:theme-test-pictures
+          for i in 1 2 3 4 5 6; do
+            rm -rf keep
+            git clone -q --depth 1 -b theme-test-pictures "$url" keep || { git init -q keep; git -C keep checkout -q --orphan theme-test-pictures; git -C keep remote add origin "$url"; }
+            rm -rf "keep/$NAME"; cp -r pictures "keep/$NAME"
+            git -C keep config user.name AL-Sayed1
+            git -C keep config user.email 153854740+AL-Sayed1@users.noreply.github.com
+            git -C keep add -A
+            git -C keep commit -qm "Pictures of the themes on $NAME (run $GITHUB_RUN_NUMBER)" || exit 0
+            git -C keep push -q origin HEAD:theme-test-pictures && exit 0
+            sleep $((RANDOM % 9 + 3))
+          done
+          exit 1
