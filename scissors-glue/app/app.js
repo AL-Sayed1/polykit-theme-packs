@@ -91,7 +91,7 @@ PolyKitAddons.register('scissors-glue', async (api) => {
       blue: '#23689A',
       green: '#1B7255',
       amber: '#865300',
-      red: '#D24A3A',
+      red: '#B93425',
       redInk: '#B23727',
       hero: '#FFD9B0',
       heroLine: '#FFD9B0',

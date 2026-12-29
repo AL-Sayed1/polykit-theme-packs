@@ -66,7 +66,7 @@ PolyKitAddons.register('pixel-town', async (api) => {
     id: 'main-street',
     label: 'Main Street',
     base: 'light',
-    swatch: { background: '#FFF4E2', text: '#C04F2E' },
+    swatch: { background: '#FFF4E2', text: '#AE4022' },
     vars: theme({
       page: '#FFF4E2', side: '#F7B489', toolbar: 'rgba(255, 250, 240, 0.97)',
       card: '#FFFBF3', cardLow: '#FBF0DD', raised: '#FFFFFF', input: '#FFFFFF',
@@ -74,7 +74,7 @@ PolyKitAddons.register('pixel-town', async (api) => {
       ink: '#38231A', ink2: '#5C4335', ink3: '#6F5545',
       line: '#4A2E22', lineAt: [0.2, 0.42, 0.7],
       accent: '#1D6E77', accentHover: '#175860', accentInk: '#FFFFFF', wash: 0.13, onColor: '#FFFFFF',
-      ai: '#8E3A78', aiHover: '#702C5E', blue: '#2A5E9E', green: '#2F6F45', amber: '#85530A', red: '#C04F2E', redInk: '#A83C1E', danger: '#B5421F',
+      ai: '#8E3A78', aiHover: '#702C5E', blue: '#2A5E9E', green: '#2F6F45', amber: '#85530A', red: '#AE4022', redInk: '#A83C1E', danger: '#B5421F',
       hero: '#FDDCB2', heroLine: '#4A2E22', heroInk: '#38231A', heroInk2: '#5C4335', heroAccent: '#8A3214', heroAi: '#702C5E', heroUrgent: '#96290E',
       heroGo: '#C04F2E', heroGoHover: '#A6411F', heroGoInk: '#FFFFFF',
       courses: ['#2F6F45', '#2A5E9E', '#AB3F1C', '#85530A', '#8E3A78', '#1D6E77'],

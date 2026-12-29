@@ -288,6 +288,8 @@ html[data-pk-theme^="pixel-town:"] .pk-ov-ring svg { filter: url(#pixel-town-rin
 html[data-pk-theme^="pixel-town:"] :is(.pk-bento-edit, .pk-sd-b-edit, .pk-rd-area),
 html[data-pk-theme^="pixel-town:"] .selectedCell::after { --accent-soft: color-mix(in srgb, var(--accent) 15%, transparent); }
 
+html[data-pk-theme^="pixel-town:"] .canvas-course-banner .pill-accent { background: var(--bg-card); }
+
 /* The seventh and eighth course colours, which the campus addons use and a theme sets here. */
 html[data-pk-theme="pixel-town:main-street"] { --course-c6: #A3416E; --course-c7: #6E5200; }
 html[data-pk-theme="pixel-town:rooftop"] { --course-c6: #F0A6C6; --course-c7: #E3C46C; }

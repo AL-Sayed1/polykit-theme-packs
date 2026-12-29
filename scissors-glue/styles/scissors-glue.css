@@ -95,7 +95,7 @@ html[data-pk-theme^="scissors-glue:"] .sidebar > * { margin-inline: 10px; }
 html[data-pk-theme^="scissors-glue:"] .sidebar > .sidebar-resizer { margin: 0; }
 html[data-pk-theme^="scissors-glue:"] .sidebar .sidebar-footer { margin: 0; padding: 0 10px 12px; border-top: 0; }
 html[data-pk-theme^="scissors-glue:"] .app-shell:not(.sidebar-collapsed) .sidebar .sidebar-footer { background: var(--sg-foot); }
-html[data-pk-theme^="scissors-glue:"] .app-shell:not(.sidebar-collapsed) .sidebar-footer :is(.account-dock-card, .footer-icon-btn) { --text-primary: #FFFFFF; --text-secondary: #EAF5EF; --text-tertiary: #DDEEE5; border: 0; border-radius: var(--sg-cut); background: color-mix(in srgb, var(--sg-foot) 86%, #FFFFFF); color: #FFFFFF; box-shadow: 0 1px 2px rgba(10, 30, 30, 0.25), 0 3px 5px -1px rgba(10, 30, 30, 0.35); }
+html[data-pk-theme^="scissors-glue:"] .app-shell:not(.sidebar-collapsed) .sidebar-footer :is(.account-dock-card, .footer-icon-btn) { --text-primary: #FFFFFF; --text-secondary: #FFFFFF; --text-tertiary: #F2FAF6; border: 0; border-radius: var(--sg-cut); background: color-mix(in srgb, var(--sg-foot) 96%, #FFFFFF); color: #FFFFFF; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 1px 2px rgba(10, 30, 30, 0.25), 0 3px 5px -1px rgba(10, 30, 30, 0.35); }
 html[data-pk-theme^="scissors-glue:"] .app-shell:not(.sidebar-collapsed) .sidebar-footer .footer-icon-btn:is(:hover, .active) { background: var(--sg-page); color: var(--sg-page-ink); }
 html[data-pk-theme^="scissors-glue:"] .app-shell.sidebar-collapsed .account-dock-card { background: transparent; box-shadow: none; border: 0; }
 html[data-pk-theme^="scissors-glue:"] .nav-btn { isolation: isolate; font-size: 14px; font-weight: 500; border-radius: var(--sg-cut); }
@@ -215,6 +215,8 @@ html[data-pk-theme^="scissors-glue:"] .pk-pomo-time { color: var(--sg-disc-ink);
    area marked in the PDF reader. */
 html[data-pk-theme^="scissors-glue:"] :is(.pk-bento-edit, .pk-sd-b-edit, .pk-rd-area),
 html[data-pk-theme^="scissors-glue:"] .selectedCell::after { --accent-soft: color-mix(in srgb, var(--accent) 15%, transparent); }
+
+html[data-pk-theme^="scissors-glue:"] .canvas-course-banner .pill-accent { background: var(--bg-card); }
 
 /* The seventh and eighth course colours, which the campus addons use and a theme sets here. */
 html[data-pk-theme="scissors-glue:morning"] { --course-c6: #A3416E; --course-c7: #6E5200; }
