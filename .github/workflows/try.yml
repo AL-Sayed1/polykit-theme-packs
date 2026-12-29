@@ -7,7 +7,7 @@ on:
     branches: [try-release]
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: try-release
@@ -63,6 +63,23 @@ jobs:
             h=$(( 10#$(date -u +%H) - 9 )); export TZ="Etc/GMT+$h"; [ $h -lt 0 ] && export TZ="Etc/GMT$h"
           fi
           node themes/tools/try/launch.js themes/tools/try/today.js pictures
-      - uses: actions/upload-artifact@v4
+      - name: Keep the pictures on their own branch
         if: always()
-        with: { name: "${{ matrix.os }}-${{ matrix.scale || 'own' }}", path: pictures, retention-days: 3 }
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NAME: ${{ matrix.os }}-${{ matrix.scale || 'own' }}
+        run: |
+          url="https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY"
+          for i in 1 2 3 4 5 6; do
+            rm -rf keep
+            git clone -q --depth 1 -b try-release-pictures "$url" keep || { git init -q keep; git -C keep checkout -q --orphan try-release-pictures; git -C keep remote add origin "$url"; }
+            rm -rf "keep/$NAME"; cp -r pictures "keep/$NAME"
+            git -C keep config user.name AL-Sayed1
+            git -C keep config user.email 153854740+AL-Sayed1@users.noreply.github.com
+            git -C keep add -A
+            git -C keep commit -qm "Pictures of the themes on $NAME (run $GITHUB_RUN_NUMBER)" || exit 0
+            git -C keep push -q origin HEAD:try-release-pictures && exit 0
+            sleep $((RANDOM % 9 + 3))
+          done
+          exit 1
