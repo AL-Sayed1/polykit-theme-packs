@@ -103,7 +103,8 @@ html[data-pk-theme^="scissors-glue:"] .nav-btn.active { background: transparent;
 html[data-pk-theme^="scissors-glue:"] .nav-btn.active .nav-icon { color: inherit; }
 html[data-pk-theme^="scissors-glue:"] .nav-btn.active::before { content: ''; position: absolute; inset: 0; z-index: -1; width: auto; height: auto; border-radius: var(--sg-cut); background: var(--sg-page); box-shadow: 0 2px 2px rgba(30, 40, 70, 0.16), 0 5px 8px -2px rgba(30, 40, 70, 0.3); clip-path: none; transform: none; }
 /* A name in front of the hills stands on its own slip of paper. */
-html[data-pk-theme^="scissors-glue:"] .sidebar-nav .nav-btn:not(.active) { background-image: linear-gradient(transparent calc(100vh - 117px - var(--sidebar-width) * 1.12), var(--sg-slip) 0); background-attachment: fixed; }
+html[data-pk-theme^="scissors-glue:"] .sidebar-nav :is(.nav-btn:not(.active), .nav-section-label) { background-image: linear-gradient(transparent calc(100vh - 117px - var(--sidebar-width) * 1.12), var(--sg-slip) 0); background-attachment: fixed; }
+html[data-pk-theme^="scissors-glue:"].scissors-glue-plain .sidebar-nav :is(.nav-btn:not(.active), .nav-section-label) { background-image: none; }
 html[data-pk-theme^="scissors-glue:"] .sidebar .nav-badge { border-radius: 99px; background: #C2432F; color: #FFFFFF; font-weight: 700; }
 html[data-pk-theme="scissors-glue:moonlight"] .sidebar .nav-badge { background: #FFD36B; color: #2A1F05; }
 html[data-pk-theme^="scissors-glue:"] .sidebar .account-avatar { border: 0; border-radius: 50%; background: #FFC83D; color: #3A2A00; }
@@ -167,6 +168,8 @@ html[data-pk-theme^="scissors-glue:"] .btn-ghost { border-radius: var(--sg-cut);
 
 /* What you have picked is on yellow paper. */
 html[data-pk-theme^="scissors-glue:"] :is(.pk-set-tab.is-active, .pk-docs-navlink.is-active, .pk-nb-row.is-selected, .master-item.selected, .spotlight-item.spotlight-active, .segmented button.active, .pk-pomo-presets button[aria-pressed="true"]) { border-radius: var(--sg-cut); background: var(--sg-pick); color: var(--sg-pick-ink); box-shadow: var(--sg-sheet); --text-primary: var(--sg-pick-ink); --text-secondary: var(--sg-pick-ink); --text-tertiary: var(--sg-pick-ink); --accent: var(--sg-pick-ink); }
+html[data-pk-theme^="scissors-glue:"] .master-item.selected :is([style*="color"], [class*="pill"]) { color: inherit !important; }
+html[data-pk-theme^="scissors-glue:"] .master-item.selected [class*="pill"] { border-color: transparent; background: color-mix(in srgb, currentColor 13%, transparent); }
 html[data-pk-theme^="scissors-glue:"] :is(.pk-set-tab, .pk-docs-navlink, .pk-nb-row, .master-item, .spotlight-item)::before { content: none; }
 html[data-pk-theme^="scissors-glue:"] .pk-docs-navlink.is-active svg { color: inherit; }
 html[data-pk-theme^="scissors-glue:"] :is(.study-deck-item.active, .study-daily-hero-btn) { background: var(--bg-active-row); }
@@ -212,3 +215,7 @@ html[data-pk-theme^="scissors-glue:"] .pk-pomo-time { color: var(--sg-disc-ink);
    area marked in the PDF reader. */
 html[data-pk-theme^="scissors-glue:"] :is(.pk-bento-edit, .pk-sd-b-edit, .pk-rd-area),
 html[data-pk-theme^="scissors-glue:"] .selectedCell::after { --accent-soft: color-mix(in srgb, var(--accent) 15%, transparent); }
+
+/* The seventh and eighth course colours, which the campus addons use and a theme sets here. */
+html[data-pk-theme="scissors-glue:morning"] { --course-c6: #A3416E; --course-c7: #6E5200; }
+html[data-pk-theme="scissors-glue:moonlight"] { --course-c6: #F0A6C6; --course-c7: #E3C46C; }

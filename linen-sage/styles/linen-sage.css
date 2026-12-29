@@ -231,3 +231,7 @@ html[data-pk-theme^="linen-sage:"] .pk-pomo-fill { stroke-width: 5; stroke-linec
    area marked in the PDF reader. This theme's own is solid, so there it is a see-through tint instead. */
 html[data-pk-theme^="linen-sage:"] :is(.pk-bento-edit, .pk-sd-b-edit, .pk-rd-area),
 html[data-pk-theme^="linen-sage:"] .selectedCell::after { --accent-soft: color-mix(in srgb, var(--accent) 15%, transparent); }
+
+/* The seventh and eighth course colours, which the campus addons use and a theme sets here. */
+html[data-pk-theme="linen-sage:linen"] { --course-c6: #A3416E; --course-c7: #6E5200; }
+html[data-pk-theme="linen-sage:moss"] { --course-c6: #F0A6C6; --course-c7: #E3C46C; }

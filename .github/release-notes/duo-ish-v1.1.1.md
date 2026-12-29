@@ -1,0 +1,1 @@
+- Course codes in Moodle and Canvas are easier to read in the light theme.

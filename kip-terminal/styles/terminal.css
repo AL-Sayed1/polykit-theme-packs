@@ -51,3 +51,7 @@ html[data-pk-theme="kip-terminal:paper"] .kip-terminal-crt::after {
 @media (prefers-reduced-motion: reduce) {
   .kip-terminal-crt::after { animation: none; }
 }
+
+/* The seventh and eighth course colours, which the campus addons use and a theme sets here. */
+html[data-pk-theme="kip-terminal:paper"] { --course-c6: #A3416E; --course-c7: #6E5200; }
+html[data-pk-theme="kip-terminal:phosphor"] { --course-c6: #F0A6C6; --course-c7: #E3C46C; }

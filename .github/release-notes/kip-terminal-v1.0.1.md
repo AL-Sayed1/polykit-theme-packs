@@ -1,1 +1,2 @@
 - The CRT effect switch now shows in Settings > Appearance only while a Kip Terminal theme is on.
+- Small labels are darker in Kip Terminal Paper, so they are easier to read.

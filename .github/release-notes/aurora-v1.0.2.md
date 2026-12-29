@@ -1,1 +1,3 @@
 - The switch that holds the sky still now shows in Settings > Appearance only while Aurora or Aurora Dawn is on.
+- The sky dims behind Canvas too, as it does behind Moodle.
+- Small labels are darker in Aurora Dawn, so they are easier to read.
