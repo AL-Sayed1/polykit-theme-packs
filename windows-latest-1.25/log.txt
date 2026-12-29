@@ -7,6 +7,3 @@ linen-sage-linen.small done
 linen-sage-moss done
 linen-sage-moss.small done
 aurora-dawn done
-aurora-dawn.small done
-aurora-night done
-aurora-night.small done
