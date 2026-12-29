@@ -110,6 +110,7 @@ html[data-pk-theme^="linen-sage:"] .sidebar-nav::after {
   max-height: 290px;
   margin: auto 0 12px;
   background: url('../images/sprig-pale.webp') center bottom / contain no-repeat;
+  mask: linear-gradient(#000 0 0) 0 -100000% / 100% max(100%, 96px) no-repeat;   /* with less room than this it is gone, not tiny */
   pointer-events: none;
 }
 html[data-pk-theme="linen-sage:moss"] .sidebar-nav::after { opacity: 0.78; }
