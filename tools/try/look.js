@@ -63,3 +63,4 @@ module.exports = async (d, args) => {
     console.log(name, 'done');
   }
 };
+module.exports.LOOKS = LOOKS;

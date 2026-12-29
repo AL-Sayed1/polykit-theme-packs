@@ -13,6 +13,15 @@ const [steps, out] = process.argv.slice(2).map((p) => path.resolve(p));
   env.seedConfig({ theme: 'dark', moodle: { base_url: suite.urls.moodle, token: STUDENT.moodleToken, user_info: { userid: STUDENT.moodleUserId, username: 'student', fullname: STUDENT.fullName } }, notifier: { enabled: false } });
   env.seedSharedData({ schedule: CLASS_SCHEDULE });
   require(path.join(ROOT, 'scripts/screenshots/demoData')).seed(env.dataDir);
+  // A fuller list than the demo's: something late, planned, repeating, with steps and notes, and one done.
+  const day = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+  const store = require(path.join(ROOT, 'src/services/todoStore')).createTodoStore({ dataDir: env.dataDir });
+  for (const t of [
+    { title: 'Send the group photo', dueDate: day(-1) },
+    { title: 'Lab report on load balancers', courseCode: 'IT6024', dueDate: day(4), dueTime: '17:00', planDate: day(0), notes: 'Use the diagram from week 3.\nTwo pages at most.', steps: [{ text: 'Outline', done: true }, { text: 'Draw the diagram', done: true }, { text: 'Write it up' }], priority: 'high' },
+    { title: 'Weekly reading', courseCode: 'EN5010', dueDate: day(2), repeat: { every: 1, unit: 'week' } },
+    { title: 'Think of a project name' },
+  ]) { try { store.createTodo(t); } catch (e) { console.log('task', e.message); } }
   const packs = fs.readdirSync(REPO).map((d) => path.join(REPO, d)).filter((d) => fs.existsSync(path.join(d, 'addon.json')));
   const dirs = [...packs, ...(process.env.ADDONS || '').split(',').filter(Boolean).map((d) => path.resolve(d))];
   fs.mkdirSync(path.join(env.dataDir, 'addons'), { recursive: true });
