@@ -184,9 +184,9 @@ const tower = (x, y, w, c, win, seed) => (cv) => { cv.rect(x, y, w, 140, c); con
 
 scene("roof", { w: 120, h: 190 },
   layer("sky", rect(0, 0, 120, 190, "A"), grad(0, 0, 120, 132, "ABMNL", "v", 0.5)),
-  layer("moon", circ(76, 64, 11, "N"), circ(76, 64, 9, "Y"), circ(73, 61, 2, "C"), circ(79, 67, 2, "C"), px(79, 60, "C"), px(74, 69, "C")),
-  layer("stars", ...[[14, 16], [48, 30], [30, 56], [108, 12], [90, 26]].map(([x, y]) => stamp("_star", x, y)), ...[[6, 40], [24, 32], [40, 10], [50, 48], [58, 70], [104, 62], [112, 34], [76, 8], [20, 66], [96, 74]].map(([x, y]) => px(x, y, "l"))),
-  layer("far", tower(0, 100, 14, "N", "V", 3), tower(12, 88, 13, "N", "V", 5), tower(48, 94, 12, "N", "V", 7), tower(76, 84, 12, "N", "V", 9), tower(100, 92, 20, "N", "V", 11), vline(81, 76, 8, "N")),
+  layer("moon", circ(80, 74, 11, "N"), circ(80, 74, 9, "Y"), circ(77, 71, 2, "C"), circ(83, 77, 2, "C"), px(83, 70, "C"), px(78, 79, "C")),
+  layer("stars", ...[[14, 16], [48, 30], [30, 56], [108, 12], [90, 26]].map(([x, y]) => stamp("_star", x, y)), ...[[6, 40], [24, 32], [40, 10], [50, 48], [58, 70], [104, 62], [112, 34], [76, 8], [20, 66], [62, 52]].map(([x, y]) => px(x, y, "l"))),
+  layer("far", tower(0, 100, 14, "N", "V", 3), tower(12, 88, 13, "N", "V", 5), tower(48, 94, 12, "N", "V", 7), tower(76, 90, 12, "N", "V", 9), tower(100, 92, 20, "N", "V", 11), vline(17, 80, 8, "N")),
   layer("near", tower(24, 104, 16, "O", "r", 21), tower(58, 100, 15, "O", "r", 23), tower(88, 106, 14, "O", "r", 27), tower(110, 100, 10, "O", "r", 29), rect(30, 99, 5, 5, "O"), vline(65, 92, 8, "O"), px(65, 91, "P")),
   layer("back", stamp("_tank", 13, 92), stamp("_hut", 82, 104)),
   layer("lights", wire(39, 103, 84, 106, 10, "k", { hang: "_bulb", every: 6, start: 3 })),
@@ -194,7 +194,7 @@ scene("roof", { w: 120, h: 190 },
   layer("cast", { shade: true }, hline(15, 138, 26, "k"), hline(17, 139, 26, "k"), hline(39, 148, 17, "k"), hline(57, 148, 13, "k"), hline(82, 138, 28, "k")),
   layer("props", stamp("_crate", 39, 141), stamp("_scope", 65, 123), stamp("_pot", 24, 142), stamp("_pot", 90, 142)),
   layer("us", stamp("_kip_z", 39, 127), stamp("_kit_up", 56, 136)),
-  glow("yY", { r: 9, strength: 0.35, bands: 3, where: [0, 76, 120, 80] }), glow("Y", { r: 16, strength: 0.22, bands: 3, where: [60, 48, 32, 32] }))
+  glow("yY", { r: 9, strength: 0.35, bands: 3, where: [0, 76, 120, 80] }), glow("Y", { r: 16, strength: 0.22, bands: 3, where: [64, 58, 32, 32] }))
 
 // ---- up next ---------------------------------------------------------------------------------------------------------
 sprite("_bus", { w: 58, h: 27 },
