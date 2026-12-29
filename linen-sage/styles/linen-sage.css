@@ -114,6 +114,8 @@ html[data-pk-theme^="linen-sage:"] .sidebar-nav::after {
 }
 html[data-pk-theme="linen-sage:moss"] .sidebar-nav::after { opacity: 0.78; }
 html[data-pk-theme^="linen-sage:"] .sidebar-collapsed .sidebar-nav::after { content: none; }
+/* On a Mac the narrow sidebar holds the window's buttons: it is a little wider, so they stay clear of the stitches. */
+html[data-pk-theme^="linen-sage:"] .platform-darwin .app-shell.sidebar-collapsed .sidebar { width: 88px; min-width: 88px; padding-right: 14px; }
 html[data-pk-theme^="linen-sage:"].linen-sage-plain .sidebar-nav::after { content: none; }
 
 /* A hem: four rows of running stitch, set in from the edge. Drawn as backgrounds, so contents and scrolling cover it.
