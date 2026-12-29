@@ -328,3 +328,117 @@ html[data-pk-theme^="duo-ish:"] .selectedCell::after { --accent-soft: color-mix(
 /* The seventh and eighth course colours, which the campus addons use and a theme sets here. */
 html[data-pk-theme="duo-ish:light"] { --course-c6: #A3416E; --course-c7: #6E5200; }
 html[data-pk-theme="duo-ish:dark"] { --course-c6: #F0A6C6; --course-c7: #E3C46C; }
+
+/* Tasks and Calendar. Lists and days are tiles on a lip, what you picked is blue, and today is a gold coin. --c is an item's
+   own colour, --accent and --green what PolyKit gives a task and a class. */
+html[data-pk-theme^="duo-ish:"] {
+  :is(.pk-cp-chip, .pk-cp-block, .pk-cp-event-row, .pk-cp-event-row > i, .pk-cp-source .pk-dot) { --accent: var(--duo-ish-go); --green: var(--duo-ish-purple); --blue: var(--duo-ish-focus); --red: var(--duo-ish-red); }
+
+  /* What you write in. */
+  .pk-find input, .pk-quick, .pk-tp-notes { border: 2px solid var(--duo-ish-line); border-radius: 12px; box-shadow: none; }
+  .pk-quick:not(.is-small) { border-radius: 16px; background: var(--bg-card); box-shadow: inset 0 -2px 0 var(--duo-ish-line); }
+  .pk-quick:not(.is-small) > .pk-icon { color: var(--blue); }
+  .pk-find input:focus, .pk-quick:focus-within, :is(.pk-tp-notes, .pk-tp-title):focus { border-color: var(--duo-ish-focus); box-shadow: none; }
+  :is(.pk-chip, .pk-said, .pk-tp-deck) { background: var(--bg-active-row); color: var(--blue); font-weight: 700; box-shadow: inset 0 0 0 2px var(--duo-ish-pick-line); }
+  :is(.pk-chip, button.pk-said):hover { background: var(--duo-ish-pick-line); color: #06283A; }
+  .btn.pk-filter-btn.is-on:not(.pk-big) { border-color: var(--duo-ish-pick-line); background: var(--bg-active-row); color: var(--blue); box-shadow: inset 0 0 0 1px var(--duo-ish-pick-line), 0 2px 0 var(--duo-ish-pick-line); }
+  .pk-filter-count { background: var(--blue); }
+  .task-steps-count { border: 2px solid var(--duo-ish-line); font-weight: 700; }
+  .pk-dot, .pk-task-course i { width: 9px; height: 9px; }
+
+  /* The week: a row of days, like a streak. */
+  .pk-week { gap: 8px; }
+  .pk-week-day { padding: 9px 4px 11px; border: 0; border-radius: 14px; background: var(--bg-card); box-shadow: inset 0 0 0 2px var(--duo-ish-edge), inset 0 -4px 0 var(--duo-ish-edge); font-weight: 700; }
+  .pk-week-day b { display: grid; place-items: center; min-width: 32px; height: 32px; font-size: 20px; font-weight: 800; line-height: 1; }
+  .pk-week-day.is-today b { border-radius: 50%; background: var(--duo-ish-gold); box-shadow: inset 0 -3px 0 rgba(140, 90, 0, 0.34); color: var(--duo-ish-gold-ink); }
+  .pk-week-day:hover { background: var(--bg-card-subtle); }
+  .pk-week-day:active { transform: translateY(2px); box-shadow: inset 0 0 0 2px var(--duo-ish-edge); }
+  .pk-week-day[aria-pressed="true"], .pk-week-day.is-drop { --duo-ish-edge: var(--duo-ish-pick-line); background: var(--bg-active-row); color: var(--blue); --accent: var(--blue); }
+  .is-dragging-task .pk-week-day { --duo-ish-edge: var(--duo-ish-pick-line); }
+
+  /* A list. */
+  .pk-task-fold h2, .pk-cp-agenda h3 { font: 800 16px/1.4 var(--font-sans); }
+  .pk-task-section > header .pk-quiet-link { font-weight: 800; }
+  .pk-task-card { padding: 2px 2px 4px; border-radius: 16px; }
+  .pk-task-card > :first-child { border-radius: 14px 14px 0 0; }
+  .pk-task-card > :last-child { border-radius: 0 0 14px 14px; }
+  .pk-task-card > :only-child { border-radius: 14px; }
+  .pk-task + .pk-task, .pk-cp-agenda .pk-task-card > * + * { border-top: 2px solid var(--duo-ish-line); }
+  .pk-task .task-title { font-weight: 600; }
+  .pk-task:is(.is-open, .is-selected) { background: var(--bg-active-row); }
+  .pk-task.is-selected { box-shadow: inset 4px 0 0 var(--duo-ish-focus); }
+  .pk-task.is-high .task-check:not(:checked) { border-color: var(--duo-ish-red); }
+  :is(.pk-task, .pk-dash-task, .pk-tp-done) .task-check { border-radius: 50%; }
+  .pk-task-empty b { font-weight: 800; }
+  .pk-task-examples button { border: 2px solid var(--duo-ish-line); border-radius: 12px; box-shadow: inset 0 -2px 0 var(--duo-ish-line); font-weight: 700; }
+  .pk-task-examples button:hover { border-color: var(--duo-ish-pick-line); box-shadow: inset 0 -2px 0 var(--duo-ish-pick-line); color: var(--blue); }
+  .pk-task-bar { border: 2px solid var(--duo-ish-line); border-radius: 16px; box-shadow: 0 3px 0 var(--duo-ish-line), var(--shadow-lg); }
+  .pk-task-count { font-weight: 800; }
+
+  /* The open task. */
+  .pk-task-panel { border-left: 2px solid var(--duo-ish-line); }
+  .pk-tp-title, .pk-tp-head h2 { font-weight: 800; }
+  .pk-task-panel.is-new :is(.pk-tp-title:not(:focus), .pk-tp-field > button) { border: 2px solid var(--duo-ish-line); border-radius: 12px; }
+  .pk-task-panel.is-new .pk-tp-field > button:hover { border-color: var(--duo-ish-pick-line); }
+  .pk-tp-prio { gap: 0; padding: 0; border-radius: 12px; background: none; box-shadow: inset 0 0 0 2px var(--duo-ish-line); }
+  .pk-tp-prio button { border-radius: 12px; font-weight: 700; }
+  .pk-tp-prio [aria-checked="true"] { background: var(--bg-active-row); box-shadow: inset 0 0 0 2px var(--duo-ish-pick-line); color: var(--blue); }
+  .pk-tp-prio [data-tp-prio="high"][aria-checked="true"] { background: var(--red-soft); box-shadow: inset 0 0 0 2px var(--duo-ish-bad-line); }
+  .pk-tp-add button { border: 2px solid var(--duo-ish-line); border-radius: 12px; box-shadow: inset 0 -2px 0 var(--duo-ish-line); font-weight: 700; }
+  .pk-tp-add button:hover { border-color: var(--duo-ish-pick-line); box-shadow: inset 0 -2px 0 var(--duo-ish-pick-line); color: var(--blue); }
+  .pk-tp-foot { border-top: 2px solid var(--duo-ish-line); }
+  .task-step-edit .input { border-color: transparent; box-shadow: none; }
+  .task-step-edit .task-check { border-radius: 50%; }
+
+  /* Small panels. */
+  .pk-popover { border-radius: 16px; box-shadow: inset 0 0 0 2px var(--duo-ish-line), 0 3px 0 var(--duo-ish-line), var(--shadow-sheet); }
+  .pk-popover:not(.pk-date-pop) { padding: 9px; }
+  :is(.pk-date-quick, .pk-pop-list, .pk-filter-group, .pk-date-grid) button { font-weight: 600; }
+  :is(.pk-filter-group h4, .pk-date-week span, .pk-date-head b) { font-weight: 800; }
+  .pk-date-grid .is-today:not(.is-on) { background: radial-gradient(circle, var(--duo-ish-gold) 14px, transparent 14.7px); color: var(--duo-ish-gold-ink); }
+  .pk-date-grid .is-on { background: var(--bg-active-row); box-shadow: inset 0 0 0 2px var(--duo-ish-pick-line); color: var(--blue); }
+
+  /* The month. */
+  .pk-cp-heads { font-weight: 800; }
+  .pk-cp-grid { gap: 2px; padding: 2px 2px 4px; border-radius: 16px; background: var(--duo-ish-line); box-shadow: none; }
+  .pk-cp-cell:nth-child(1) { border-top-left-radius: 14px; }
+  .pk-cp-cell:nth-child(7) { border-top-right-radius: 14px; }
+  .pk-cp-cell:last-child { border-bottom-right-radius: 14px; }
+  .pk-cp-cell:nth-last-child(7) { border-bottom-left-radius: 14px; }
+  .pk-cp-cell.is-out { background: var(--bg-card-subtle); }
+  .pk-cp-cell.is-on { background: var(--bg-active-row); box-shadow: inset 0 0 0 2px var(--duo-ish-pick-line); }
+  .pk-cp-stage .is-drop { background: var(--bg-active-row); box-shadow: inset 0 0 0 2px var(--duo-ish-focus); }
+  .pk-cp-num { font-size: 13px; font-weight: 800; }
+  .is-today > .pk-cp-num, .pk-cp-week-day.is-today .pk-cp-num { min-width: 24px; height: 24px; margin-bottom: -1px; background: var(--duo-ish-gold); box-shadow: inset 0 -2px 0 rgba(140, 90, 0, 0.34); color: var(--duo-ish-gold-ink); }
+  .pk-cp-chip { border-radius: 7px; font-weight: 700; }
+  .pk-cp-chip:not(.is-task) { background: color-mix(in srgb, var(--c) 24%, var(--bg-card)); }
+  .pk-cp-chip:not(.is-task):hover { background: color-mix(in srgb, var(--c) 38%, var(--bg-card)); }
+  .pk-cp-chip:not(.is-task) i { width: 4px; height: 12px; }
+  :is(.pk-cp-chip, .pk-cp-block).is-task i { width: 11px; height: 11px; border-width: 2px; }
+  :is(.pk-cp-chip, .pk-cp-block).is-task.is-done i { border-color: var(--duo-ish-go); background: var(--duo-ish-go); }
+
+  /* The week by the hour. */
+  .pk-cp-week { padding: 2px 2px 4px; border-radius: 16px; }
+  .pk-cp-week-top { border-bottom: 2px solid var(--duo-ish-line); }
+  .pk-cp-week-day { gap: 4px; font-weight: 700; white-space: nowrap; }
+  .pk-cp-week-day.is-on { box-shadow: none; color: var(--blue); }
+  .pk-cp-week-col.is-on { background-color: color-mix(in srgb, var(--duo-ish-focus) 7%, transparent); }
+  .pk-cp-block { padding: 4px 7px 7px; border: 0; border-radius: 10px; background: color-mix(in srgb, var(--c) 30%, var(--bg-card)); box-shadow: inset 0 -3px 0 color-mix(in srgb, var(--c) 62%, var(--bg-card)); --text-secondary: color-mix(in srgb, var(--text-primary) 88%, var(--c)); }
+  .pk-cp-block:hover { background: color-mix(in srgb, var(--c) 42%, var(--bg-card)); }
+  .pk-cp-block b { font-weight: 800; }
+  .pk-cp-block.is-slim { padding: 4px 1px 6px 4px; }
+  .pk-cp-block.is-task { padding: 0 7px; border: 0; background: var(--bg-card); box-shadow: inset 0 0 0 2px var(--c); }
+  .pk-cp-now { height: 3px; border-radius: 99px; background: var(--duo-ish-red); }
+  .pk-cp-now::before { top: -4px; left: -5px; width: 11px; height: 11px; background: var(--duo-ish-red); }
+
+  /* The day beside it, and the agenda. */
+  .pk-cp-side h2 { font-weight: 800; }
+  .pk-cp-event-row { grid-template-columns: 44px 5px minmax(0, 1fr) auto; }
+  .pk-cp-event-row b { font-weight: 700; }
+
+  @media (max-width: 1180px) {
+    .pk-week { gap: 5px; }
+    .pk-cp-chip { gap: 4px; padding: 0 1px 0 4px; font-size: 11px; }
+    .pk-cp-week-day { gap: 1px; font-size: 11.5px; }
+  }
+}
