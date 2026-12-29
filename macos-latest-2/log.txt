@@ -1,1 +1,9 @@
 displays [{"size":{"width":1024,"height":768},"work":{"x":0,"y":31,"width":1024,"height":677},"scale":1}]
+moodle {"success":true,"baseUrl":"http://127.0.0.1:49191/moodle","userInfo":{"userid":99001,"username":"s99001001","fullname":"Layla Al-Mansoor","sitename":"Example University Moodle","userpictureurl":""}}
+canvas {"success":false,"message":"Cannot read properties of undefined (reading 'deleteFile')"}
+chalk-paper-exercise-book 1024,640
+chalk-paper-exercise-book done
+pixel-town-main-street 1024,640
+pixel-town-main-street done
+scissors-glue-morning 1024,640
+scissors-glue-morning done
