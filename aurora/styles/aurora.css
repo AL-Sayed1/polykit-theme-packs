@@ -147,7 +147,8 @@ html[data-pk-theme="aurora:night"]:has(#view-study:not(.hidden) #study-section-p
 html[data-pk-theme="aurora:night"]:has(#view-help:not(.hidden)) .aurora-sky::after,
 html[data-pk-theme="aurora:night"]:has(:is(#view-moodle, #view-canvas):not(.hidden)) .aurora-sky::after { opacity: 0.8; }
 /* Everywhere but Today it steps back a little, so small words on bare sky stay easy to read at its brightest. */
-html[data-pk-theme="aurora:night"]:has(:is(#view-tasks, #view-calendar, #view-ide, #view-settings):not(.hidden)) .aurora-sky::after { opacity: 0.45; }
+html[data-pk-theme="aurora:night"]:has(:is(#view-ide, #view-settings):not(.hidden)) .aurora-sky::after { opacity: 0.45; }
+html[data-pk-theme="aurora:night"]:has(:is(#view-tasks, #view-calendar):not(.hidden)) .aurora-sky::after { opacity: 0.62; }
 html[data-pk-theme="aurora:dawn"] .pill-accent { background: rgba(255, 255, 255, 0.72); }
 
 /* Dawn: the same lights, washed into a pale morning sky. */
