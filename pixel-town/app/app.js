@@ -4,7 +4,7 @@
 PolyKitAddons.register('pixel-town', async (api) => {
   const SHAPE = {
     '--font-sans': "'Town Text', 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif",
-    '--font-display': "'Town Pixel Fine', 'Town Text', 'Segoe UI', system-ui, sans-serif",
+    '--font-display': "'Town Blocks', 'Town Text', 'Segoe UI', system-ui, sans-serif",
     '--radius-sm': '0px',
     '--radius-md': '0px',
     '--radius-lg': '0px',
@@ -109,7 +109,8 @@ PolyKitAddons.register('pixel-town', async (api) => {
   });
 
   // Every pixel of the pictures is the same size, --pt-px, and that size is a whole number of the screen's own pixels at
-  // any zoom, the way Kip's room is drawn. Icons inside buttons use a smaller one, --pt-dot. The focus timer's ring is turned into pixels of that size by a filter.
+  // any zoom, the way Kip's room is drawn. Titles and small icons use a smaller one,
+  // --pt-dot, and the sidebar's letters --pt-type. The focus timer's ring is turned into pixels of that size by a filter.
   const NS = 'http://www.w3.org/2000/svg';
   const html = document.documentElement;
   const make = (tag, attrs, parent) => {
@@ -123,9 +124,10 @@ PolyKitAddons.register('pixel-town', async (api) => {
   document.body.appendChild(svg);
   const fit = () => {
     const ratio = window.devicePixelRatio || 1;
-    const px = Math.max(1, Math.round(3 * ratio)) / ratio;
+    const px = Math.max(1, Math.ceil(3 * ratio - 0.5)) / ratio;
     html.style.setProperty('--pt-px', `${px}px`);
     html.style.setProperty('--pt-dot', `${Math.max(1, Math.round(2 * ratio)) / ratio}px`);
+    html.style.setProperty('--pt-type', `${Math.max(1, Math.floor(2 * ratio)) / ratio}px`);
     // Take the colour in the middle of every cell, and grow it until it fills the cell.
     filter.replaceChildren();
     make('feFlood', { x: px / 2 - 0.5 / ratio, y: px / 2 - 0.5 / ratio, width: 1 / ratio, height: 1 / ratio, 'flood-color': '#000' }, filter);
@@ -138,4 +140,27 @@ PolyKitAddons.register('pixel-town', async (api) => {
   };
   fit();
   window.addEventListener('resize', fit);
+
+  // The sidebar's picture can be switched off. The switch is in Settings > Appearance while one of these themes is on.
+  const row = api.settings.addRow({
+    section: 'appearance',
+    title: 'Sidebar art',
+    description: 'The picture in the sidebar of this theme. Turn it off for a plain sidebar.',
+    html: '<input type="checkbox" class="toggle-switch" id="pixel-town-art" aria-label="Sidebar art">',
+  });
+  const art = row.querySelector('#pixel-town-art');
+  const sync = () => {
+    const ours = (document.documentElement.getAttribute('data-pk-theme') || '').startsWith('pixel-town:');
+    const on = api.storage.get('sidebarArt', true) !== false;
+    document.documentElement.classList.toggle('pixel-town-plain', ours && !on);
+    art.checked = on;
+    // PolyKit gives an addon's rows a card of their own, which goes with the row.
+    for (const el of [row, row.parentElement]) el?.classList.toggle('hidden', !ours);
+  };
+  art.addEventListener('change', () => {
+    api.storage.set('sidebarArt', art.checked);
+    sync();
+  });
+  new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ['data-pk-theme'] });
+  sync();
 });

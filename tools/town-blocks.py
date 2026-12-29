@@ -142,8 +142,66 @@ rows('''
 WIDE = {
     'M': ['#.....#', '##...##', '#..#..#', '#..#..#', '#.....#', '#.....#', '#.....#'],
     'W': ['#..#..#'] * 6 + ['.##.##.'],
+    'G': ['.####.', '#....#', '#.....', '#..###', '#....#', '#....#', '.####.'],
     'N': ['#....#', '##...#', '#.#..#', '#..#.#', '#...##', '#....#', '#....#'],
 }
+G['…'] = ['.......'] * 6 + ['#..#..#']
+G['G'] = ['.####', '#....', '#....', '#.###', '#...#', '#...#', '.####']
+# The sidebar's letters are one pixel narrower, so that a page's name fits beside its icon.
+NARROW = {}
+
+
+def narrow(text):
+    lines = text.strip('\n').split('\n')
+    body = [l.split() for l in lines[1:]]
+    for i, n in enumerate(lines[0].split()):
+        NARROW[n] = [r[i] for r in body]
+
+
+narrow('''
+A B C D E F G H J K L O P Q R S U Z
+.##. ###. .##. ###. #### #### .### #..# ..## #..# #... .##. ###. .##. ###. .### #..# ####
+#..# #..# #..# #..# #... #... #... #..# ...# #..# #... #..# #..# #..# #..# #... #..# ...#
+#..# #..# #... #..# #... #... #... #..# ...# #.#. #... #..# #..# #..# #..# #... #..# ..#.
+#### ###. #... #..# ###. ###. #.## #### ...# ##.. #... #..# ###. #..# ###. .##. #..# ..#.
+#..# #..# #... #..# #... #... #..# #..# ...# #.#. #... #..# #... #..# #.#. ...# #..# .#..
+#..# #..# #..# #..# #... #... #..# #..# #..# #..# #... #..# #... #.## #..# ...# #..# #...
+#..# ###. .##. ###. #### #... .### #..# .##. #..# #### .##. #... .### #..# ###. .##. ####
+''')
+narrow('''
+0 2 3 5 6 8 9
+.##. .##. ###. #### .##. .##. .##.
+#..# #..# ...# #... #... #..# #..#
+#..# ...# ...# ###. ###. #..# #..#
+#..# ..#. .##. ...# #..# .##. .###
+#..# .#.. ...# ...# #..# #..# ...#
+#..# #... ...# #..# #..# #..# ...#
+.##. #### ###. .##. .##. .##. .##.
+''')
+narrow('''
+a b c d e g h n o p q s u v x y z
+.... #... .... ...# .... .... #... .... .... .... .... .... .... .... .... .... ....
+.... #... .... ...# .... .... #... .... .... .... .... .... .... .... .... .... ....
+.##. ###. .##. .### .##. .### ###. ###. .##. ###. .### .### #..# #..# #..# #..# ####
+...# #..# #..# #..# #..# #..# #..# #..# #..# #..# #..# #... #..# #..# #..# #..# ...#
+.### #..# #... #..# #### #..# #..# #..# #..# #..# #..# .##. #..# #..# .##. #..# .##.
+#..# #..# #..# #..# #... #..# #..# #..# #..# #..# #..# ...# #..# #.#. #..# #..# #...
+.### ###. .##. .### .### .### #..# #..# .##. ###. .### ###. .### .#.. #..# .### ####
+.... .... .... .... .... ...# .... .... .... #... ...# .... .... .... .... ...# ....
+.... .... .... .... .... .##. .... .... .... #... ...# .... .... .... .... .##. ....
+''')
+narrow('''
+f k m r t w &
+.## #... ..... ... .#. ..... .##..
+#.. #... ..... ... .#. ..... #..#.
+### #..# ##.#. #.# ### #.#.# #.#..
+#.. #.#. #.#.# ##. .#. #.#.# .#...
+#.. ##.. #.#.# #.. .#. #.#.# #.#.#
+#.. #.#. #.#.# #.. .#. #.#.# #..#.
+#.. #..# #.#.# #.. .## .#.#. .##.#
+... .... ..... ... ... ..... .....
+... .... ..... ... ... ..... .....
+''')
 # Marks: rows above the letter (bottom row last), or below it.
 UP = {'\u0300': ['#.', '.#'], '\u0301': ['.#', '#.'], '\u0302': ['.#.', '#.#'], '\u0303': ['.#.#', '#.#.'], '\u0308': ['#.#'], '\u030a': ['.#.', '#.#', '.#.'],
       '\u030c': ['#.#', '.#.'], '\u0306': ['#..#', '.##.'], '\u0304': ['###'], '\u0307': ['#'], '\u030b': ['.#.#', '#.#.'], '\u0309': ['##', '.#'], '\u0311': ['.##.', '#..#'], '\u030f': ['#.#.', '.#.#'], '\u0312': ['.#', '#.'], '\u0313': ['.#', '#.']}
@@ -225,11 +283,11 @@ def outline(s):
     return pen.glyph()
 
 
-def build(out, bold=False):
+def build(out, bold=False, slim=False):
     chars = [chr(c) for c in [*range(0x21, 0x7f), *range(0xa1, 0x250), *range(0x1e00, 0x1f00), *map(ord, '–—‘’“”…•→←↑↓✓▾€')]]
-    if bold:
-        G.update(WIDE)
-    glyphs, widths, cmap = {'.notdef': outline({(x, y) for x in range(4) for y in range(7) if x in (0, 3) or y in (0, 6)}), 'space': TTGlyphPen(None).glyph()}, {'.notdef': 500, 'space': 400}, {0x20: 'space', 0xa0: 'space'}
+    full = dict(G)
+    G.update(WIDE if bold else NARROW if slim else {})
+    glyphs, widths, cmap = {'.notdef': outline({(x, y) for x in range(4) for y in range(7) if x in (0, 3) or y in (0, 6)}), 'space': TTGlyphPen(None).glyph()}, {'.notdef': 500, 'space': 300 if slim else 400}, {0x20: 'space', 0xa0: 'space'}
     for ch in chars:
         got = shape(ch)
         if not got or not got[0]:
@@ -245,11 +303,13 @@ def build(out, bold=False):
     fb.setupGlyf(glyphs)
     fb.setupHorizontalMetrics({n: (w, getattr(glyphs[n], 'xMin', 0) or 0) for n, w in widths.items()})
     fb.setupHorizontalHeader(ascent=ASC, descent=DESC)
-    fb.setupNameTable({'familyName': 'Town Blocks', 'styleName': 'Bold' if bold else 'Regular', 'copyright': 'Drawn for the PolyKit theme Pixel Town.'})
+    fb.setupNameTable({'familyName': 'Town Blocks', 'styleName': 'Bold' if bold else 'Narrow' if slim else 'Regular', 'copyright': 'Drawn for the PolyKit theme Pixel Town.'})
     fb.setupOS2(sTypoAscender=ASC, sTypoDescender=DESC, sTypoLineGap=0, usWinAscent=ASC, usWinDescent=-DESC, sCapHeight=700, sxHeight=500)
     fb.setupPost()
     fb.font.flavor = 'woff2'
     fb.save(out)
+    G.clear()
+    G.update(full)
     return len(cmap)
 
 
@@ -258,3 +318,4 @@ if __name__ == '__main__':
     fonts = os.path.join(here, '..', 'pixel-town', 'fonts')
     print(build(os.path.join(fonts, 'town-blocks.woff2')), 'characters')
     build(os.path.join(fonts, 'town-blocks-bold.woff2'), bold=True)
+    build(os.path.join(fonts, 'town-blocks-narrow.woff2'), slim=True)

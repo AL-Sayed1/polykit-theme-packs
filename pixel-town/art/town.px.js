@@ -203,16 +203,16 @@ sprite("_bus", { w: 58, h: 27 },
   px(9, 9, "d"), rect(8, 10, 4, 2, "z"), rect(8, 8, 3, 2, "j"), rect(28, 10, 4, 2, "P"), rect(28, 8, 3, 2, "J"),
   circ(12, 22, 4, "k"), circ(12, 22, 2, "D"), circ(48, 22, 4, "k"), circ(48, 22, 2, "D"))
 sprite("_stop", { w: 9, h: 31 }, rect(4, 8, 2, 23, "k"), rect(0, 0, 9, 10, "k"), rect(1, 1, 7, 8, "Z"), rect(2, 3, 5, 3, "W"), px(2, 6, "W"), px(6, 6, "W"), px(3, 4, "Z"), px(5, 4, "Z"))
-scene("next_day", { w: 124, h: 42 },
-  layer("far", ...[[6, 14, 14], [20, 8, 12], [60, 12, 13], [84, 6, 12], [98, 15, 18]].map(([x, y, w]) => rect(x, y, w, 40, "1"))),
-  layer("things", stamp("_stop", 34, 11), stamp("_kip", 4, 27), stamp("_kit", 20, 30), stamp("_bus", 52, 14)))
+scene("next_day", { w: 104, h: 42 },
+  layer("far", ...[[4, 14, 13], [17, 8, 11], [50, 12, 13], [70, 6, 12], [84, 15, 16]].map(([x, y, w]) => rect(x, y, w, 40, "1"))),
+  layer("things", stamp("_stop", 32, 11), stamp("_kip", 0, 27), stamp("_kit", 16, 30), stamp("_bus", 45, 14)))
 sprite("_train", { w: 74, h: 18 },
   rect(1, 1, 72, 15, "Q"), rect(0, 4, 74, 10, "Q"), rect(2, 2, 70, 2, "l"), rect(1, 4, 72, 9, "Z"), rect(1, 11, 72, 2, "z"), hline(1, 9, 72, "y"),
   ...[4, 13, 22, 40, 49, 58].map((x) => [rect(x, 4, 7, 5, "Q"), rect(x + 1, 5, 5, 3, "Y")]).flat(), rect(35, 1, 2, 15, "Q"), rect(68, 5, 4, 4, "y"), ...[6, 14, 24, 42, 52, 62].map((x) => rect(x, 15, 5, 2, "k")))
-scene("next_night", { w: 124, h: 42 },
-  layer("city", tower(4, 14, 13, "O", "r", 31), tower(20, 6, 12, "O", "r", 32), tower(46, 12, 12, "O", "V", 33), tower(66, 4, 13, "O", "r", 35), tower(92, 10, 12, "O", "V", 37), tower(108, 16, 12, "O", "r", 39), vline(26, 0, 6, "O"), px(26, 0, "P")),
-  layer("line", rect(0, 27, 124, 3, "Q"), hline(0, 27, 124, "F"), ...[10, 42, 74, 106].map((x) => [rect(x, 30, 4, 12, "Q"), poly([x - 4, 30, x + 8, 30, x + 4, 35, x, 35], "Q")]).flat()),
-  layer("train", stamp("_train", 26, 11)), glow("yY", { r: 6, strength: 0.4, bands: 2 }))
+scene("next_night", { w: 104, h: 42 },
+  layer("city", tower(2, 14, 12, "O", "r", 31), tower(16, 6, 12, "O", "r", 32), tower(38, 12, 12, "O", "V", 33), tower(56, 4, 13, "O", "r", 35), tower(78, 10, 11, "O", "V", 37), tower(91, 16, 11, "O", "r", 39), vline(22, 0, 6, "O"), px(22, 0, "P")),
+  layer("line", rect(0, 27, 104, 3, "Q"), hline(0, 27, 104, "F"), ...[10, 38, 66, 94].map((x) => [rect(x, 30, 4, 12, "Q"), poly([x - 4, 30, x + 8, 30, x + 4, 35, x, 35], "Q")]).flat()),
+  layer("train", stamp("_train", 14, 11)), glow("yY", { r: 6, strength: 0.4, bands: 2 }))
 // ground under them, repeating
 sprite("ground_day", { w: 24, h: 8 }, rect(0, 0, 24, 4, "s"), hline(0, 0, 24, "S"), line(8, 1, 6, 3, "S"), line(20, 1, 18, 3, "S"), rect(0, 4, 24, 4, "U"), hline(0, 4, 24, "T"), rect(4, 6, 8, 1, "s"))
 sprite("ground_night", { w: 24, h: 8 }, rect(0, 0, 24, 8, "R"), hline(0, 0, 24, "O"), rect(3, 3, 3, 3, "r"), rect(10, 3, 3, 3, "O"), rect(17, 3, 3, 3, "V"))
