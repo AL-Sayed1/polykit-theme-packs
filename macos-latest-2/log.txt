@@ -1,0 +1,1 @@
+displays [{"size":{"width":1024,"height":768},"work":{"x":0,"y":31,"width":1024,"height":677},"scale":1}]
