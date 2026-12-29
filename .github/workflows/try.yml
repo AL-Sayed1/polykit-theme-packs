@@ -1,16 +1,16 @@
-name: Try the themes
+name: Try the release
 
 # Opens PolyKit from its source on Windows and macOS with every theme here, and keeps pictures of its pages.
 # Runs only on this branch: it is never part of a release.
 on:
   push:
-    branches: [theme-tests]
+    branches: [try-release]
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
-  group: try-themes
+  group: try-release
   cancel-in-progress: true
 
 jobs:
@@ -20,18 +20,16 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { os: windows-latest, scale: '1', groups: 'both,contrast' }
-          - { os: windows-latest, scale: '1.25', groups: 'both' }
-          - { os: windows-latest, scale: '1.5', groups: 'small' }
-          - { os: macos-latest, groups: 'both,contrast' }
-          - { os: xcode-27, groups: 'small' } # macOS 27
+          - { os: windows-latest, scale: '1', groups: 'contrast' }
+          - { os: windows-latest, scale: '1.5', groups: 'used' }
+          - { os: macos-latest, groups: 'contrast' }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with: { path: themes }
       - uses: actions/checkout@v4
-        with: { repository: AL-Sayed1/polykit, ref: v4.4.0-better-tasks, path: polykit }
+        with: { repository: AL-Sayed1/polykit, ref: refs/heads/v4.4.0, path: polykit }
       - uses: actions/checkout@v4
         with: { repository: AL-Sayed1/polykit-moodle-addon, path: moodle }
       - uses: actions/checkout@v4
@@ -64,24 +62,7 @@ jobs:
           if [ "$RUNNER_OS" = macOS ]; then
             h=$(( 10#$(date -u +%H) - 9 )); export TZ="Etc/GMT+$h"; [ $h -lt 0 ] && export TZ="Etc/GMT$h"
           fi
-          node themes/tools/try/launch.js themes/tools/try/tasks.js pictures
-      - name: Keep the pictures on their own branch
+          node themes/tools/try/launch.js themes/tools/try/today.js pictures
+      - uses: actions/upload-artifact@v4
         if: always()
-        shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
-          NAME: ${{ matrix.os }}-${{ matrix.scale || 'own' }}
-        run: |
-          url="https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY"
-          for i in 1 2 3 4 5 6; do
-            rm -rf keep
-            git clone -q --depth 1 -b theme-test-pictures "$url" keep || { git init -q keep; git -C keep checkout -q --orphan theme-test-pictures; git -C keep remote add origin "$url"; }
-            rm -rf "keep/$NAME"; cp -r pictures "keep/$NAME"
-            git -C keep config user.name AL-Sayed1
-            git -C keep config user.email 153854740+AL-Sayed1@users.noreply.github.com
-            git -C keep add -A
-            git -C keep commit -qm "Pictures of the themes on $NAME (run $GITHUB_RUN_NUMBER)" || exit 0
-            git -C keep push -q origin HEAD:theme-test-pictures && exit 0
-            sleep $((RANDOM % 9 + 3))
-          done
-          exit 1
+        with: { name: "${{ matrix.os }}-${{ matrix.scale || 'own' }}", path: pictures, retention-days: 3 }
