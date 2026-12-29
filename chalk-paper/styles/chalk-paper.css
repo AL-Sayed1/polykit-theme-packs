@@ -412,3 +412,36 @@ html[data-pk-theme^="chalk-paper:"] {
     .pk-cp-week-day .pk-cp-num { min-width: 22px; padding: 0 2px; font-size: 14px; }
   }
 }
+
+/* Today's cards: Your Day, Next Exam, Week Ahead, Quick Review and Notes. The days left to an exam stand in a drawn box, today is
+   ringed, and what is planned is highlighted. */
+html[data-pk-theme^="chalk-paper:"] {
+  .pk-day-title { font: 600 13px/1.4 var(--font-display); letter-spacing: 0; text-transform: none; }
+  .pk-day-mark { border-radius: 3px 2px 4px 2px / 6px 9px 5px 8px; }
+  .pk-day-row, .pk-notes-row, .pk-exam-next { border-radius: var(--cp-corner); }
+  .pk-exam-count { border: 1.5px solid var(--cp-line); border-radius: var(--cp-corner); background: var(--cp-day); color: var(--text-primary); }
+  .pk-exam-count b { font-weight: 700; }
+  .pk-exam-bar { height: 15px; border: 1.5px solid var(--cp-line); border-radius: 6px 3px 7px 3px / 3px 6px 3px 7px; background: transparent; }
+  .pk-exam-bar i { -webkit-mask: var(--cp-shade) 0 50% / 80px 14px repeat-x; mask: var(--cp-shade) 0 50% / 80px 14px repeat-x; }
+  .pk-ahead-day + .pk-ahead-day { border-color: transparent; background: var(--cp-down) -3px -90px / 7px 480px repeat-y; }
+  .is-rows .pk-ahead-day + .pk-ahead-day { background: var(--cp-across) -90px -3px / 480px 7px repeat-x; }
+  .pk-ahead-head { font-family: var(--font-display); }
+  .pk-ahead-head b { position: relative; font-weight: 700; }
+  .pk-ahead-day.is-today .pk-ahead-head b::after { content: ''; position: absolute; inset: -4px -8px -3px; background: var(--cp-today) center / 100% 100% no-repeat; pointer-events: none; }
+  .pk-ahead-day.is-today .pk-ahead-head { gap: 12px; }
+  .is-rows .pk-ahead-day { grid-template-columns: 80px minmax(0, 1fr) 22px; }
+  .is-rows .pk-ahead-head { white-space: nowrap; }
+  .is-rows .pk-ahead-day.is-today .pk-ahead-head b { padding-left: 5px; }
+  .is-rows .pk-ahead-day.is-today .pk-ahead-head b::after { inset: -2px -6px -1px -1px; }
+  .pk-ahead-it { position: relative; isolation: isolate; border-radius: 0; background: none; }
+  &[data-pk-theme="chalk-paper:blackboard"] .pk-ahead-it { --cp-fill: url('../images/marker.webp'); }
+  .pk-ahead-it::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--cp-task); opacity: calc(var(--cp-tint) * 1.5); -webkit-mask: var(--cp-fill) 0 0 / 100% 100%; mask: var(--cp-fill) 0 0 / 100% 100%; }
+  button.pk-ahead-it:hover { background: none; }
+  button.pk-ahead-it:hover::before { opacity: calc(var(--cp-tint) * 2.3); }
+  .pk-ahead-it.is-exam::before { background: var(--red); opacity: 0.22; }
+  .pk-ahead-it.is-event::before { background: var(--it-color, var(--cp-class)); }
+  .pk-ahead-it.is-plan { border-radius: var(--cp-corner); box-shadow: inset 0 0 0 1.5px var(--border-strong); }
+  .pk-ahead-it.is-plan::before { content: none; }
+  .uni-tt-now::before { border-radius: 62% 48% 55% 50%; }
+  .pk-review .study-fsrs-rating-bar { margin: 0 -4px; padding: 8px 4px 6px; }
+}

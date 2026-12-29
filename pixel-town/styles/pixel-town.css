@@ -405,3 +405,40 @@ html[data-pk-theme^="pixel-town:"] {
     .pk-cp-week-day { gap: 1px; font-size: 11.5px; }
   }
 }
+
+/* Today's cards: Your Day, Next Exam, Week Ahead, Quick Review and Notes. Everything on them is cut from the same pixel. */
+html[data-pk-theme^="pixel-town:"] {
+  .pk-lms-onboard-banner .pk-summary-row { padding: 0; background: none; box-shadow: none; }
+  /* This row of small cards cuts off what hangs over its edge, so it has room for their outlines. */
+  .stats-grid { box-sizing: border-box; width: calc(100% + 2 * var(--pt-px)); height: calc(100% + 4 * var(--pt-px)); max-height: none; margin: calc(-1 * var(--pt-px)) calc(-1 * var(--pt-px)) calc(-3 * var(--pt-px)); padding: var(--pt-px) var(--pt-px) calc(3 * var(--pt-px)); }
+  .pk-day-title { font: 600 13px/1.4 var(--font-sans); letter-spacing: 0; text-transform: none; }
+  .pk-day-mark { width: calc(2 * var(--pt-px)); }
+  .pk-day-free::before { border-left: var(--pt-px) dotted var(--pt-soft); }
+  .pk-day-now i { height: var(--pt-px); background: repeating-linear-gradient(90deg, var(--accent) 0 calc(3 * var(--pt-px)), transparent 0 calc(4 * var(--pt-px))); opacity: 1; }
+  .pk-day-row.is-on { clip-path: var(--pt-cut); }
+  .pk-exam-count { background: var(--pt-pick); color: var(--pt-pick-ink); clip-path: var(--pt-cut); }
+  .pk-exam-count b { font: 700 calc(10 * var(--pt-dot))/1.2 var(--font-display); }
+  @container (min-height: 300px) { .pk-exam-count b:not(.is-word) { font-size: calc(20 * var(--pt-dot)); line-height: 1; } }
+  .pk-exam-bar { height: calc(4 * var(--pt-px)); background: var(--bg-input); box-shadow: inset 0 0 0 var(--pt-px) var(--pt-soft); padding: var(--pt-px); box-sizing: border-box; }
+  .pk-exam-bar .is-ready { background: var(--pt-task); }
+  .pk-exam-bar .is-due { background: var(--pt-class); }
+  .pk-ahead-day + .pk-ahead-day { border-left: var(--pt-px) solid var(--pt-soft); }
+  .is-rows .pk-ahead-day { grid-template-columns: 84px minmax(0, 1fr) 22px; }
+  .is-rows .pk-ahead-day + .pk-ahead-day { border-top: var(--pt-px) solid var(--pt-soft); border-left: 0; }
+  .pk-ahead-head b { font: 700 calc(10 * var(--pt-dot))/1.25 var(--font-display); }
+  .is-rows .pk-ahead-head b { min-width: calc(14 * var(--pt-dot)); }
+  .pk-ahead-it { background: color-mix(in srgb, var(--pt-task) 24%, var(--bg-card)); clip-path: var(--pt-cut); }
+  button.pk-ahead-it:hover { background: color-mix(in srgb, var(--pt-task) 40%, var(--bg-card)); }
+  .pk-ahead-it.is-exam { background: var(--red-soft); }
+  .pk-ahead-it.is-event { background: color-mix(in srgb, var(--it-color, var(--pt-class)) 26%, var(--bg-card)); }
+  .pk-ahead-it.is-plan { background: none; box-shadow: inset 0 0 0 var(--pt-px) var(--pt-soft); }
+  .pk-ahead-add:hover { background: var(--pt-pick); color: var(--pt-pick-ink); clip-path: var(--pt-cut); }
+  .uni-tt-block:is(.is-next, .is-on) { border-top-color: var(--pt-ink); outline: 0; box-shadow: inset var(--pt-px) 0 0 var(--pt-ink), inset calc(-1 * var(--pt-px)) 0 0 var(--pt-ink), inset 0 calc(-1 * var(--pt-px)) 0 var(--pt-ink); }
+  &[data-pk-theme="pixel-town:rooftop"] .uni-tt-block:is(.is-next, .is-on) { --pt-ink: var(--pt-pick); }
+  .uni-tt-now { height: var(--pt-px); }
+  .uni-tt-now::before { top: calc(-1 * var(--pt-px)); left: calc(-1 * var(--pt-px)); width: calc(3 * var(--pt-px)); height: calc(3 * var(--pt-px)); border-radius: 0; }
+  .pk-review-left { margin-left: 4px; font-family: var(--font-sans); }
+  @container (max-width: 330px) { .pk-review-left { display: none; } }
+  .btn-primary .mono { opacity: 1 !important; }
+  .pk-review .study-fsrs-rating-bar { margin: 0 -4px; padding: 8px 4px 6px; }
+}

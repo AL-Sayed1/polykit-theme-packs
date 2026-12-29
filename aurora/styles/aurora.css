@@ -236,3 +236,21 @@ html.aurora-on {
   html.aurora-on .pk-cp-chip { gap: 4px; padding: 0 1px 0 4px; }
   html.aurora-on .pk-cp-week-day { gap: 1px; font-size: 11.5px; }
 }
+
+/* Today's cards: Your Day, Next Exam, Week Ahead, Quick Review and Notes. The sky is at its brightest here, so the small times on
+   them are lighter. */
+html[data-pk-theme="aurora:night"] #view-dashboard { --text-secondary: #C6D1E9; --text-tertiary: #BECAE4; }
+html[data-pk-theme="aurora:night"] #view-dashboard .is-overdue { color: #FF9DB5; }
+html[data-pk-theme="aurora:dawn"] .spotlight-card .pill-upcoming { color: #DDFBF3; }
+html.aurora-on {
+  .pk-exam-count { background: color-mix(in srgb, var(--accent) 13%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 34%, transparent), var(--au-lit); }
+  .pk-exam-bar i { background: var(--au-light); }
+  /* The cards are glass, so the class count under a day's work would show through. */
+  .is-rows .pk-ahead-list { background: none; }
+  .is-rows .pk-ahead-day:has(.pk-ahead-it) .pk-ahead-classes { visibility: hidden; }
+  .pk-day-row.is-on small { color: var(--text-primary); }
+  .pk-ahead-day.is-today .pk-ahead-head b { text-shadow: 0 0 12px color-mix(in srgb, var(--accent) 55%, transparent); }
+  .uni-tt-block:is(.is-next, .is-on) { box-shadow: var(--au-lit); }
+  .uni-tt-now, .uni-tt-now::before { box-shadow: 0 0 9px var(--red); }
+  .pk-review .study-fsrs-rating-bar { margin: 0 -4px; padding: 8px 4px 6px; }
+}
