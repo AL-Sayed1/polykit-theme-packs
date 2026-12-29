@@ -55,3 +55,71 @@ html[data-pk-theme="kip-terminal:paper"] .kip-terminal-crt::after {
 /* The seventh and eighth course colours, which the campus addons use and a theme sets here. */
 html[data-pk-theme="kip-terminal:paper"] { --course-c6: #A3416E; --course-c7: #6E5200; }
 html[data-pk-theme="kip-terminal:phosphor"] { --course-c6: #F0A6C6; --course-c7: #E3C46C; }
+
+/* Tasks and Calendar, as a terminal would print them: tick boxes hold an x, counts and today's number stand in brackets, and
+   what you picked is printed the other way round. --c is an item's own colour. */
+html[data-pk-theme^="kip-terminal:"] {
+  /* A prompt to type at. */
+  .pk-quick { border-radius: 3px; box-shadow: none; }
+  .pk-quick > .pk-icon { display: none; }
+  .pk-quick::before { content: '>'; color: var(--accent); font-weight: 700; }
+  .pk-quick input { caret-color: var(--accent); caret-shape: block; }
+  :is(.pk-chip, .pk-said, .pk-tp-deck, .task-steps-count, .pk-filter-count, .pk-task-examples button, .pk-tp-add button) { border-radius: 2px; }
+  :is(.pk-dot, .pk-task-course i) { border-radius: 0; }
+
+  /* The week. */
+  .pk-week { gap: 0; border: 1px solid var(--border-medium); border-radius: 5px; background: var(--bg-card); }
+  .pk-week-day { border: 0; border-radius: 0; }
+  .pk-week-day + .pk-week-day { box-shadow: -1px 0 0 var(--border-hairline); }
+  .pk-week-day.is-today b::before { content: '['; color: var(--accent); }
+  .pk-week-day.is-today b::after { content: ']'; color: var(--accent); }
+  .pk-week-day:is([aria-pressed="true"], .is-drop) { background: var(--text-primary); color: var(--bg-canvas); text-shadow: none; }
+  .pk-week-day:is([aria-pressed="true"], .is-drop) :is(b, small, em, span) { color: inherit; }
+  .pk-week-day:is([aria-pressed="true"], .is-drop) b::before, .pk-week-day:is([aria-pressed="true"], .is-drop) b::after { color: inherit; }
+
+  /* A list. */
+  .pk-task:is(.is-open, .is-selected) { --text-tertiary: var(--text-secondary); }
+  .pk-task-fold small::before { content: '['; }
+  .pk-task-fold small::after { content: ']'; }
+  .pk-task-card { border-radius: 5px; }
+  :is(.pk-task, .pk-dash-task, .pk-tp-done, .task-steps, .task-step-edit) .task-check { position: relative; border-radius: 2px; }
+  .task-check:checked { background: none; border-color: var(--accent); }
+  .task-check:checked::after { content: ''; position: absolute; inset: 3px; width: auto; height: auto; border: 0; transform: none; background: linear-gradient(45deg, transparent calc(50% - 1px), var(--accent) 0 calc(50% + 1px), transparent 0), linear-gradient(-45deg, transparent calc(50% - 1px), var(--accent) 0 calc(50% + 1px), transparent 0); }
+  .pk-task + .pk-task, .pk-cp-agenda .pk-task-card > * + * { border-top-style: dashed; border-top-color: var(--border-medium); }
+  .pk-task.is-open .task-title::before { content: '> '; color: var(--accent); }
+  .pk-task-bar { border-radius: 5px; border-color: var(--accent); }
+
+  /* The open task, and small panels. */
+  .pk-task-panel { border-left: 1px solid var(--border-strong); }
+  :is(.pk-tp-notes, .pk-tp-title, .pk-tp-field > button, .pk-tp-prio, .pk-tp-prio button, .pk-tp-tools button, .pk-tp-work, .pk-task-acts button, .pk-find input) { border-radius: 3px; }
+  .pk-tp-prio [aria-checked="true"], .pk-tp-prio [data-tp-prio="high"][aria-checked="true"] { background: var(--accent); box-shadow: none; color: var(--accent-on); text-shadow: none; }
+  .pk-popover { border-radius: 5px; }
+  :is(.pk-date-grid, .pk-date-quick, .pk-pop-list, .pk-filter-group, .pk-date-head) button { border-radius: 2px; }
+  .pk-date-grid .is-today:not(.is-on) { box-shadow: inset 0 0 0 1px var(--accent); }
+  .pk-date-grid .is-on { text-shadow: none; }
+  .pk-date-grid .has-mark::after { border-radius: 0; }
+
+  /* The month and the week. */
+  .pk-cp-grid, .pk-cp-week { border-radius: 5px; }
+  .pk-cp-num { border-radius: 0; }
+  .is-today > .pk-cp-num { text-shadow: none; }
+  .pk-cp-chip { border-radius: 0; }
+  .pk-cp-chip i { border-radius: 0; }
+  .pk-cp-chip:not(.is-task) { background: color-mix(in srgb, var(--c) 14%, transparent); }
+  .pk-cp-chip:not(.is-task):hover { background: color-mix(in srgb, var(--c) 26%, transparent); }
+  :is(.pk-cp-chip, .pk-cp-block).is-task i { border-radius: 0; }
+  .pk-cp-week-top { border-bottom-style: dashed; }
+  .pk-cp-week-day { white-space: nowrap; }
+  .pk-cp-block { border-radius: 0; --text-secondary: color-mix(in srgb, var(--text-primary) 88%, var(--c)); }
+  .pk-cp-now { background: repeating-linear-gradient(90deg, var(--red) 0 6px, transparent 6px 9px); }
+  .pk-cp-now::before { top: -5px; left: -3px; width: 7px; height: 12px; border-radius: 0; animation: kip-terminal-cursor 1.1s steps(1) infinite; }
+  .pk-cp-event-row > i { border-radius: 0; }
+  .pk-cp-agenda h3 small::before { content: '# '; }
+}
+@keyframes kip-terminal-cursor { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { html[data-pk-theme^="kip-terminal:"] .pk-cp-now::before { animation: none; } }
+@media (max-width: 1180px) {
+  html[data-pk-theme^="kip-terminal:"] .pk-cp-chip { gap: 3px; padding: 0 1px 0 3px; font-size: 11px; }
+  html[data-pk-theme^="kip-terminal:"] .pk-cp-week-day { gap: 2px; font-size: 11px; }
+  html[data-pk-theme^="kip-terminal:"] .pk-cp-week-day .pk-cp-num { min-width: 21px; height: 21px; padding: 0 2px; font-size: 13px; }
+}

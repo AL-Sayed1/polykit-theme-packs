@@ -74,9 +74,20 @@ test('text is readable on every surface it sits on (4.5:1)', async () => {
   }
 });
 
+// The selectors that nothing but an @rule is wrapped round: what is nested in another is inside the theme already.
+function outerSelectors(css) {
+  const open = [], found = [];
+  for (const [, text, mark] of css.matchAll(/([^{};]*)([{};])/g)) {
+    if (mark === '}') open.pop();
+    if (mark !== '{') continue;
+    if (!text.trim().startsWith('@') && open.every((o) => o.startsWith('@') && !o.startsWith('@keyframes'))) found.push(text.trim());
+    open.push(text.trim());
+  }
+  return found;
+}
+
 test('the styles stay inside Linen and Moss, and every packed font and picture is there', () => {
-  const rules = CSS.replace(/@container[^{]*\{/g, '');
-  for (const [, selector] of rules.matchAll(/([^{}]+)\{/g)) assert.match(selector.trim(), /^(:where\()?html\[data-pk-theme\^?="linen-sage:/);
+  for (const selector of outerSelectors(CSS)) assert.match(selector, /^(:where\()?html\[data-pk-theme\^?="linen-sage:/);
   const fonts = fs.readFileSync(path.join(ROOT, 'styles', 'font.css'), 'utf8');
   const files = [...`${CSS}${fonts}`.matchAll(/url\('([^']+)'\)/g)].map((m) => m[1]);
   assert.ok(files.length > 8);

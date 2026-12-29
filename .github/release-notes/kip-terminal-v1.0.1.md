@@ -1,2 +1,3 @@
 - The CRT effect switch now shows in Settings > Appearance only while a Kip Terminal theme is on.
 - Small labels are darker in Kip Terminal Paper, so they are easier to read.
+- The new Tasks and Calendar pages of PolyKit 4.4 as a terminal prints them: a prompt to type at, [brackets] round today, and an x in every finished box.

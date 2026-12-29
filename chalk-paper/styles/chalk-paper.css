@@ -165,7 +165,15 @@ html[data-pk-theme="chalk-paper:exercise-book"] .spotlight-card::after {
   pointer-events: none;
 }
 @container (min-width: 860px) {
-  html[data-pk-theme^="chalk-paper:"] .spotlight-card::before { content: ''; position: absolute; inset: 14px 205px 14px auto; width: min(400px, 36%); background: var(--cp-plane) center / contain no-repeat; pointer-events: none; }
+  html[data-pk-theme^="chalk-paper:"] .spotlight-card::before { content: ''; position: absolute; inset: 14px 205px 14px auto; width: min(400px, 32%); background: var(--cp-plane) center / contain no-repeat; pointer-events: none; }
+  html[data-pk-theme^="chalk-paper:"] .spotlight-main { max-width: calc(100cqw - min(400px, 32cqw) - 244px); }
+}
+/* A long name takes a second line and stays clear of the picture. */
+@container (min-width: 621px) {
+  html[data-pk-theme^="chalk-paper:"] .spotlight-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+@container (min-width: 621px) and (min-height: 148px) {
+  html[data-pk-theme^="chalk-paper:"] .spotlight-title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal; line-height: 1.15; }
 }
 html[data-pk-theme^="chalk-paper:"] .spotlight-countdown-digits { background: none; color: var(--hero-accent); font-family: var(--font-display); font-weight: 700; letter-spacing: -0.01em; }
 @container (min-width: 621px) and (min-height: 140px) {
@@ -270,3 +278,132 @@ html[data-pk-theme^="chalk-paper:"] .canvas-course-banner .pill-accent { backgro
 /* The seventh and eighth course colours, which the campus addons use and a theme sets here. */
 html[data-pk-theme="chalk-paper:exercise-book"] { --course-c6: #A3416E; --course-c7: #6E5200; }
 html[data-pk-theme="chalk-paper:blackboard"] { --course-c6: #F0A6C6; --course-c7: #E3C46C; }
+
+/* Tasks and Calendar. Lists are ruled by hand like the cards, a line between two tasks; the month is a table drawn with a
+   ruler that slipped a little; the open task is a page with a red margin. --c is an item's own colour, --accent and --green
+   what PolyKit gives a task and a class. */
+html[data-pk-theme^="chalk-paper:"] {
+  :is(.pk-cp-chip, .pk-cp-block, .pk-cp-event-row, .pk-cp-event-row > i, .pk-cp-source .pk-dot) { --accent: var(--cp-task); --green: var(--cp-class); }
+
+  /* What you write in. */
+  .pk-find input { border: 1.5px solid var(--border-strong); border-radius: var(--cp-corner-b); }
+  .pk-quick { border: 1.5px solid var(--cp-line); border-radius: 18px 6px 15px 8px / 8px 16px 6px 17px; box-shadow: none; }
+  .pk-quick.is-small { border-radius: var(--cp-corner); }
+  .pk-quick:focus-within, .pk-find input:focus { border-color: var(--accent); }
+
+  /* Highlighted: what you picked, and what PolyKit understood. */
+  :is(.pk-chip, .pk-said, .pk-tp-deck, .btn.pk-filter-btn.is-on) { position: relative; isolation: isolate; border-radius: 0; background: none; color: var(--cp-mark-ink); }
+  :is(.pk-chip, .pk-said, .pk-tp-deck, .btn.pk-filter-btn.is-on, .pk-tp-prio [aria-checked="true"], .pk-date-grid .is-on)::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--cp-mark); -webkit-mask: var(--cp-fill) 0 0 / 100% 100%; mask: var(--cp-fill) 0 0 / 100% 100%; }
+  :is(.pk-chip, button.pk-said):hover { background: none; color: var(--cp-mark-ink); text-decoration: underline; }
+  .btn.pk-filter-btn.is-on { border-color: transparent; }
+  .pk-filter-count { border-radius: var(--cp-corner); background: var(--cp-mark-ink); color: var(--cp-mark); }
+  &[data-pk-theme="chalk-paper:blackboard"] :is(.pk-chip, .pk-said, .pk-tp-deck, .pk-task, .pk-cp-chip, .pk-cp-cell) { --cp-fill: url('../images/marker.webp'); }
+  .task-steps-count { border: 1.5px solid var(--border-strong); border-radius: var(--cp-corner); }
+  .pk-dot, .pk-task-course i { width: 10px; height: 10px; border-radius: 0; -webkit-mask: var(--cp-fill) 0 0 / 100% 100%; mask: var(--cp-fill) 0 0 / 100% 100%; }
+
+  /* The week, written along one line, with today ringed. */
+  .pk-week { padding-bottom: 7px; background: var(--cp-across) 0 100% / 480px 7px repeat-x; }
+  .pk-week-day { position: relative; isolation: isolate; border: 0; font-family: var(--font-display); font-weight: 600; }
+  .pk-week-day small { font-family: var(--font-sans); }
+  .pk-week-day b { position: relative; z-index: 1; font-size: 21px; font-weight: 700; line-height: 1.35; }
+  .pk-week-day.is-today b::after { content: ''; position: absolute; left: 50%; top: 50%; width: 46px; height: 37px; background: var(--cp-today) center / 100% 100% no-repeat; transform: translate(-50%, -50%); pointer-events: none; }
+  .pk-week-day:hover { border-radius: var(--cp-corner); }
+  .pk-week-day[aria-pressed="true"], .pk-week-day.is-drop { background: none; color: var(--cp-mark-ink); --text-primary: var(--cp-mark-ink); --text-tertiary: var(--cp-mark-ink); --accent: var(--cp-mark-ink); }
+  .pk-week-day:is([aria-pressed="true"], .is-drop)::before { content: ''; position: absolute; inset: 0 2px; z-index: -1; background: var(--cp-mark); -webkit-mask: var(--cp-fill) 0 0 / 100% 100%; mask: var(--cp-fill) 0 0 / 100% 100%; }
+  .is-dragging-task .pk-week-day { box-shadow: inset 0 0 0 1.5px var(--border-strong); }
+
+  /* A list. */
+  .pk-task:is(.is-open, .is-selected) { --text-tertiary: var(--text-secondary); }
+  .pk-task-fold h2 { font: 700 17px/1.35 var(--font-display); }
+  :is(.pk-task-card, .pk-cp-week, .pk-popover, .pk-task-bar) { border: 0; border-radius: 3px; background-color: var(--bg-card); background-image: var(--cp-across), var(--cp-across), var(--cp-down), var(--cp-down); background-position: 0 1px, -170px calc(100% - 1px), 1px 0, calc(100% - 1px) -210px; background-size: 480px 7px, 480px 7px, 7px 480px, 7px 480px; background-repeat: repeat-x, repeat-x, repeat-y, repeat-y; }
+  :is(.pk-popover, .pk-task-bar) { background-color: var(--bg-elevated); }
+  .pk-task-card { padding: 2px 4px; }
+  .pk-task { padding-left: 13px; }
+  .pk-task + .pk-task, .pk-cp-agenda .pk-task-card > * + * { border-top: 0; background-image: var(--cp-across); background-size: 480px 7px; background-repeat: repeat-x; background-position: -90px -3px; }
+  .pk-task:nth-child(even) { background-position: -310px -3px; }
+  .pk-task:hover { background-color: var(--bg-hover); }
+  .pk-task:is(.is-open, .is-selected) { position: relative; isolation: isolate; background-color: transparent; }
+  .pk-task:is(.is-open, .is-selected)::before { content: ''; position: absolute; inset: 3px 2px 2px; z-index: -1; background: var(--cp-mark); opacity: 0.42; -webkit-mask: var(--cp-fill) 0 0 / 100% 100%; mask: var(--cp-fill) 0 0 / 100% 100%; }
+  &[data-pk-theme="chalk-paper:blackboard"] .pk-task:is(.is-open, .is-selected)::before { opacity: 0.17; }
+  .pk-task.is-selected { box-shadow: none; }
+  :is(.pk-task, .pk-dash-task, .pk-tp-done) .task-check { border-radius: 4px 2px 5px 3px / 3px 5px 2px 4px; }
+  .pk-task.is-high .task-check:not(:checked) { border-width: 2px; }
+  .pk-task.is-leaving .task-check { transform: none; }
+  .pk-task-acts button { border-radius: var(--cp-corner); }
+  .pk-task-empty b { font-size: 22px; font-weight: 700; }
+  .pk-task-examples button { border: 1.5px solid var(--border-strong); border-radius: var(--cp-corner); font-family: var(--font-display); }
+  .pk-task-examples button:nth-child(even) { border-radius: var(--cp-corner-b); }
+
+  /* The open task: a page of its own, with a margin. */
+  .pk-task-panel { border-left: 0; background: var(--cp-down) 0 0 / 7px 480px repeat-y, var(--bg-card); }
+  &[data-pk-theme="chalk-paper:exercise-book"] .pk-task-panel::before { content: ''; position: absolute; inset: 0 auto 0 11px; width: 1.5px; background: rgba(214, 74, 66, 0.42); pointer-events: none; }
+  .pk-tp-title { font: 700 23px/1.3 var(--font-display); }
+  .pk-tp-head h2 { font-size: 20px; font-weight: 700; }
+  .pk-tp-notes { border: 1.5px solid var(--border-strong); border-radius: var(--cp-corner); background: repeating-linear-gradient(transparent 0 calc(1.6em - 1px), color-mix(in srgb, var(--accent) 17%, transparent) 0 1.6em) 0 6px local, var(--bg-input); }
+  .pk-tp-notes:focus { background-color: var(--bg-input); }
+  .pk-task-panel.is-new :is(.pk-tp-title:not(:focus), .pk-tp-field > button) { border: 1.5px solid var(--border-strong); border-radius: var(--cp-corner-b); }
+  .pk-tp-prio { padding: 0; background: none; font-family: var(--font-display); }
+  .pk-tp-prio button { font-family: var(--font-display); }
+  .pk-tp-prio [aria-checked="true"], .pk-tp-prio [data-tp-prio="high"][aria-checked="true"] { position: relative; isolation: isolate; background: none; box-shadow: none; color: var(--cp-mark-ink); }
+  .pk-tp-add button { border: 1.5px solid var(--border-strong); border-radius: var(--cp-corner); font-family: var(--font-display); font-weight: 600; }
+  .pk-tp-add button:nth-child(even) { border-radius: var(--cp-corner-b); }
+  .pk-tp-foot { border-top: 0; background: var(--cp-across) 0 -3px / 480px 7px repeat-x; }
+  .task-step-edit .input { border-color: transparent; }
+
+  /* Small panels. */
+  :is(.pk-date-quick button, .pk-pop-list button, .pk-filter-group button) { border-radius: var(--cp-corner); }
+  .pk-date-head b { font-family: var(--font-display); font-size: 15px; font-weight: 700; }
+  .pk-date-grid .is-today::after { left: 50%; top: 50%; bottom: auto; width: 34px; height: 29px; border-radius: 0; background: var(--cp-today) center / 100% 100% no-repeat; opacity: 1; transform: translate(-50%, -50%); content: ''; position: absolute; }
+  .pk-date-grid .is-on { isolation: isolate; background: none; color: var(--cp-mark-ink); }
+
+  /* The month. */
+  .pk-cp-heads { font-family: var(--font-display); font-size: 14px; }
+  .pk-cp-grid { gap: 0; border-radius: 3px; background: var(--cp-across) 0 0 / 480px 7px repeat-x, var(--cp-down) 0 0 / 7px 480px repeat-y, var(--bg-card); box-shadow: var(--shadow-card); }
+  .pk-cp-cell { padding: 6px 7px 4px 6px; background: var(--cp-across) -60px 100% / 480px 7px repeat-x, var(--cp-down) 100% -40px / 7px 480px repeat-y; }
+  .pk-cp-cell:nth-child(3n) { background-position: -200px 100%, 100% -190px; }
+  .pk-cp-cell:nth-child(5n) { background-position: -330px 100%, 100% -300px; }
+  .pk-cp-cell:hover { background-color: var(--bg-hover); }
+  .pk-cp-cell.is-out { background-color: color-mix(in srgb, var(--cp-line) 5%, transparent); }
+  .pk-cp-cell.is-on { background-color: var(--cp-day); box-shadow: none; }
+  .pk-cp-cell:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); }
+  .pk-cp-stage .is-drop { background-color: var(--cp-day); box-shadow: inset 0 0 0 2px var(--cp-line); }
+  .pk-cp-num { font-family: var(--font-display); font-size: 15px; font-weight: 700; }
+  .is-today > .pk-cp-num, .pk-cp-week-day.is-today .pk-cp-num { position: relative; background: none; color: var(--text-primary); }
+  .is-today > .pk-cp-num::after { content: ''; position: absolute; inset: -4px -6px -3px; background: var(--cp-today) center / 100% 100% no-repeat; pointer-events: none; }
+  .pk-cp-chip { position: relative; isolation: isolate; border-radius: 0; }
+  .pk-cp-chip:not(.is-task) i { position: absolute; inset: 1px 0; z-index: -1; width: auto; height: auto; margin: 0; border-radius: 0; opacity: calc(var(--cp-tint) * 1.5); -webkit-mask: var(--cp-fill) 0 0 / 100% 100%; mask: var(--cp-fill) 0 0 / 100% 100%; }
+  .pk-cp-chip:not(.is-task):hover { background: none; }
+  .pk-cp-chip:not(.is-task):hover i { opacity: calc(var(--cp-tint) * 2.3); }
+  .pk-cp-chip.is-allday { background: none; }
+  :is(.pk-cp-chip, .pk-cp-block).is-task i { width: 11px; height: 11px; border: 1.5px solid var(--c); border-radius: 3px 2px 4px 2px; background: var(--bg-input); }
+  :is(.pk-cp-chip, .pk-cp-block).is-task.is-done i { border-color: var(--cp-line); background: var(--cp-tick) center / 150% no-repeat; }
+
+  /* The week. */
+  .pk-cp-week { padding: 2px 3px; }
+  .pk-cp-week-top { border-bottom: 0; padding-bottom: 4px; background: var(--cp-across) 0 100% / 480px 7px repeat-x; }
+  .pk-cp-week-day { gap: 5px; font-family: var(--font-display); white-space: nowrap; }
+  .pk-cp-week-day .pk-cp-num { font-size: 16px; }
+  .pk-cp-week-day.is-today .pk-cp-num::after { inset: -3px -3px -2px; }
+  .pk-cp-week-day.is-on { box-shadow: none; color: var(--text-primary); font-weight: 700; }
+  .pk-cp-week-col.is-on { background-color: color-mix(in srgb, var(--cp-mark) 9%, transparent); }
+  .pk-cp-block { border: 1.5px solid color-mix(in srgb, var(--c) 78%, transparent); border-radius: var(--cp-corner); background: color-mix(in srgb, var(--c) 21%, var(--bg-card)); }
+  .pk-cp-block:nth-child(even) { border-radius: var(--cp-corner-b); }
+  .pk-cp-block:hover { background: color-mix(in srgb, var(--c) 34%, var(--bg-card)); }
+  .pk-cp-block b { font-family: var(--font-display); font-weight: 700; }
+  .pk-cp-block.is-task { border-color: var(--c); background: var(--bg-card); }
+  .pk-cp-now { border-radius: 2px; background: var(--cp-timer); transform: rotate(-0.5deg); }
+  .pk-cp-now::before { top: -4px; left: -5px; width: 10px; height: 10px; border-radius: 62% 48% 55% 50%; background: var(--cp-timer); }
+
+  /* The day beside it, and the agenda. */
+  .pk-cp-side h2 { font-size: 22px; font-weight: 700; }
+  .pk-cp-event-row { grid-template-columns: 44px 7px minmax(0, 1fr) auto; }
+  .pk-cp-event-row > i { border-radius: 0; -webkit-mask: var(--cp-down) 0 0 / 7px 480px repeat-y; mask: var(--cp-down) 0 0 / 7px 480px repeat-y; }
+  .pk-cp-agenda h3 { font: 700 17px/1.4 var(--font-display); }
+
+  @media (max-width: 1180px) {
+    .pk-cp-cell { padding-inline: 3px 5px; }
+    .pk-cp-chip { gap: 4px; padding: 0 2px 0 4px; }
+    .pk-cp-week-day { gap: 1px; font-size: 11.5px; }
+    .pk-cp-week-day .pk-cp-num { min-width: 22px; padding: 0 2px; font-size: 14px; }
+  }
+}

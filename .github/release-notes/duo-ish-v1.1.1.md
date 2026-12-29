@@ -1,1 +1,2 @@
 - Course codes in Moodle and Canvas are easier to read in the light theme.
+- The new Tasks and Calendar pages of PolyKit 4.4 in the same style: days on tiles, today as a gold coin, and classes in purple.
