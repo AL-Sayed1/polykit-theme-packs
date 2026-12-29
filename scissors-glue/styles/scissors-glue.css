@@ -1,0 +1,214 @@
+/* Scissors & Glue. Applies only while Morning or Moonlight is in use. Three things make the paper: a sheet lies on the
+   page and drops a shadow (--sg-sheet), a hole is cut through it and shows a shadow inside (--sg-hole), and no corner is
+   quite like the next one, because it was cut by hand (--sg-cut). */
+html[data-pk-theme="scissors-glue:morning"] {
+  --sg-side: url('../images/side-day.webp');
+  --sg-hills: url('../images/hills-day.webp');
+  --sg-things: url('../images/things-day.webp');
+  --sg-sky: #FFD9B0;
+  --sg-bunting: url('../images/bunting-day.webp');
+  --sg-snip: url('../images/snip-day.svg');
+  --sg-line: rgba(138, 106, 74, 0.5);   /* the line to cut along */
+  --sg-slip: rgba(233, 246, 250, 0.9);
+  --sg-foot: #22785A;                   /* the nearest hill, under the scene */
+  --sg-disc: #FFC83D;                   /* the timer is the sun, */
+  --sg-disc-ink: #3A2A00;
+  --sg-ray: #FF9E2C;
+  --sg-pick: #FFD66B;                   /* what you have picked, and its ink */
+  --sg-pick-ink: #33260A;
+  --sg-page: #FFFFFF;                   /* the page you are on, in the sidebar */
+  --sg-page-ink: #17324A;
+  --sg-class: #4BA3D0;                  /* classes and tasks in the calendar */
+  --sg-task: #3E9C74;
+  --sg-tint: 0.22;
+  --sg-tone: #EE6352;
+  --sg-sheet: 0 1px 1px rgba(74, 48, 24, 0.18), 0 3px 5px -1px rgba(74, 48, 24, 0.24);
+  --sg-hole: inset 0 2px 3px rgba(74, 48, 24, 0.24), inset 0 0 0 1px rgba(74, 48, 24, 0.09);
+  --sg-inside: #F6ECDC;
+}
+html[data-pk-theme="scissors-glue:moonlight"] {
+  --sg-side: url('../images/side-night.webp');
+  --sg-hills: url('../images/hills-night.webp');
+  --sg-things: url('../images/things-night.webp');
+  --sg-sky: #2B2F6B;
+  --sg-bunting: url('../images/bunting-night.webp');
+  --sg-snip: url('../images/snip-night.svg');
+  --sg-line: rgba(168, 165, 200, 0.4);
+  --sg-slip: rgba(28, 34, 84, 0.86);
+  --sg-foot: #1A234F;
+  --sg-disc: #FFE9A8;                   /* or the moon. */
+  --sg-disc-ink: #2A2340;
+  --sg-ray: #54547A;
+  --sg-pick: #FFD36B;
+  --sg-pick-ink: #2A1F05;
+  --sg-page: #FFD36B;
+  --sg-page-ink: #2A1F05;
+  --sg-class: #7E93D8;
+  --sg-task: #5DB08C;
+  --sg-tint: 0.24;
+  --sg-tone: #FF8D7C;
+  --sg-sheet: 0 1px 1px rgba(8, 8, 16, 0.4), 0 4px 6px -1px rgba(8, 8, 16, 0.5);
+  --sg-hole: inset 0 2px 4px rgba(8, 8, 16, 0.6), inset 0 0 0 1px rgba(8, 8, 16, 0.3);
+  --sg-inside: #15151F;
+}
+html[data-pk-theme^="scissors-glue:"] {
+  --sg-cut: 9px 7px 10px 6px;
+  --sg-cut-b: 6px 10px 7px 9px;
+  --sg-cut-big: 13px 10px 14px 11px;
+}
+html[data-pk-theme^="scissors-glue:"] ::selection { background: color-mix(in srgb, var(--sg-pick) 65%, transparent); }
+html[data-pk-theme^="scissors-glue:"] :focus-visible { outline-color: var(--accent); }
+
+/* Letters. */
+html[data-pk-theme^="scissors-glue:"] body { --font-mono: var(--font-sans); }
+html[data-pk-theme^="scissors-glue:"] :is(pre, code, samp, svg, .code-block, .doc-preview-pre, .pk-transclude-src) { --font-mono: 'JetBrains Mono', 'SF Mono', ui-monospace, Consolas, monospace; }
+:where(html[data-pk-theme^="scissors-glue:"]) :where(button, input, select, textarea) { font-family: inherit; }
+html[data-pk-theme^="scissors-glue:"] :is(.mono, .stat-value, .cal-day-num, .pk-pomo-time, .nav-badge, .task-due, .uni-tt-block-meta, .spotlight-countdown-digits, td, time) { font-variant-numeric: tabular-nums; }
+html[data-pk-theme^="scissors-glue:"] :is(.win-platform-badge, .field-label, .stat-label, .cal-month-weekday, .uni-tt-header > div, .pk-cal-weekdays span, .companion-pulse-label) { font-size: 12px; font-weight: 600; letter-spacing: 0; text-transform: none; }
+html[data-pk-theme^="scissors-glue:"] :is(.dash-title, .dash-date, .toolbar-title, .cal-period-title, .brand-name, .section-heading, .spotlight-title, .spotlight-countdown-digits, .spotlight-countdown-label, .stat-value, .pk-pomo-time, .pk-pomo-phase, .nav-section-label, .cal-day-num, .pk-ov-ring-text strong) { font-family: var(--font-display); letter-spacing: 0.005em; text-transform: none; }
+html[data-pk-theme^="scissors-glue:"] :is(h1, h2, h3, h4) { letter-spacing: 0.005em; }
+html[data-pk-theme^="scissors-glue:"] .dash-date { color: var(--red-fg); font-size: 19px; font-weight: 400; }
+html[data-pk-theme="scissors-glue:moonlight"] .dash-date { color: var(--accent); }
+html[data-pk-theme^="scissors-glue:"] .dash-title { font-size: 56px; font-weight: 900; line-height: 1.1; }
+html[data-pk-theme^="scissors-glue:"] .view:not(#view-dashboard) .dash-title { font-size: 34px; }
+html[data-pk-theme^="scissors-glue:"] :is(.toolbar-title, .cal-period-title, .brand-name) { font-size: 23px; font-weight: 900; }
+html[data-pk-theme^="scissors-glue:"] :is(.section-heading, .pk-pomo-phase) { font-size: 21px; font-weight: 900; }
+html[data-pk-theme^="scissors-glue:"] .pk-pomo-phase { color: var(--text-primary); }
+html[data-pk-theme^="scissors-glue:"] .stat-value { font-weight: 900; }
+html[data-pk-theme^="scissors-glue:"] .nav-section-label { font-size: 16px; font-weight: 400; }
+html[data-pk-theme^="scissors-glue:"] :is(.pk-nb-title, .pk-doc-title) { font-weight: 900; letter-spacing: 0.005em; }
+html[data-pk-theme^="scissors-glue:"] .pk-nb-editor .pk-prose { font-family: 'Cut Text', 'Plus Jakarta Sans', var(--font-arabic); }
+html[data-pk-theme^="scissors-glue:"] :is(h3, h4, #view-ide h2, .pill) { font-family: var(--font-sans); }
+
+/* Bunting over Today, and under the toolbar the line to cut along. */
+html[data-pk-theme^="scissors-glue:"] #view-dashboard { background: var(--sg-bunting) left max(470px, 100% - 526px) top 0 / 414px auto no-repeat; }
+html[data-pk-theme^="scissors-glue:"] .toolbar { position: relative; border-bottom: 0; background: linear-gradient(90deg, var(--sg-line) 60%, transparent 0) 0 100% / 13px 2px repeat-x, var(--bg-toolbar); }
+html[data-pk-theme^="scissors-glue:"] .toolbar::after { content: ''; position: absolute; right: 26px; bottom: -9px; width: 30px; height: 20px; background: var(--sg-snip) center / contain no-repeat; transform: scaleX(-1); pointer-events: none; }
+
+/* The sidebar is a paper landscape, and its foot is the nearest hill. */
+html[data-pk-theme^="scissors-glue:"] .sidebar { z-index: 2; border-right: 0; padding-inline: 0; padding-bottom: 0; background: linear-gradient(var(--sg-foot), var(--sg-foot)) 0 100% / 100% 117px no-repeat, var(--sg-side) left 0 bottom 116px / 100% auto no-repeat, var(--bg-sidebar); box-shadow: 3px 0 9px rgba(40, 30, 60, 0.28); }
+html[data-pk-theme^="scissors-glue:"].scissors-glue-plain .sidebar { background: linear-gradient(var(--sg-foot), var(--sg-foot)) 0 100% / 100% 117px no-repeat, var(--bg-sidebar); }
+html[data-pk-theme^="scissors-glue:"] .app-shell.sidebar-collapsed .sidebar { background: var(--bg-sidebar); }
+html[data-pk-theme="scissors-glue:morning"] .sidebar { --text-primary: #17324A; --text-secondary: #24435C; --text-tertiary: #345068; --bg-hover: rgba(255, 255, 255, 0.42); --accent: #A8301F; --accent-on: #FFFFFF; }
+html[data-pk-theme="scissors-glue:moonlight"] .sidebar { --text-primary: #FBF3DE; --text-secondary: #D3D3EA; --text-tertiary: #B9BCDE; --bg-hover: rgba(228, 226, 255, 0.1); }
+html[data-pk-theme^="scissors-glue:"] .sidebar > * { margin-inline: 10px; }
+html[data-pk-theme^="scissors-glue:"] .sidebar > .sidebar-resizer { margin: 0; }
+html[data-pk-theme^="scissors-glue:"] .sidebar .sidebar-footer { margin: 0; padding: 0 10px 12px; border-top: 0; }
+html[data-pk-theme^="scissors-glue:"] .app-shell:not(.sidebar-collapsed) .sidebar .sidebar-footer { background: var(--sg-foot); }
+html[data-pk-theme^="scissors-glue:"] .app-shell:not(.sidebar-collapsed) .sidebar-footer :is(.account-dock-card, .footer-icon-btn) { --text-primary: #FFFFFF; --text-secondary: #EAF5EF; --text-tertiary: #DDEEE5; border: 0; border-radius: var(--sg-cut); background: color-mix(in srgb, var(--sg-foot) 86%, #FFFFFF); color: #FFFFFF; box-shadow: 0 1px 2px rgba(10, 30, 30, 0.25), 0 3px 5px -1px rgba(10, 30, 30, 0.35); }
+html[data-pk-theme^="scissors-glue:"] .app-shell:not(.sidebar-collapsed) .sidebar-footer .footer-icon-btn:is(:hover, .active) { background: var(--sg-page); color: var(--sg-page-ink); }
+html[data-pk-theme^="scissors-glue:"] .app-shell.sidebar-collapsed .account-dock-card { background: transparent; box-shadow: none; border: 0; }
+html[data-pk-theme^="scissors-glue:"] .nav-btn { isolation: isolate; font-size: 14px; font-weight: 500; border-radius: var(--sg-cut); }
+html[data-pk-theme^="scissors-glue:"] .nav-btn.active { background: transparent; color: var(--sg-page-ink); font-weight: 700; box-shadow: none; --text-tertiary: var(--sg-page-ink); --ai: var(--sg-page-ink); }
+html[data-pk-theme^="scissors-glue:"] .nav-btn.active .nav-icon { color: inherit; }
+html[data-pk-theme^="scissors-glue:"] .nav-btn.active::before { content: ''; position: absolute; inset: 0; z-index: -1; width: auto; height: auto; border-radius: var(--sg-cut); background: var(--sg-page); box-shadow: 0 2px 2px rgba(30, 40, 70, 0.16), 0 5px 8px -2px rgba(30, 40, 70, 0.3); clip-path: none; transform: none; }
+/* A name in front of the hills stands on its own slip of paper. */
+html[data-pk-theme^="scissors-glue:"] .sidebar-nav .nav-btn:not(.active) { background-image: linear-gradient(transparent calc(100vh - 117px - var(--sidebar-width) * 1.12), var(--sg-slip) 0); background-attachment: fixed; }
+html[data-pk-theme^="scissors-glue:"] .sidebar .nav-badge { border-radius: 99px; background: #C2432F; color: #FFFFFF; font-weight: 700; }
+html[data-pk-theme="scissors-glue:moonlight"] .sidebar .nav-badge { background: #FFD36B; color: #2A1F05; }
+html[data-pk-theme^="scissors-glue:"] .sidebar .account-avatar { border: 0; border-radius: 50%; background: #FFC83D; color: #3A2A00; }
+
+/* Sheets lie on the page. */
+html[data-pk-theme^="scissors-glue:"] :is(.card:not(.dash-companion-card), .stat-card, .settings-group, .cal-toolbar, .cal-filter-bar, .quizzes-toolbar, .study-arena-card, .cta-banner, .pk-ribbon-strip, .study-flashcard-box, .pk-summary-row, .study-exam-pacing-banner, .pk-doc-head, .pk-store-foot, .dash-companion-card) { border: 0; border-radius: var(--sg-cut-big); box-shadow: var(--shadow-card); }
+html[data-pk-theme^="scissors-glue:"] :is(.modal, .sheet, .spotlight-modal, .toast) { border: 0; border-radius: 16px 13px 17px 14px; }
+html[data-pk-theme^="scissors-glue:"] .pk-settings .pk-set-side { padding: 12px; border-radius: var(--sg-cut-big); background: var(--bg-card); box-shadow: var(--shadow-card); }
+html[data-pk-theme^="scissors-glue:"] .uni-timetable-scroll { border-radius: var(--sg-cut); }
+
+/* Up next: the bus is on its way over the hills. */
+html[data-pk-theme^="scissors-glue:"] .spotlight-card:is(*, :has(.spotlight-countdown)) { position: relative; isolation: isolate; border: 0; border-radius: var(--sg-cut-big); background: var(--sg-hills) 0 100% / 100% 152px no-repeat var(--sg-sky); box-shadow: var(--shadow-card); }
+html[data-pk-theme^="scissors-glue:"] .spotlight-title { font-weight: 900; }
+html[data-pk-theme^="scissors-glue:"] .spotlight-countdown-digits { background: none; color: var(--hero-accent); font-weight: 900; letter-spacing: 0.02em; }
+@container (min-width: 621px) and (min-height: 140px) {
+  html[data-pk-theme^="scissors-glue:"] .spotlight-countdown-digits { font-size: 46px; line-height: 1; }
+  html[data-pk-theme^="scissors-glue:"] .spotlight-title { font-size: 31px; line-height: 1.05; }
+  html[data-pk-theme^="scissors-glue:"] .spotlight-countdown .spotlight-countdown-label { font-size: 16px; font-weight: 400; }
+}
+@container (min-width: 860px) {
+  html[data-pk-theme^="scissors-glue:"] .spotlight-card:is(*, :has(.spotlight-countdown)) { background: var(--sg-things) right 212px bottom 0 / 368px 152px no-repeat, var(--sg-hills) 0 100% / 100% 152px no-repeat var(--sg-sky); }
+  html[data-pk-theme^="scissors-glue:"] .spotlight-main { max-width: calc(100cqw - 612px); }
+}
+/* A long name ends in dots, or takes a second line where the card is tall enough. */
+@container (min-width: 621px) {
+  html[data-pk-theme^="scissors-glue:"] .spotlight-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+@container (min-width: 621px) and (min-height: 148px) {
+  html[data-pk-theme^="scissors-glue:"] .spotlight-title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal; }
+}
+
+/* Slips of paper on a sheet. */
+html[data-pk-theme^="scissors-glue:"] :is(.task-row, .study-deck-item, .pk-row, .quiz-card, .study-mcq-opt, .study-match-row, .study-order-row, .study-dd-chip, .study-exam-hist-card, .imported-ics-row, .instructor-mini-card, .pk-nb-card, .pk-ov-course, .pk-ov-deck, .pk-ov-event, .pk-ov-streak, .study-daily-hero-btn, .companion-pulse-tile, .pk-doc-card, .pk-doc-map-card, .pk-doc-related-card, .pk-doc-pager-link, .master-item, .theme-swatch-card, .pk-study-stats > div, .pk-side-create-btn, .study-type-badge) { border-color: transparent; border-radius: var(--sg-cut); box-shadow: var(--sg-sheet); }
+html[data-pk-theme^="scissors-glue:"] :is(.task-row, .study-deck-item, .pk-nb-card, .pk-ov-course, .pk-ov-deck, .study-mcq-opt, .pk-doc-card, .pk-doc-map-card):nth-child(even) { border-radius: var(--sg-cut-b); }
+html[data-pk-theme^="scissors-glue:"] .spotlight-item { border-radius: var(--sg-cut); }
+
+/* Holes cut through it: what you write in, what fills up, what you switch. */
+html[data-pk-theme^="scissors-glue:"] :is(.input, .select, .textarea, .segmented, .pk-set-searchbox, .pk-docs-search, .pk-ov-journal, .code-block, .pk-select) { border-color: transparent; border-radius: var(--sg-cut-b); background-color: var(--sg-inside); box-shadow: var(--sg-hole); }
+html[data-pk-theme^="scissors-glue:"] :is(.pk-set-searchbox, .pk-docs-search) :is(.input, input) { background: transparent; box-shadow: none; }
+html[data-pk-theme^="scissors-glue:"] :is(.input, .select, .textarea):focus { border-color: var(--accent); outline: 0; box-shadow: var(--sg-hole), 0 0 0 1px var(--accent); }
+html[data-pk-theme^="scissors-glue:"] .segmented button { border-radius: 7px 5px 8px 5px; }
+html[data-pk-theme^="scissors-glue:"] .segmented button.active { box-shadow: var(--sg-sheet); }
+html[data-pk-theme^="scissors-glue:"] :is(.study-progress-track, .pk-ov-bar) { height: 12px; border: 0; border-radius: 99px; background: var(--sg-inside); box-shadow: var(--sg-hole); overflow: hidden; }
+html[data-pk-theme^="scissors-glue:"] :is(.study-progress-fill, .pk-ov-bar span) { border-radius: 99px; background-image: repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.24) 0 8px, transparent 8px 18px); box-shadow: 1px 0 3px rgba(20, 15, 30, 0.35); }
+html[data-pk-theme^="scissors-glue:"] .pk-ov-day .pk-ov-day-fill { border-radius: 4px 3px 0 0; background: var(--sg-class); box-shadow: var(--sg-sheet); }
+html[data-pk-theme^="scissors-glue:"] .pk-ov-day.is-today .pk-ov-day-fill { background: var(--sg-tone); }
+html[data-pk-theme^="scissors-glue:"] .task-check { position: relative; width: 19px; height: 19px; border: 0; border-radius: 50%; background: var(--sg-inside); box-shadow: var(--sg-hole); }
+html[data-pk-theme^="scissors-glue:"] .task-check:checked { background: var(--sg-task); box-shadow: var(--sg-sheet); }
+html[data-pk-theme^="scissors-glue:"] .task-check:checked::after { content: ''; position: absolute; inset: 2px; width: auto; height: auto; border: 0; transform: none; background: url('../images/tick.svg') center / contain no-repeat; }
+html[data-pk-theme^="scissors-glue:"] .toggle-switch { border: 0; background: var(--sg-inside); box-shadow: var(--sg-hole); }
+html[data-pk-theme^="scissors-glue:"] .toggle-switch::after { top: 3px; left: 3px; background: #FFFFFF; box-shadow: var(--sg-sheet); }
+html[data-pk-theme^="scissors-glue:"] .toggle-switch:checked { background: var(--sg-task); }
+html[data-pk-theme^="scissors-glue:"] .toggle-switch-sm::after { top: 3px; left: 3px; }
+
+/* Buttons are thick paper: they lift when you point at them and lie flat when you press. */
+html[data-pk-theme^="scissors-glue:"] :is(.btn:not(.btn-ghost, .btn-pin, .pk-big), .btn-toolbar-icon, .btn-toolbar-pomo, .btn-toolbar-addon, .pk-pomo-presets button, .study-fsrs-rate-btn, .cal-layer-pill) { border: 0; border-radius: var(--sg-cut); font-weight: 600; box-shadow: var(--sg-sheet); transition: transform 120ms ease, box-shadow 120ms ease; }
+html[data-pk-theme^="scissors-glue:"] :is(.btn:not(.btn-ghost, .btn-pin, .pk-big, .btn-primary, .btn-danger, .btn-ai), .btn-toolbar-icon, .btn-toolbar-pomo, .btn-toolbar-addon, .pk-pomo-presets button, .study-fsrs-rate-btn, .cal-layer-pill) { background-color: var(--bg-elevated); }
+html[data-pk-theme^="scissors-glue:"] :is(.btn:not(.btn-ghost, .btn-pin, .pk-big), .btn-toolbar-icon, .pk-pomo-presets button, .study-fsrs-rate-btn):hover:not(:disabled) { transform: translateY(-1px); box-shadow: var(--shadow-card); }
+html[data-pk-theme^="scissors-glue:"] :is(.btn:not(.btn-ghost, .btn-pin, .pk-big), .btn-toolbar-icon, .pk-pomo-presets button, .study-fsrs-rate-btn):active:not(:disabled) { transform: translateY(1px); box-shadow: 0 1px 1px rgba(30, 20, 40, 0.25); }
+html[data-pk-theme^="scissors-glue:"] .btn-ghost { border-radius: var(--sg-cut); }
+
+/* What you have picked is on yellow paper. */
+html[data-pk-theme^="scissors-glue:"] :is(.pk-set-tab.is-active, .pk-docs-navlink.is-active, .pk-nb-row.is-selected, .master-item.selected, .spotlight-item.spotlight-active, .segmented button.active, .pk-pomo-presets button[aria-pressed="true"]) { border-radius: var(--sg-cut); background: var(--sg-pick); color: var(--sg-pick-ink); box-shadow: var(--sg-sheet); --text-primary: var(--sg-pick-ink); --text-secondary: var(--sg-pick-ink); --text-tertiary: var(--sg-pick-ink); --accent: var(--sg-pick-ink); }
+html[data-pk-theme^="scissors-glue:"] :is(.pk-set-tab, .pk-docs-navlink, .pk-nb-row, .master-item, .spotlight-item)::before { content: none; }
+html[data-pk-theme^="scissors-glue:"] .pk-docs-navlink.is-active svg { color: inherit; }
+html[data-pk-theme^="scissors-glue:"] :is(.study-deck-item.active, .study-daily-hero-btn) { background: var(--bg-active-row); }
+html[data-pk-theme^="scissors-glue:"] :is(.pk-study-tabs, .pk-store-tabs) button.active { border-bottom: 3px solid var(--accent); color: var(--text-primary); font-weight: 700; }
+
+/* Calendar. Tasks are green and classes blue; PolyKit gives both the same green. An event takes its colour from its left
+   border, the only place PolyKit sets it. */
+html[data-pk-theme^="scissors-glue:"] :is(.cal-event-chip, .cal-inspector-item, .cal-layer-swatch, .pk-cal-event) { --accent: var(--sg-task); --green: var(--sg-class); --blue: var(--course-c4); --ai: var(--course-c4); }
+html[data-pk-theme^="scissors-glue:"] .cal-layer-swatch { border-radius: 50%; }
+html[data-pk-theme^="scissors-glue:"] :is(.cal-month-grid, .cal-month-weekdays) { gap: 0; }
+html[data-pk-theme^="scissors-glue:"] .cal-day-cell { position: relative; margin: 0; border: 0; border-radius: 0; background: linear-gradient(90deg, var(--sg-line) 55%, transparent 0) 0 0 / 9px 1px repeat-x, linear-gradient(var(--sg-line) 55%, transparent 0) 0 0 / 1px 9px repeat-y; }
+html[data-pk-theme^="scissors-glue:"] .cal-day-cell:nth-child(7n + 1) { background-size: 9px 1px, 0 0; }
+html[data-pk-theme^="scissors-glue:"] .cal-day-cell:hover { background-color: var(--bg-hover); }
+html[data-pk-theme^="scissors-glue:"] .cal-day-cell.is-selected { z-index: 1; border-radius: var(--sg-cut); background: var(--bg-active-row); box-shadow: var(--sg-sheet); }
+html[data-pk-theme^="scissors-glue:"] .cal-week-col { border-color: transparent; border-radius: var(--sg-cut); background: var(--bg-card-subtle); box-shadow: var(--sg-sheet); }
+html[data-pk-theme^="scissors-glue:"] .cal-week-col.is-selected { background: var(--bg-active-row); }
+html[data-pk-theme^="scissors-glue:"] .cal-day-num { font-size: 17px; font-weight: 400; }
+html[data-pk-theme^="scissors-glue:"] :is(.cal-day-cell.is-today .cal-day-num, .cal-week-col-head .cal-day-num[style*="background"]) { width: 26px; height: 26px; margin: -2px; border-radius: 50%; background: var(--sg-disc) !important; color: var(--sg-disc-ink) !important; font-weight: 900; box-shadow: var(--sg-sheet); }
+html[data-pk-theme^="scissors-glue:"] :is(.cal-event-chip, .cal-inspector-item, .outlook-event-row, .pinned-card, .class-card) { position: relative; isolation: isolate; border-width: 0 0 0 5px !important; border-radius: 5px 7px 6px 4px; background: transparent; overflow: hidden; }
+html[data-pk-theme^="scissors-glue:"] .cal-event-chip { border-left-width: 4px !important; font-weight: 500; }
+html[data-pk-theme^="scissors-glue:"] :is(.cal-event-chip, .cal-inspector-item, .outlook-event-row, .pinned-card, .class-card)::before { content: ''; position: absolute; inset: 0; z-index: -1; border-left: 3000px solid; border-left-color: inherit; opacity: var(--sg-tint); pointer-events: none; }
+html[data-pk-theme^="scissors-glue:"] :is(.cal-event-chip, .cal-inspector-item) { --text-tertiary: var(--text-secondary); }
+html[data-pk-theme^="scissors-glue:"] .uni-tt-block { border: 0; border-radius: 8px 6px 9px 6px; background: linear-gradient(var(--tt-bg, transparent), var(--tt-bg, transparent)), var(--bg-card); box-shadow: var(--sg-sheet); }
+html[data-pk-theme^="scissors-glue:"] .uni-tt-block-code { font-weight: 700; }
+
+/* Answers. */
+html[data-pk-theme^="scissors-glue:"] .is-correct:is(.study-mcq-opt, .study-dd-chip, .study-match-row, .study-order-row) { box-shadow: var(--sg-sheet), 0 0 0 2px var(--sg-task); }
+html[data-pk-theme^="scissors-glue:"] .is-wrong:is(.study-mcq-opt, .study-dd-chip, .study-match-row, .study-order-row) { box-shadow: var(--sg-sheet), 0 0 0 2px var(--red); }
+html[data-pk-theme^="scissors-glue:"] :is(.study-mcq-opt, .study-dd-chip).is-selected:not(.is-correct, .is-wrong) { background: var(--bg-active-row); box-shadow: var(--sg-sheet), 0 0 0 2px var(--accent); }
+
+/* The focus timer is the sun by day and the moon by night, with its rays round it. */
+html[data-pk-theme^="scissors-glue:"] .pk-pomo { --pk-pomo-tone: var(--sg-tone); }
+html[data-pk-theme^="scissors-glue:"] .pk-pomo:is([data-phase="short_break"], [data-phase="long_break"]) { --pk-pomo-tone: var(--sg-task); }
+html[data-pk-theme^="scissors-glue:"] .pk-pomo-dial { position: relative; isolation: isolate; }
+html[data-pk-theme^="scissors-glue:"] .pk-pomo-dial::before { content: ''; position: absolute; z-index: -1; left: 50%; top: 50%; width: min(66cqw, 66cqh, 180px); aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: var(--sg-disc); box-shadow: 0 3px 4px rgba(40, 30, 50, 0.2), 0 9px 14px -3px rgba(40, 30, 50, 0.34); }
+html[data-pk-theme^="scissors-glue:"] .pk-pomo-ticks { stroke: var(--sg-ray); stroke-width: 2.4; }
+html[data-pk-theme^="scissors-glue:"] .pk-pomo-ticks.is-major { stroke: var(--sg-ray); stroke-width: 5; stroke-linecap: round; }
+html[data-pk-theme^="scissors-glue:"] .pk-pomo-track { stroke: transparent; }
+html[data-pk-theme^="scissors-glue:"] .pk-pomo-fill { stroke-width: 9; }
+html[data-pk-theme^="scissors-glue:"] .pk-pomo-time { color: var(--sg-disc-ink); font-size: 42px; font-weight: 900; }
+
+/* PolyKit lays the soft accent over things that must stay visible: cards in customize mode, selected table cells and an
+   area marked in the PDF reader. */
+html[data-pk-theme^="scissors-glue:"] :is(.pk-bento-edit, .pk-sd-b-edit, .pk-rd-area),
+html[data-pk-theme^="scissors-glue:"] .selectedCell::after { --accent-soft: color-mix(in srgb, var(--accent) 15%, transparent); }
