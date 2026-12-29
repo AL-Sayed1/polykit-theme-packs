@@ -423,6 +423,7 @@ html[data-pk-theme^="chalk-paper:"] {
   .pk-exam-count b { font-weight: 700; }
   .pk-exam-bar { height: 15px; border: 1.5px solid var(--cp-line); border-radius: 6px 3px 7px 3px / 3px 6px 3px 7px; background: transparent; }
   .pk-exam-bar i { -webkit-mask: var(--cp-shade) 0 50% / 80px 14px repeat-x; mask: var(--cp-shade) 0 50% / 80px 14px repeat-x; }
+  @container (max-height: 215px) { .pk-exam-first { gap: 6px 12px; } }
   .pk-ahead-day + .pk-ahead-day { border-color: transparent; background: var(--cp-down) -3px -90px / 7px 480px repeat-y; }
   .is-rows .pk-ahead-day + .pk-ahead-day { background: var(--cp-across) -90px -3px / 480px 7px repeat-x; }
   .pk-ahead-head { font-family: var(--font-display); }

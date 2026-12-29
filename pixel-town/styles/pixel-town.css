@@ -422,6 +422,8 @@ html[data-pk-theme^="pixel-town:"] {
   .pk-exam-bar { height: calc(4 * var(--pt-px)); background: var(--bg-input); box-shadow: inset 0 0 0 var(--pt-px) var(--pt-soft); padding: var(--pt-px); box-sizing: border-box; }
   .pk-exam-bar .is-ready { background: var(--pt-task); }
   .pk-exam-bar .is-due { background: var(--pt-class); }
+  /* Between two screen sizes a pixel is drawn larger, and the lowest card has to have room for its button all the same. */
+  @container (max-height: 215px) { .pk-exam-first { gap: 4px 12px; } .pk-exam-said { margin-top: 3px; } }
   .pk-ahead-day + .pk-ahead-day { border-left: var(--pt-px) solid var(--pt-soft); }
   .is-rows .pk-ahead-day { grid-template-columns: 84px minmax(0, 1fr) 22px; }
   .is-rows .pk-ahead-day + .pk-ahead-day { border-top: var(--pt-px) solid var(--pt-soft); border-left: 0; }
