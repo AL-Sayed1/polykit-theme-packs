@@ -107,6 +107,9 @@ html[data-pk-theme^="scissors-glue:"] .sidebar-nav :is(.nav-btn:not(.active), .n
 html[data-pk-theme^="scissors-glue:"].scissors-glue-plain .sidebar-nav :is(.nav-btn:not(.active), .nav-section-label) { background-image: none; }
 html[data-pk-theme^="scissors-glue:"] .sidebar .nav-badge { border-radius: 99px; background: #C2432F; color: #FFFFFF; font-weight: 700; }
 html[data-pk-theme="scissors-glue:moonlight"] .sidebar .nav-badge { background: #FFD36B; color: #2A1F05; }
+/* The mark on the Addons button: a small sun on the hill, and ink on the page you are on. */
+html[data-pk-theme^="scissors-glue:"] .app-shell:not(.sidebar-collapsed) .footer-icon-btn .nav-mark { background: var(--sg-disc); color: var(--sg-disc-ink); box-shadow: 0 0 0 2px var(--sg-foot); }
+html[data-pk-theme^="scissors-glue:"] .app-shell:not(.sidebar-collapsed) .footer-icon-btn:is(:hover, .active) .nav-mark { background: #A8301F; color: #FFFFFF; box-shadow: 0 0 0 2px var(--sg-page); }
 html[data-pk-theme^="scissors-glue:"] .sidebar .account-avatar { border: 0; border-radius: 50%; background: #FFC83D; color: #3A2A00; }
 
 /* Sheets lie on the page. */

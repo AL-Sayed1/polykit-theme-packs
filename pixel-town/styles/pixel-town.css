@@ -118,6 +118,7 @@ html[data-pk-theme^="pixel-town:"] :is(.nav-btn[data-nav="dashboard"] .nav-icon 
   .nav-btn[data-nav="study"] .nav-icon svg,
   .nav-btn[data-nav="ide"] .nav-icon svg,
   .nav-btn[data-nav="settings"] .nav-icon svg,
+  .nav-btn[data-nav="addons"] .nav-icon svg,
   .nav-btn[data-nav="help"] .nav-icon svg,
   #btn-spotlight .toolbar-search-icon,
   #btn-pomodoro .pomo-logo-svg,
@@ -130,6 +131,7 @@ html[data-pk-theme^="pixel-town:"] :is(.nav-btn[data-nav="dashboard"] .nav-icon 
   .nav-btn[data-nav="study"] .nav-icon svg,
   .nav-btn[data-nav="ide"] .nav-icon svg,
   .nav-btn[data-nav="settings"] .nav-icon svg,
+  .nav-btn[data-nav="addons"] .nav-icon svg,
   .nav-btn[data-nav="help"] .nav-icon svg,
   #btn-spotlight .toolbar-search-icon,
   #btn-pomodoro .pomo-logo-svg,
@@ -142,6 +144,7 @@ html[data-pk-theme^="pixel-town:"] .nav-btn[data-nav="calendar"] { --pt-icon: ur
 html[data-pk-theme^="pixel-town:"] .nav-btn[data-nav="study"] { --pt-icon: url('../images/icon_study.png'); }
 html[data-pk-theme^="pixel-town:"] .nav-btn[data-nav="ide"] { --pt-icon: url('../images/icon_ai.png'); }
 html[data-pk-theme^="pixel-town:"] .nav-btn[data-nav="settings"] { --pt-icon: url('../images/icon_settings.png'); }
+html[data-pk-theme^="pixel-town:"] .nav-btn[data-nav="addons"] { --pt-icon: url('../images/icon_addons.png'); }
 html[data-pk-theme^="pixel-town:"] .nav-btn[data-nav="help"] { --pt-icon: url('../images/icon_help.png'); }
 html[data-pk-theme^="pixel-town:"] :is(#btn-spotlight .toolbar-search-icon, #btn-pomodoro .pomo-logo-svg, #btn-sync-all .sync-icon-svg, #btn-sidebar-toggle svg, #btn-bento-edit svg) { width: calc(7 * var(--pt-dot)); height: calc(7 * var(--pt-dot)); }
 html[data-pk-theme^="pixel-town:"] #btn-spotlight { --pt-icon: url('../images/icon_search.png'); }
@@ -157,6 +160,12 @@ html[data-pk-theme^="pixel-town:"] .sidebar-footer { border-top: 0; }
 html[data-pk-theme^="pixel-town:"] .sidebar :is(.account-dock-card, .footer-icon-btn) { border: 0; border-radius: 0; background: var(--bg-card); box-shadow: var(--pt-box); clip-path: none; }
 html[data-pk-theme="pixel-town:main-street"] .sidebar :is(.account-dock-card, .footer-icon-btn) { --text-primary: #38231A; --text-secondary: #5C4335; }
 html[data-pk-theme^="pixel-town:"] .sidebar .footer-icon-btn:is(:hover, .active) { background: var(--pt-pick); color: var(--pt-pick-ink); }
+/* What waits in the store: a lit pixel beside the puzzle piece, or an exclamation mark. */
+html[data-pk-theme^="pixel-town:"] .nav-mark { --pt-mark: #C04F2E; }
+html[data-pk-theme="pixel-town:rooftop"] .nav-mark { --pt-mark: var(--pt-pick); }
+html[data-pk-theme^="pixel-town:"] .footer-icon-btn:is(:hover, .active) .nav-mark { --pt-mark: #A33A1E; }
+html[data-pk-theme^="pixel-town:"] .nav-mark:is(.is-update, .is-attention) { top: calc(-1 * var(--pt-px)); right: calc(-1 * var(--pt-px)); width: calc(3 * var(--pt-px)); height: calc(3 * var(--pt-px)); background: var(--pt-mark); box-shadow: none; }
+html[data-pk-theme^="pixel-town:"] .nav-mark.is-attention { right: 0; width: var(--pt-px); height: calc(4 * var(--pt-dot) + var(--pt-px)); background: linear-gradient(var(--pt-mark), var(--pt-mark)) 0 0 / 100% calc(3 * var(--pt-dot)) no-repeat, linear-gradient(var(--pt-mark), var(--pt-mark)) 0 100% / 100% var(--pt-px) no-repeat; font-size: 0; }
 html[data-pk-theme^="pixel-town:"] .sidebar .account-avatar { border: 0; border-radius: 0; background: #58B2BA; color: #0F1130; clip-path: var(--pt-cut); }
 html[data-pk-theme^="pixel-town:"] .app-shell.sidebar-collapsed .account-dock-card { background: transparent; box-shadow: none; }
 
