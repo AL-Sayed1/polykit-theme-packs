@@ -50,7 +50,7 @@ html[data-pk-theme^="chalk-paper:"] body { --font-mono: var(--font-sans); }
 html[data-pk-theme^="chalk-paper:"] :is(pre, code, samp, svg, .code-block, .doc-preview-pre, .pk-transclude-src) { --font-mono: 'JetBrains Mono', 'SF Mono', ui-monospace, Consolas, monospace; }
 :where(html[data-pk-theme^="chalk-paper:"]) :where(button, input, select, textarea) { font-family: inherit; }
 html[data-pk-theme^="chalk-paper:"] :is(.mono, .stat-value, .cal-day-num, .pk-pomo-time, .nav-badge, .task-due, .uni-tt-block-meta, .spotlight-countdown-digits, td, time) { font-variant-numeric: tabular-nums; }
-html[data-pk-theme^="chalk-paper:"] :is(.btn, .nav-btn, .segmented button, .pk-study-tabs button, .pill, .pk-pomo-presets button, .cal-layer-pill, .nav-badge, .pk-set-tab, .pk-pomo-phase) { font-family: var(--font-display); }
+html[data-pk-theme^="chalk-paper:"] :is(.btn, .nav-btn, .segmented button, .pk-study-tabs button, .pk-store-tabs button, .pill, .pk-pomo-presets button, .cal-layer-pill, .nav-badge, .pk-set-tab, .pk-pomo-phase) { font-family: var(--font-display); }
 html[data-pk-theme^="chalk-paper:"] :is(.dash-date, .nav-section-label, .win-platform-badge, .field-label, .stat-label, .spotlight-countdown-label, .cal-month-weekday, .uni-tt-header > div, .pk-cal-weekdays span, .companion-pulse-label) {
   font-family: var(--font-display);
   font-size: 13px;
@@ -125,7 +125,7 @@ html[data-pk-theme^="chalk-paper:"] .app-shell.sidebar-collapsed .account-dock-c
 html[data-pk-theme^="chalk-paper:"] .account-avatar { border-radius: var(--cp-corner-b); }
 
 /* Cards are ruled by hand: four lines that run a little past each other. Drawn as backgrounds, so contents and scrolling cover them. */
-html[data-pk-theme^="chalk-paper:"] :is(.card:not(.dash-companion-card), .stat-card, .settings-group) {
+html[data-pk-theme^="chalk-paper:"] :is(.card:not(.dash-companion-card), .stat-card, .settings-group, .pk-store-foot) {
   border-radius: 3px;
   background-image: var(--cp-across), var(--cp-across), var(--cp-down), var(--cp-down);
   background-position: 0 1px, -170px calc(100% - 1px), 1px 0, calc(100% - 1px) -210px;
@@ -191,8 +191,8 @@ html[data-pk-theme^="chalk-paper:"] :is(.pk-set-tab.is-active, .pk-docs-navlink.
 html[data-pk-theme^="chalk-paper:"] .pk-docs-navlink.is-active svg { color: inherit; }
 html[data-pk-theme^="chalk-paper:"] .segmented { background: transparent; }
 html[data-pk-theme^="chalk-paper:"] .study-deck-item.active, html[data-pk-theme^="chalk-paper:"] .study-daily-hero-btn { border-color: var(--cp-line); background: var(--bg-active-row); }
-html[data-pk-theme^="chalk-paper:"] .pk-study-tabs button.active { position: relative; border-bottom-color: transparent; color: var(--text-primary); font-weight: 700; }
-html[data-pk-theme^="chalk-paper:"] .pk-study-tabs button.active::after { content: ''; position: absolute; inset: auto 2px 1px; height: 7px; background: var(--cp-mark); -webkit-mask: var(--cp-fill) 0 0 / 100% 100%; mask: var(--cp-fill) 0 0 / 100% 100%; }
+html[data-pk-theme^="chalk-paper:"] :is(.pk-study-tabs, .pk-store-tabs) button.active { position: relative; border-bottom-color: transparent; color: var(--text-primary); font-weight: 700; }
+html[data-pk-theme^="chalk-paper:"] :is(.pk-study-tabs, .pk-store-tabs) button.active::after { content: ''; position: absolute; inset: auto 2px 1px; height: 7px; background: var(--cp-mark); -webkit-mask: var(--cp-fill) 0 0 / 100% 100%; mask: var(--cp-fill) 0 0 / 100% 100%; }
 html[data-pk-theme^="chalk-paper:"] .pk-doc-head { border-radius: 3px; background: var(--cp-across) 0 1px / 480px 7px repeat-x, var(--cp-across) -170px calc(100% - 1px) / 480px 7px repeat-x, var(--cp-down) 1px 0 / 7px 480px repeat-y, var(--cp-down) calc(100% - 1px) -210px / 7px 480px repeat-y; background-color: #FFD6D3; box-shadow: none; }
 html[data-pk-theme="chalk-paper:blackboard"] .pk-doc-head { background-color: transparent; }
 html[data-pk-theme^="chalk-paper:"] .pk-doc-head::after { content: none; }
