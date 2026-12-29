@@ -1,0 +1,31 @@
+{
+  "id": "chalk-paper",
+  "name": "Chalk & Paper",
+  "version": "1.0.0",
+  "description": "The two things every classroom has. Exercise Book is squared paper, ballpoint and highlighters, inside a yellow cover full of doodles. Blackboard is the same class after hours, all in coloured chalk. Today is ringed in red pen, progress is shaded in by hand, and Kip is drawn on both.",
+  "author": "AL-Sayed1",
+  "homepage": "https://github.com/AL-Sayed1/polykit-theme-packs",
+  "logo": "logo.png",
+  "polykit": ">=3.1.0",
+  "renderer": {
+    "scripts": [
+      "app/app.js"
+    ],
+    "styles": [
+      "styles/font.css",
+      "styles/chalk-paper.css"
+    ]
+  },
+  "windows": {
+    "kipPet": {
+      "styles": [
+        "styles/font.css"
+      ]
+    },
+    "kipPanel": {
+      "styles": [
+        "styles/font.css"
+      ]
+    }
+  }
+}
