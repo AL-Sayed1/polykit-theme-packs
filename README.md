@@ -1,6 +1,6 @@
 # PolyKit theme packs
 
-Five theme addons for [PolyKit](https://github.com/AL-Sayed1/polykit). Each one adds a light and a dark theme to **Settings > Appearance**, next to PolyKit's own. Everything is drawn on your computer: no fonts or pictures are downloaded.
+Six theme addons for [PolyKit](https://github.com/AL-Sayed1/polykit). Each one adds a light and a dark theme to **Settings > Appearance**, next to PolyKit's own. Everything is drawn on your computer: no fonts or pictures are downloaded.
 
 | Pack | Themes | Extra |
 | --- | --- | --- |
@@ -9,6 +9,7 @@ Five theme addons for [PolyKit](https://github.com/AL-Sayed1/polykit). Each one 
 | **Aurora** | Aurora (dark), Aurora Dawn (light) | The northern lights drift slowly behind frosted-glass panels; the dark theme dims them in Help, Notebooks, Decks and Moodle. Turn the drift off in Settings > Appearance for a still sky; it also holds still when your computer asks for less motion. |
 | **Duo-ish** | Duo-ish Light, Duo-ish Dark | Bright green, thick outlines, rounded letters and chunky buttons that press down. Inspired by Duolingo's look; not made by or connected with Duolingo. |
 | **Chalk & Paper** | Exercise Book (light), Blackboard (dark) | Drawn by hand: squared paper, ballpoint and highlighters by day, a slate board and chalk by night. |
+| **Pixel Town** | Main Street (light), Rooftop (dark) | The town outside Kip's window in pixel art: the corner café and the bus by day, the roof under string lights and the last train by night, with its own blocky letters. |
 
 ## Install
 
@@ -31,4 +32,4 @@ Raise `version` in the pack's `addon.json` and push to `main`. The **Addons** wo
 
 ## Licence
 
-GPL-3.0-only, like PolyKit. The fonts packed with some themes are under the SIL Open Font License (each pack's `fonts/OFL.txt`): Alegreya and Alegreya Sans in Linen & Sage, Nunito in Duo-ish, Shantell Sans and Atkinson Hyperlegible Next in Chalk & Paper.
+GPL-3.0-only, like PolyKit. The fonts packed with some themes are under the SIL Open Font License (each pack's `fonts/OFL.txt`): Alegreya and Alegreya Sans in Linen & Sage, Nunito in Duo-ish, Shantell Sans and Atkinson Hyperlegible Next in Chalk & Paper, Lexend in Pixel Town. Pixel Town's art is drawn with [claude-pxl](https://github.com/crsolver/claude-pxl).

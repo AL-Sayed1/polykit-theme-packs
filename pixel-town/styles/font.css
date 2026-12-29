@@ -1,4 +1,4 @@
-/* Town Blocks was drawn for this theme (tools/town-blocks.py). Lexend (SIL Open Font License, fonts/OFL.txt) is for what you
+/* Town Blocks was drawn for this theme (tools/pixel-town/letters.py). Lexend (SIL Open Font License, fonts/OFL.txt) is for what you
    read at length, and for the letters Town Blocks doesn't have. They load only when Main Street or Rooftop asks for them. */
 @font-face { font-family: 'Town Blocks'; font-weight: 100 500; font-display: swap; src: url('../fonts/town-blocks.woff2') format('woff2'); }
 @font-face { font-family: 'Town Blocks'; font-weight: 600 900; font-display: swap; src: url('../fonts/town-blocks-bold.woff2') format('woff2'); }

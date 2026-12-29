@@ -1,6 +1,6 @@
 // Pixel Town: a light and a dark theme that look out of Kip's window. Classic script in the PolyKit window.
 // Main Street is the corner outside his flat in the morning; Rooftop is the top of the same building at night.
-// The pictures are drawn in art/town.px.js; how they are used is in styles/.
+// The pictures are drawn in tools/pixel-town/town.px.js; how they are used is in styles/.
 PolyKitAddons.register('pixel-town', async (api) => {
   const SHAPE = {
     '--font-sans': "'Town Text', 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif",

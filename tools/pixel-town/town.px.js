@@ -1,5 +1,5 @@
 // Pixel Town: the street and the roof outside Kip's window. Drawn with claude-pxl (github.com/crsolver/claude-pxl, MIT).
-// Build: node ../../tools/pixel-town-art.js puts the pictures in ../images.
+// Build: node pictures.js puts them in pixel-town/images.
 pal({
   k: "#2b1712", K: "#4a2e22",                                             // ink
   a: "#5a2010", b: "#8f3820", c: "#c04f2e", d: "#e0693f", e: "#f59a70",   // Kip, and brick

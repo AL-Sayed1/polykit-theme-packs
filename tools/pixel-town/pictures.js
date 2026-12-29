@@ -1,12 +1,12 @@
-// Draws Pixel Town's pictures: pixel-town/art/town.px.js -> pixel-town/images/*.png and logo.png.
-// Needs claude-pxl (https://github.com/crsolver/claude-pxl) next to this folder, or PXL_DIR.
+// Draws Pixel Town's pictures: town.px.js -> ../../pixel-town/images/*.png and logo.png.
+// Needs claude-pxl (https://github.com/crsolver/claude-pxl) next to this repository, or PXL_DIR.
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const zlib = require('node:zlib');
 const { execFileSync } = require('node:child_process');
 
-const ROOT = path.resolve(__dirname, '..');
+const ROOT = path.resolve(__dirname, '..', '..');
 const PACK = path.join(ROOT, 'pixel-town');
 const PXL = path.join(process.env.PXL_DIR || path.join(ROOT, '..', 'claude-pxl'), 'bin', 'pxl.js');
 
@@ -58,7 +58,7 @@ function saveLarger({ width, height, pixel }, times, file) {
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'pixel-town-'));
 try {
-  execFileSync(process.execPath, [PXL, 'build', path.join(PACK, 'art', 'town.px.js'), '--out', tmp, '--no-preview'], { stdio: ['ignore', 'ignore', 'inherit'] });
+  execFileSync(process.execPath, [PXL, 'build', path.join(__dirname, 'town.px.js'), '--out', tmp, '--no-preview'], { stdio: ['ignore', 'ignore', 'inherit'] });
   fs.rmSync(path.join(PACK, 'images'), { recursive: true, force: true });
   fs.mkdirSync(path.join(PACK, 'images'));
   for (const folder of ['scenes', 'sprites']) for (const file of fs.readdirSync(path.join(tmp, folder))) {

@@ -8,7 +8,7 @@ const { loadAddon } = require(process.env.PKADDON_HARNESS);
 const ROOT = path.join(__dirname, '..');
 const CSS = fs.readFileSync(path.join(ROOT, 'styles', 'pixel-town.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
 
-/** The colours of the sky behind the sidebar's words (art/town.px.js). */
+/** The colours of the sky behind the sidebar's words (tools/pixel-town/town.px.js). */
 const SKY = { 'main-street': ['#F7B489', '#FBCB9C', '#FDDCB2', '#FFECCA'], rooftop: ['#0F1130', '#171A42', '#232658', '#343473'] };
 
 const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));

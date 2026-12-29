@@ -1,4 +1,4 @@
-# Draws Town Blocks, Pixel Town's own letters: python3 tools/town-blocks.py -> pixel-town/fonts/town-blocks.woff2
+# Draws Town Blocks, Pixel Town's own letters: python3 tools/pixel-town/letters.py -> pixel-town/fonts/town-blocks.woff2
 # (needs fonttools and brotli). Capitals and figures are 5 x 7 pixels, small letters 5 high with two below the line. One
 # pixel is 100 units and the letter is 1000, so at 20px a pixel is 2px. The bold is the same letters, one pixel thicker. The whole alphabet was drawn for this theme.
 import os
@@ -315,7 +315,7 @@ def build(out, bold=False, slim=False):
 
 if __name__ == '__main__':
     here = os.path.dirname(os.path.abspath(__file__))
-    fonts = os.path.join(here, '..', 'pixel-town', 'fonts')
+    fonts = os.path.join(here, '..', '..', 'pixel-town', 'fonts')
     print(build(os.path.join(fonts, 'town-blocks.woff2')), 'characters')
     build(os.path.join(fonts, 'town-blocks-bold.woff2'), bold=True)
     build(os.path.join(fonts, 'town-blocks-narrow.woff2'), slim=True)

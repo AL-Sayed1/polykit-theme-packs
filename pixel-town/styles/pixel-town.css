@@ -59,7 +59,7 @@ html[data-pk-theme^="pixel-town:"] :is(pre, code, samp, svg, .code-block, .doc-p
 :where(html[data-pk-theme^="pixel-town:"]) :where(button, input, select, textarea) { font-family: inherit; }
 html[data-pk-theme^="pixel-town:"] :is(.mono, .stat-value, .cal-day-num, .pk-pomo-time, .nav-badge, .task-due, .uni-tt-block-meta, .spotlight-countdown-digits, td, time) { font-variant-numeric: tabular-nums; }
 html[data-pk-theme^="pixel-town:"] :is(.win-platform-badge, .field-label, .stat-label, .spotlight-countdown-label, .cal-month-weekday, .uni-tt-header > div, .pk-cal-weekdays span, .companion-pulse-label) { font-size: 12px; font-weight: 500; letter-spacing: 0; text-transform: none; }
-/* Town Blocks, drawn for this theme by tools/town-blocks.py, is for titles, figures and the sidebar. Its letter is ten
+/* Town Blocks, drawn for this theme by tools/pixel-town/letters.py, is for titles, figures and the sidebar. Its letter is ten
    pixels high, so ten --pt-dot make each of its pixels one dot, and it is sharp at any zoom. */
 html[data-pk-theme^="pixel-town:"] :is(h1, h2, .dash-title, .toolbar-title, .cal-period-title, .brand-name, .section-heading, .spotlight-title, .stat-value, .pk-pomo-time, .pk-pomo-phase, .cal-day-num, .spotlight-countdown-digits, .dash-date, .pk-nb-title, .modal-title) { font-family: var(--font-display); font-weight: 700; letter-spacing: 0; }
 html[data-pk-theme^="pixel-town:"] :is(.toolbar-title, .cal-period-title, .section-heading, .pk-pomo-phase, .stat-value, .dash-date) { font-size: calc(10 * var(--pt-dot)); line-height: 1.2; }
@@ -259,6 +259,8 @@ html[data-pk-theme^="pixel-town:"] .uni-tt-block { border: 0; border-top: var(--
 html[data-pk-theme^="pixel-town:"] .uni-tt-block-code { font-size: 12px; font-weight: 700; }
 
 /* Answers. */
+html[data-pk-theme^="pixel-town:"] .is-correct:is(.study-mcq-opt, .study-dd-chip, .study-match-row, .study-order-row) { border-color: var(--pt-task); }
+html[data-pk-theme^="pixel-town:"] .is-wrong:is(.study-mcq-opt, .study-dd-chip, .study-match-row, .study-order-row) { border-color: var(--red); }
 html[data-pk-theme^="pixel-town:"] :is(.study-mcq-opt, .study-dd-chip).is-selected:not(.is-correct, .is-wrong) { border-color: var(--accent); background: var(--bg-active-row); }
 
 /* Meters fill up block by block. */
