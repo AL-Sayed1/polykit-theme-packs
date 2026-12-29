@@ -214,6 +214,8 @@ html[data-pk-theme^="chalk-paper:"] .cal-day-cell { position: relative; margin: 
 html[data-pk-theme^="chalk-paper:"] .cal-day-cell:hover { background: var(--bg-hover); }
 html[data-pk-theme^="chalk-paper:"] :is(.cal-day-cell, .cal-week-col).is-selected { z-index: 1; border-color: var(--cp-line); background: var(--cp-day); box-shadow: none; }
 html[data-pk-theme^="chalk-paper:"] .cal-week-col { background: transparent; }
+html[data-pk-theme^="chalk-paper:"] .cal-week-col.is-selected { background: linear-gradient(var(--cp-day) 0 43px, transparent 43px); }
+html[data-pk-theme^="chalk-paper:"] .cal-week-col .cal-event-chip { padding-block: 8px 7px; }
 html[data-pk-theme^="chalk-paper:"] .cal-day-num { --accent: transparent; --accent-on: var(--text-primary); font-size: 14px; font-weight: 600; }
 html[data-pk-theme^="chalk-paper:"] :is(.cal-day-cell.is-today .cal-day-num, .cal-week-col-head .cal-day-num[style*="background"]) { width: 36px; height: 36px; margin: -8px -9px; border-radius: 0; background: var(--cp-today) center / contain no-repeat !important; font-weight: 700; }
 /* An event is one stroke of its colour. The stroke takes that colour from the event's left border, the only place PolyKit sets it,

@@ -1,4 +1,30 @@
 {
   "category": "Themes",
-  "summary": "Squared paper, highlighters and doodles by day, a blackboard in coloured chalk by night."
+  "tags": [
+    "Light",
+    "Dark",
+    "Handmade"
+  ],
+  "summary": "Squared paper by day, a chalky blackboard by night.",
+  "description": [
+    "Everything is drawn by hand: wobbly pen lines, highlighter strokes, a red ring around today and a cover full of doodles. At night the same page is all chalk on slate."
+  ],
+  "pictures": [
+    {
+      "file": "store/1.webp",
+      "caption": "Exercise Book, by day"
+    },
+    {
+      "file": "store/2.webp",
+      "caption": "Blackboard, by night"
+    },
+    {
+      "file": "store/3.webp",
+      "caption": "Notes in ballpoint and highlighter"
+    },
+    {
+      "file": "store/4.webp",
+      "caption": "The calendar, with today ringed in red"
+    }
+  ]
 }
