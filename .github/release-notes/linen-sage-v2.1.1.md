@@ -1,0 +1,1 @@
+- The new cards on Today, like Next Exam and Week Ahead, are sewn: a woven label counts down to your exam, and today is ringed in thread.

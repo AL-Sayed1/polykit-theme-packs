@@ -1,0 +1,1 @@
+- The new cards on Today, like Next Exam and Week Ahead, read like the terminal: square tick boxes, a bar made of blocks, and today in brackets.

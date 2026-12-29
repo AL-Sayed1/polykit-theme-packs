@@ -1,0 +1,2 @@
+- The new cards on Today, like Next Exam and Week Ahead, glow like the rest of the sky.
+- Small words on Today are easier to read.

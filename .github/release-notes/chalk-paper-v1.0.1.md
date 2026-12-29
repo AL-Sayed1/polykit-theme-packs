@@ -1,0 +1,1 @@
+- The new cards on Today, like Next Exam and Week Ahead, are drawn by hand: plans are highlighted, today is ringed, and the bar to your exam is shaded in.

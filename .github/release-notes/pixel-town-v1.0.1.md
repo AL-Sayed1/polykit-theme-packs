@@ -1,0 +1,3 @@
+- The "Bring your courses in" banner on Today is one box, no longer a box inside a box.
+- The small number cards on Today keep their whole outline.
+- The new cards on Today, like Next Exam and Week Ahead, are drawn in the theme's own pixels, and so is the frame around your next class.
