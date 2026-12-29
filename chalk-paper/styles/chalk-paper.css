@@ -278,6 +278,8 @@ html[data-pk-theme^="chalk-paper:"] :is(.pk-bento-edit, .pk-sd-b-edit, .pk-rd-ar
 html[data-pk-theme^="chalk-paper:"] .selectedCell::after { --accent-soft: color-mix(in srgb, var(--accent) 15%, transparent); }
 html[data-pk-theme^="chalk-paper:"] .settings-group { border-color: transparent; }
 
+html[data-pk-theme^="chalk-paper:"] .canvas-course-banner .pill-accent { background: var(--bg-card); }
+
 /* The seventh and eighth course colours, which the campus addons use and a theme sets here. */
 html[data-pk-theme="chalk-paper:exercise-book"] { --course-c6: #A3416E; --course-c7: #6E5200; }
 html[data-pk-theme="chalk-paper:blackboard"] { --course-c6: #F0A6C6; --course-c7: #E3C46C; }

@@ -74,7 +74,7 @@ PolyKitAddons.register('chalk-paper', async (api) => {
       ink: '#23283A', ink2: '#454B60', ink3: '#5B6176',
       line: '#343C54', lineAt: [0.16, 0.26, 0.45],
       accent: '#2B4BB5', accentHover: '#213B92', accentInk: '#FFFFFF', wash: 0.12, onColor: '#FFFFFF',
-      ai: '#7B3FA6', aiHover: '#643089', blue: '#2B4BB5', green: '#24703A', amber: '#7D5200', red: '#C9302C', redInk: '#B32521', danger: '#C9302C',
+      ai: '#7B3FA6', aiHover: '#643089', blue: '#2B4BB5', green: '#24703A', amber: '#7D5200', red: '#B82622', redInk: '#B32521', danger: '#B82622',
       hero: '#FFD6D3', heroLine: '#343C54', heroInk: '#23283A', heroInk2: '#4F4452', heroAccent: '#B3202C', heroAi: '#6A3291', heroUrgent: '#A81D1A',
       heroGo: '#2B4BB5', heroGoHover: '#213B92', heroGoInk: '#FFFFFF',
       courses: ['#24703A', '#2B4BB5', '#B9322D', '#7D5200', '#7B3FA6', '#0B6B74'],
