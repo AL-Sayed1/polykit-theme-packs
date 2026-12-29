@@ -4,6 +4,7 @@ const { app, nativeImage, screen } = require('electron');
 const ROOT = process.env.PK_ROOT, OUT = process.env.TRY_OUT;
 const { installFetchRewriter } = require(path.join(ROOT, 'tests/e2e/helpers/fetchRewriter'));
 app.setPath('userData', process.env.POLYKIT_ELECTRON_USER_DATA);
+app.commandLine.appendSwitch('use-mock-keychain'); // a Mac would ask for the keychain's password
 if (process.env.TRY_SCALE) app.commandLine.appendSwitch('force-device-scale-factor', process.env.TRY_SCALE);
 installFetchRewriter(JSON.parse(process.env.POLYKIT_MOCK_REWRITE_MAP), { blockExternal: true });
 const windows = [];

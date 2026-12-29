@@ -47,9 +47,11 @@ module.exports = async (d, args) => {
       if (page === 'spotlight') await run(CLOSE, page);
     }
     if (groups.includes('screens')) {
+      if (d.platform === 'darwin') await d.size(1010, 640); // the runner's screen is small
       await run(today, name); await d.screen(`${name}.window`);
       await run("el('sidebar-toggle-btn')?.click() ?? q('.sidebar-toggle-btn').click(); await wait(600);", name); await d.screen(`${name}.window-rail`);
       await run("q('.sidebar-toggle-btn').click(); await wait(600);", name);
+      if (d.platform === 'darwin') await d.size(1280, 800);
     }
     if (groups.includes('small')) { console.log(name, await d.size(1024, 640)); await run(today, name); await d.shot(`${name}.small`); await run(notes, name); await d.shot(`${name}.small-notes`); await d.size(1280, 800); }
     if (groups.includes('plain')) {
