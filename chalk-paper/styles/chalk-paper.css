@@ -1,0 +1,269 @@
+/* Chalk & Paper. Applies only while Exercise Book or Blackboard is in use. Everything here is drawn by hand: cards are ruled
+   with a ballpoint or a stick of chalk, what matters is highlighted, meters are shaded in and today is ringed. */
+html[data-pk-theme="chalk-paper:exercise-book"] {
+  --cp-page: url('../images/paper.webp');
+  --cp-page-size: 192px 192px;
+  --cp-across: url('../images/pen-across.webp');
+  --cp-down: url('../images/pen-down.webp');
+  --cp-fill: url('../images/marker.webp');       /* one stroke of a highlighter, as a mask */
+  --cp-shade: url('../images/shade-pen.webp');   /* zigzag shading, as a mask */
+  --cp-cover: url('../images/cover-day.webp');
+  --cp-plane: url('../images/plane-day.webp');
+  --cp-today: url('../images/today-day.svg');
+  --cp-tick: url('../images/tick-day.svg');
+  --cp-line: #343C54;
+  --cp-mark: #FFE24D;                /* the highlighter in your hand, and what is written over it */
+  --cp-mark-ink: #23283A;
+  --cp-class: #4C7DF0;               /* classes and tasks in the calendar */
+  --cp-task: #45B357;
+  --cp-tint: 0.24;
+  --cp-day: #FFFAD9;                 /* the day you have picked */
+  --cp-timer: #C9302C;
+}
+html[data-pk-theme="chalk-paper:blackboard"] {
+  --cp-page: url('../images/slate.webp');
+  --cp-page-size: 512px 512px;
+  --cp-across: url('../images/chalk-across.webp');
+  --cp-down: url('../images/chalk-down.webp');
+  --cp-fill: url('../images/rub.webp');
+  --cp-shade: url('../images/shade-chalk.webp');
+  --cp-cover: url('../images/cover-night.webp');
+  --cp-plane: url('../images/plane-night.webp');
+  --cp-today: url('../images/today-night.svg');
+  --cp-tick: url('../images/tick-night.svg');
+  --cp-line: rgba(243, 241, 232, 0.72);
+  --cp-mark: #F7D774;
+  --cp-mark-ink: #23292A;
+  --cp-class: #9CCBEA;
+  --cp-task: #A9D9A0;
+  --cp-tint: 0.26;
+  --cp-day: #363E40;
+  --cp-timer: #F5A9B8;
+}
+/* Corners drawn by hand: no two alike. */
+html[data-pk-theme^="chalk-paper:"] { --cp-corner: 14px 5px 12px 6px / 6px 13px 5px 14px; --cp-corner-b: 6px 13px 5px 15px / 13px 6px 14px 5px; }
+html[data-pk-theme^="chalk-paper:"] ::selection { background: color-mix(in srgb, var(--cp-mark) 60%, transparent); }
+html[data-pk-theme^="chalk-paper:"] :focus-visible { outline-color: var(--accent); }
+
+/* Letters. Headings, labels and buttons are handwriting; what you read is Atkinson Hyperlegible, made to be easy to read. */
+html[data-pk-theme^="chalk-paper:"] body { --font-mono: var(--font-sans); }
+html[data-pk-theme^="chalk-paper:"] :is(pre, code, samp, svg, .code-block, .doc-preview-pre, .pk-transclude-src) { --font-mono: 'JetBrains Mono', 'SF Mono', ui-monospace, Consolas, monospace; }
+:where(html[data-pk-theme^="chalk-paper:"]) :where(button, input, select, textarea) { font-family: inherit; }
+html[data-pk-theme^="chalk-paper:"] :is(.mono, .stat-value, .cal-day-num, .pk-pomo-time, .nav-badge, .task-due, .uni-tt-block-meta, .spotlight-countdown-digits, td, time) { font-variant-numeric: tabular-nums; }
+html[data-pk-theme^="chalk-paper:"] :is(.btn, .nav-btn, .segmented button, .pk-study-tabs button, .pill, .pk-pomo-presets button, .cal-layer-pill, .nav-badge, .pk-set-tab, .pk-pomo-phase) { font-family: var(--font-display); }
+html[data-pk-theme^="chalk-paper:"] :is(.dash-date, .nav-section-label, .win-platform-badge, .field-label, .stat-label, .spotlight-countdown-label, .cal-month-weekday, .uni-tt-header > div, .pk-cal-weekdays span, .companion-pulse-label) {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+html[data-pk-theme^="chalk-paper:"] .dash-date { font-size: 15px; }
+html[data-pk-theme^="chalk-paper:"] .dash-title { font-size: 44px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
+html[data-pk-theme^="chalk-paper:"] :is(.toolbar-title, .cal-period-title) { font-family: var(--font-display); font-size: 19px; font-weight: 700; letter-spacing: -0.01em; }
+html[data-pk-theme^="chalk-paper:"] .brand-name { font-size: 19px; font-weight: 700; letter-spacing: -0.01em; }
+html[data-pk-theme^="chalk-paper:"] .section-heading { font-family: var(--font-display); font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
+html[data-pk-theme^="chalk-paper:"] :is(.spotlight-title, .stat-value, .pk-pomo-time, .pk-ov-ring-text strong, .cal-day-num) { font-family: var(--font-display); letter-spacing: -0.01em; }
+html[data-pk-theme^="chalk-paper:"] .spotlight-title { font-size: 24px; font-weight: 700; }
+html[data-pk-theme^="chalk-paper:"] .pk-nb-editor .pk-prose { font-family: 'Chalk Text', 'Plus Jakarta Sans', var(--font-arabic); }
+
+/* The page. */
+html[data-pk-theme^="chalk-paper:"] .main-column { background-image: var(--cp-page); background-size: var(--cp-page-size); }
+html[data-pk-theme="chalk-paper:exercise-book"] .main-column { background-position: 0 6px; }
+html[data-pk-theme^="chalk-paper:"] .toolbar { position: relative; }
+/* The board has a wooden ledge; the exercise book has a red margin line. */
+html[data-pk-theme="chalk-paper:blackboard"] .toolbar { border-bottom-color: transparent; }
+html[data-pk-theme="chalk-paper:blackboard"] .toolbar::after { content: ''; position: absolute; inset: auto 0 -4px; z-index: 1; height: 8px; background: url('../images/ledge.webp') 0 0 / 512px 8px; box-shadow: 0 3px 6px rgba(8, 11, 11, 0.5); pointer-events: none; }
+html[data-pk-theme="chalk-paper:exercise-book"] .toolbar { border-bottom: 1.5px solid rgba(216, 50, 47, 0.55); }
+html[data-pk-theme^="chalk-paper:"] .pk-settings .pk-set-side { padding: 12px; border-radius: 8px; background: var(--bg-card); box-shadow: var(--shadow-card); }
+
+/* The sidebar is the exercise book's cover (or the end of the board), with doodles in the room the page list leaves. */
+html[data-pk-theme^="chalk-paper:"] .sidebar { border-right: 0; background-size: var(--cp-page-size); }
+html[data-pk-theme="chalk-paper:exercise-book"] .sidebar {
+  --bg-hover: rgba(43, 36, 16, 0.09);
+  --bg-card: rgba(255, 255, 255, 0.42);
+  --bg-card-subtle: rgba(255, 255, 255, 0.42);
+  --bg-elevated: rgba(255, 255, 255, 0.6);
+  --bg-segment: rgba(43, 36, 16, 0.12);
+  --text-primary: #2B2410;
+  --text-secondary: #42381B;
+  --text-tertiary: #54481F;
+  --accent: #2B2410;
+  --accent-soft: rgba(255, 255, 255, 0.55);
+  --accent-on: #FFF6DA;
+  --border-hairline: rgba(43, 36, 16, 0.24);
+  --border-medium: rgba(43, 36, 16, 0.34);
+  --border-strong: rgba(43, 36, 16, 0.5);
+  --shadow-sm: none;
+  background: linear-gradient(90deg, transparent calc(100% - 13px), #3B3324 calc(100% - 13px)), #F4C95D;
+  box-shadow: 2px 0 7px rgba(43, 36, 16, 0.24);
+  color: var(--text-primary);
+}
+html[data-pk-theme="chalk-paper:blackboard"] .sidebar { background-image: var(--cp-down), var(--cp-page); background-position: right 3px top, 0 0; background-size: 7px 480px, var(--cp-page-size); background-repeat: repeat-y, repeat; }
+html[data-pk-theme^="chalk-paper:"] .app-shell:not(.sidebar-collapsed) .sidebar { padding-right: 24px; }
+html[data-pk-theme^="chalk-paper:"] .sidebar-nav::after {
+  content: '';
+  flex: 1 1 0;
+  min-height: 0;
+  max-height: 270px;
+  margin: auto 0 8px;
+  background: var(--cp-cover) center bottom / contain no-repeat;
+  pointer-events: none;
+}
+html[data-pk-theme^="chalk-paper:"] .sidebar-collapsed .sidebar-nav::after { content: none; }
+html[data-pk-theme^="chalk-paper:"] .nav-btn { isolation: isolate; font-size: 14px; }
+html[data-pk-theme^="chalk-paper:"] .nav-btn.active { background: transparent; color: var(--cp-mark-ink); font-weight: 700; box-shadow: none; --text-tertiary: var(--cp-mark-ink); --ai: var(--cp-mark-ink); }
+html[data-pk-theme^="chalk-paper:"] .nav-btn.active::before { content: ''; position: absolute; inset: 0 -3px; z-index: -1; width: auto; height: auto; border-radius: 0; background: var(--cp-mark); -webkit-mask: var(--cp-fill) 0 0 / 100% 100%; mask: var(--cp-fill) 0 0 / 100% 100%; transform: none; }
+html[data-pk-theme="chalk-paper:exercise-book"] .sidebar .nav-btn.active::before { background: #FFFDF4; }
+html[data-pk-theme^="chalk-paper:"] .nav-btn.active .nav-icon { color: inherit; }
+html[data-pk-theme^="chalk-paper:"] .sidebar .nav-badge { border-radius: var(--cp-corner); }
+html[data-pk-theme="chalk-paper:blackboard"] .sidebar .nav-btn.active .nav-badge { background: #23292A; color: #F7D774; }
+html[data-pk-theme^="chalk-paper:"] .sidebar :is(.account-dock-card, .footer-icon-btn) { border: 1.5px solid var(--cp-line); border-radius: var(--cp-corner); }
+html[data-pk-theme="chalk-paper:exercise-book"] .sidebar :is(.account-dock-card, .footer-icon-btn) { border-color: rgba(43, 36, 16, 0.78); }
+html[data-pk-theme^="chalk-paper:"] .sidebar .footer-icon-btn:nth-child(2) { border-radius: var(--cp-corner-b); }
+html[data-pk-theme^="chalk-paper:"] .app-shell.sidebar-collapsed .account-dock-card { border-color: transparent; }
+html[data-pk-theme^="chalk-paper:"] .account-avatar { border-radius: var(--cp-corner-b); }
+
+/* Cards are ruled by hand: four lines that run a little past each other. Drawn as backgrounds, so contents and scrolling cover them. */
+html[data-pk-theme^="chalk-paper:"] :is(.card:not(.dash-companion-card), .stat-card) {
+  border-radius: 3px;
+  background-image: var(--cp-across), var(--cp-across), var(--cp-down), var(--cp-down);
+  background-position: 0 1px, -170px calc(100% - 1px), 1px 0, calc(100% - 1px) -210px;
+  background-size: 480px 7px, 480px 7px, 7px 480px, 7px 480px;
+  background-repeat: repeat-x, repeat-x, repeat-y, repeat-y;
+}
+/* A card's name is highlighted. */
+html[data-pk-theme^="chalk-paper:"] .card > .section-heading > span:first-child { position: relative; isolation: isolate; }
+html[data-pk-theme^="chalk-paper:"] .card > .section-heading > span:first-child::before { content: ''; position: absolute; inset: 42% -7px -3px -6px; z-index: -1; background: var(--cp-mark); opacity: 0.85; -webkit-mask: var(--cp-fill) 0 0 / 100% 100%; mask: var(--cp-fill) 0 0 / 100% 100%; }
+html[data-pk-theme="chalk-paper:blackboard"] .card > .section-heading > span:first-child::before { inset: auto -5px -5px -4px; height: 5px; opacity: 0.8; }
+
+/* Up next is a strip of pink paper taped to the page, or a corner of the board, with a paper plane on its way to class. */
+html[data-pk-theme^="chalk-paper:"] .spotlight-card:is(*, :has(.spotlight-countdown)) {
+  position: relative;
+  border: 0;
+  border-radius: 3px;
+  background: var(--cp-across) 0 1px / 480px 7px repeat-x, var(--cp-across) -170px calc(100% - 1px) / 480px 7px repeat-x, var(--cp-down) 1px 0 / 7px 480px repeat-y, var(--cp-down) calc(100% - 1px) -210px / 7px 480px repeat-y;
+  background-color: #FFD6D3;
+  box-shadow: 0 2px 3px rgba(52, 60, 84, 0.14), 0 10px 18px -10px rgba(52, 60, 84, 0.4);
+}
+html[data-pk-theme="chalk-paper:blackboard"] .spotlight-card:is(*, :has(.spotlight-countdown)) { background-color: rgba(43, 50, 51, 0.8); box-shadow: none; }
+html[data-pk-theme="chalk-paper:exercise-book"] .spotlight-card::after {
+  content: '';
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  width: 104px;
+  height: 25px;
+  margin-left: -52px;
+  background: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.5) 0 6px, transparent 6px 13px), rgba(126, 186, 226, 0.82);
+  clip-path: polygon(0 0, 100% 0, 98% 12%, 100% 25%, 98% 38%, 100% 50%, 98% 62%, 100% 75%, 98% 88%, 100% 100%, 0 100%, 2% 88%, 0 75%, 2% 62%, 0 50%, 2% 38%, 0 25%, 2% 12%);
+  transform: rotate(-2deg);
+  pointer-events: none;
+}
+@container (min-width: 860px) {
+  html[data-pk-theme^="chalk-paper:"] .spotlight-card::before { content: ''; position: absolute; inset: 14px 205px 14px auto; width: min(400px, 36%); background: var(--cp-plane) center / contain no-repeat; pointer-events: none; }
+}
+html[data-pk-theme^="chalk-paper:"] .spotlight-countdown-digits { background: none; color: var(--hero-accent); font-family: var(--font-display); font-size: 38px; font-weight: 700; letter-spacing: -0.01em; }
+html[data-pk-theme^="chalk-paper:"] .spotlight-card .pill-upcoming { color: var(--hero-ai-fg); }
+
+/* Boxes and buttons are drawn too. */
+html[data-pk-theme^="chalk-paper:"] :is(.cal-toolbar, .cal-filter-bar, .settings-group, .quizzes-toolbar, .study-arena-card, .cta-banner, .pk-ribbon-strip, .uni-timetable-scroll, .study-flashcard-box, .theme-swatch-card, .pk-summary-row, .study-exam-pacing-banner, .companion-speech-bubble, .modal, .sheet, .spotlight-modal, .pk-menu, .toast, .code-block) { border-radius: 16px 7px 14px 8px / 8px 15px 7px 16px; }
+html[data-pk-theme^="chalk-paper:"] :is(.input, .select, .textarea, .segmented, .segmented button, .cal-inspector-item, .study-type-badge, .study-deck-chip, .cal-sub-chip, .kbd, .task-row, .study-deck-item, .pk-row, .pk-cal-day, .quiz-card, .study-mcq-opt, .study-match-row, .study-order-row, .study-dd-chip, .study-exam-hist-card, .imported-ics-row, .instructor-mini-card, .pk-nb-book, .pk-nb-card, .pk-nb-row, .pk-ov-course, .pk-ov-deck, .pk-ov-event, .pk-ov-streak, .pk-ov-journal, .pk-study-stats > div, .pk-side-create-btn, .study-daily-hero-btn, .companion-pulse-tile, .pk-set-searchbox, .pk-settings .pk-set-tab, .cal-week-col, .master-item, .spotlight-item, .pk-docs-search, .pk-docs-navlink, .pk-doc-card, .pk-doc-map-card, .pk-doc-related-card, .pk-doc-key, .pk-doc-pager-link, .outlook-event-row, .pinned-card, .class-card, [class*="pill"]) { border-radius: var(--cp-corner); }
+html[data-pk-theme^="chalk-paper:"] :is(.btn:not(.btn-ghost, .btn-pin, .pk-big), .btn-toolbar-icon, .btn-toolbar-pomo, .btn-toolbar-addon, .study-fsrs-rate-btn, .pk-pomo-presets button, .cal-layer-pill) { border-width: 1.5px; border-color: var(--cp-line); border-radius: var(--cp-corner); }
+html[data-pk-theme^="chalk-paper:"] :is(.btn:nth-child(even), .pk-pomo-presets button:nth-child(even), .cal-layer-pill:nth-child(even), .task-row:nth-child(even), .study-deck-item:nth-child(even), .pk-row:nth-child(even)) { border-radius: var(--cp-corner-b); }
+html[data-pk-theme^="chalk-paper:"] :is(.input, .select, .textarea, .pk-set-searchbox, .pk-docs-search, .task-row, .study-deck-item, .pk-row, .pk-ov-event, .pk-ov-streak, .pk-ov-journal, .pk-study-stats > div, .pk-doc-card, .pk-doc-map-card, .pk-doc-related-card, .pk-doc-pager-link, .cal-toolbar, .cal-filter-bar, .uni-timetable-scroll, .pk-ribbon-strip, .study-flashcard-box) { border-color: var(--border-strong); }
+html[data-pk-theme^="chalk-paper:"] .btn { font-size: 13px; font-weight: 600; }
+html[data-pk-theme^="chalk-paper:"] .cal-toolbar :is(.btn, .segmented button) { font-size: 12.5px; }
+html[data-pk-theme^="chalk-paper:"] .cal-toolbar .cal-period-title { font-size: 17px; }
+html[data-pk-theme^="chalk-paper:"] .btn-primary { font-weight: 700; }
+html[data-pk-theme="chalk-paper:exercise-book"] .btn-primary:not(.pk-big) { border-color: #1B3079; }
+html[data-pk-theme="chalk-paper:blackboard"] .btn-primary:not(.pk-big) { border-color: transparent; }
+html[data-pk-theme^="chalk-paper:"] .btn:not(.btn-ghost, .btn-pin, .pk-big):active:not(:disabled) { transform: translateY(1px) rotate(-0.4deg); }
+html[data-pk-theme^="chalk-paper:"] .btn-danger { border-color: currentColor; }
+
+/* What you have picked is highlighted, in one stroke. */
+html[data-pk-theme^="chalk-paper:"] :is(.pk-set-tab.is-active, .pk-docs-navlink.is-active, .pk-nb-row.is-selected, .master-item.selected, .spotlight-item.spotlight-active, .segmented button.active, .pk-pomo-presets button[aria-pressed="true"]) { position: relative; isolation: isolate; border-color: transparent; background: transparent; color: var(--cp-mark-ink); box-shadow: none; --text-secondary: var(--cp-mark-ink); --text-tertiary: var(--cp-mark-ink); --accent: var(--cp-mark-ink); --bg-elevated: transparent; }
+html[data-pk-theme^="chalk-paper:"] :is(.pk-set-tab.is-active, .pk-docs-navlink.is-active, .pk-nb-row.is-selected, .master-item.selected, .spotlight-item.spotlight-active, .segmented button.active, .pk-pomo-presets button[aria-pressed="true"])::before { content: ''; position: absolute; inset: 0; z-index: -1; width: auto; height: auto; border-radius: 0; background: var(--cp-mark); -webkit-mask: var(--cp-fill) 0 0 / 100% 100%; mask: var(--cp-fill) 0 0 / 100% 100%; }
+html[data-pk-theme^="chalk-paper:"] .pk-docs-navlink.is-active svg { color: inherit; }
+html[data-pk-theme^="chalk-paper:"] .segmented { background: transparent; }
+html[data-pk-theme^="chalk-paper:"] .study-deck-item.active, html[data-pk-theme^="chalk-paper:"] .study-daily-hero-btn { border-color: var(--cp-line); background: var(--bg-active-row); }
+html[data-pk-theme^="chalk-paper:"] .pk-study-tabs button.active { position: relative; border-bottom-color: transparent; color: var(--text-primary); font-weight: 700; }
+html[data-pk-theme^="chalk-paper:"] .pk-study-tabs button.active::after { content: ''; position: absolute; inset: auto 2px 1px; height: 7px; background: var(--cp-mark); -webkit-mask: var(--cp-fill) 0 0 / 100% 100%; mask: var(--cp-fill) 0 0 / 100% 100%; }
+html[data-pk-theme^="chalk-paper:"] .pk-doc-head { border-radius: 3px; background: var(--cp-across) 0 1px / 480px 7px repeat-x, var(--cp-across) -170px calc(100% - 1px) / 480px 7px repeat-x, var(--cp-down) 1px 0 / 7px 480px repeat-y, var(--cp-down) calc(100% - 1px) -210px / 7px 480px repeat-y; background-color: #FFD6D3; box-shadow: none; }
+html[data-pk-theme="chalk-paper:blackboard"] .pk-doc-head { background-color: transparent; }
+html[data-pk-theme^="chalk-paper:"] .pk-doc-head::after { content: none; }
+html[data-pk-theme^="chalk-paper:"] .pk-lms-onboard-banner .pk-summary-row { padding: 0; border: 0; }
+html[data-pk-theme^="chalk-paper:"] .settings-row:has(+ .settings-row.hidden:last-child) { border-bottom: 0; }
+
+/* Tick boxes, ticked with a pen that does not stop at the edge. */
+html[data-pk-theme^="chalk-paper:"] .task-check { position: relative; border: 1.5px solid var(--cp-line); border-radius: 4px 2px 5px 3px / 3px 5px 2px 4px; background: var(--bg-input); }
+html[data-pk-theme^="chalk-paper:"] .task-check:checked { border-color: var(--cp-line); background: var(--bg-input); }
+html[data-pk-theme^="chalk-paper:"] .task-check:checked::after { content: ''; position: absolute; left: -1px; top: -8px; width: 25px; height: 23px; background: var(--cp-tick) center / contain no-repeat; }
+html[data-pk-theme^="chalk-paper:"] .toggle-switch { border: 1.5px solid var(--cp-line); }
+
+/* Calendar: one ruled sheet, and today ringed in red pen. Tasks are green and classes blue; PolyKit gives both the same green. */
+html[data-pk-theme^="chalk-paper:"] :is(.cal-event-chip, .cal-inspector-item, .cal-layer-swatch, .pk-cal-event) { --accent: var(--cp-task); --green: var(--cp-class); --blue: var(--course-c4); --ai: var(--course-c4); }
+html[data-pk-theme^="chalk-paper:"] .cal-layer-swatch { width: 12px; height: 12px; border-radius: 0; -webkit-mask: var(--cp-fill) 0 0 / 100% 100%; mask: var(--cp-fill) 0 0 / 100% 100%; }
+html[data-pk-theme^="chalk-paper:"] :is(.cal-month-grid, .cal-month-weekdays) { gap: 0; }
+html[data-pk-theme^="chalk-paper:"] .cal-month-grid { padding: 0 1px 1px 0; }
+html[data-pk-theme^="chalk-paper:"] .cal-day-cell { position: relative; margin: 0 -1px -1px 0; border-color: var(--border-medium); border-radius: 0; background: transparent; }
+html[data-pk-theme^="chalk-paper:"] .cal-day-cell:hover { background: var(--bg-hover); }
+html[data-pk-theme^="chalk-paper:"] :is(.cal-day-cell, .cal-week-col).is-selected { z-index: 1; border-color: var(--cp-line); background: var(--cp-day); box-shadow: none; }
+html[data-pk-theme^="chalk-paper:"] .cal-week-col { background: transparent; }
+html[data-pk-theme^="chalk-paper:"] .cal-day-num { --accent: transparent; --accent-on: var(--text-primary); font-size: 14px; font-weight: 600; }
+html[data-pk-theme^="chalk-paper:"] :is(.cal-day-cell.is-today .cal-day-num, .cal-week-col-head .cal-day-num[style*="background"]) { width: 36px; height: 36px; margin: -8px -9px; border-radius: 0; background: var(--cp-today) center / contain no-repeat !important; font-weight: 700; }
+/* An event is one stroke of its colour. The stroke takes that colour from the event's left border, the only place PolyKit sets it,
+   and is as wide as the event, so both ragged ends show. */
+html[data-pk-theme^="chalk-paper:"] :is(.cal-event-chip, .cal-inspector-item) { container-type: inline-size; }
+html[data-pk-theme^="chalk-paper:"] :is(.cal-event-chip, .cal-inspector-item, .outlook-event-row, .pinned-card, .class-card) { position: relative; isolation: isolate; border-width: 0 !important; background: transparent; overflow: hidden; }
+html[data-pk-theme^="chalk-paper:"] :is(.cal-event-chip, .cal-inspector-item, .outlook-event-row, .pinned-card, .class-card)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-left: 640px solid;
+  border-left-color: inherit;
+  opacity: calc(var(--cp-tint) * 1.5);
+  -webkit-mask: var(--cp-fill) 0 0 / 100% 100%;
+  mask: var(--cp-fill) 0 0 / 100% 100%;
+  pointer-events: none;
+}
+html[data-pk-theme^="chalk-paper:"] .cal-event-chip::before { border-left-width: calc(100cqw + 14px); }
+html[data-pk-theme^="chalk-paper:"] .cal-inspector-item::before { border-left-width: calc(100cqw + 32px); }
+html[data-pk-theme^="chalk-paper:"] :is(.cal-event-chip, .cal-inspector-item) { --text-tertiary: var(--text-secondary); }
+html[data-pk-theme^="chalk-paper:"] .cal-event-chip { padding: 3px 7px 4px; border-radius: 0; font-size: 11.5px; font-weight: 600; }
+html[data-pk-theme^="chalk-paper:"] .cal-inspector-item { padding-inline: 16px; padding-block: 13px; }
+/* A class is a coloured note on the timetable, ruled in its own colour. */
+html[data-pk-theme^="chalk-paper:"] .uni-tt-block {
+  border: 1.5px solid color-mix(in srgb, var(--tt-border, var(--accent)) 75%, transparent);
+  border-radius: var(--cp-corner);
+  background: linear-gradient(var(--tt-bg, transparent), var(--tt-bg, transparent)), var(--bg-card);
+}
+html[data-pk-theme^="chalk-paper:"] .uni-tt-block:nth-child(even) { border-radius: var(--cp-corner-b); }
+html[data-pk-theme^="chalk-paper:"] .uni-tt-block-code { font-family: var(--font-display); font-weight: 700; }
+
+/* Answers: picked is highlighted, right is green, wrong is red. */
+html[data-pk-theme^="chalk-paper:"] :is(.study-mcq-opt, .study-dd-chip).is-selected:not(.is-correct, .is-wrong) { border-color: var(--cp-line); background: var(--bg-active-row); }
+
+/* Meters are shaded in by hand, inside a drawn box. */
+html[data-pk-theme^="chalk-paper:"] :is(.study-progress-track, .pk-ov-bar) { height: 15px; padding: 0; border: 1.5px solid var(--cp-line); border-radius: 6px 3px 7px 3px / 3px 6px 3px 7px; background: transparent; }
+html[data-pk-theme^="chalk-paper:"] :is(.study-progress-fill, .pk-ov-bar span) { border-radius: 0; -webkit-mask: var(--cp-shade) 0 50% / 80px 14px repeat-x; mask: var(--cp-shade) 0 50% / 80px 14px repeat-x; }
+html[data-pk-theme^="chalk-paper:"] .pk-ov-day .pk-ov-day-fill { border-radius: 0; -webkit-mask: var(--cp-shade) 50% 0 / 80px 14px repeat; mask: var(--cp-shade) 50% 0 / 80px 14px repeat; background: color-mix(in srgb, var(--cp-class) 75%, transparent); }
+html[data-pk-theme^="chalk-paper:"] .pk-ov-day.is-today .pk-ov-day-fill { background: var(--accent); }
+
+/* The focus timer is drawn with a pen (or chalk) that wobbles; the time left is in red. */
+html[data-pk-theme^="chalk-paper:"] .pk-pomo { --pk-pomo-tone: var(--cp-timer); }
+html[data-pk-theme^="chalk-paper:"] .pk-pomo:is([data-phase="short_break"], [data-phase="long_break"]) { --pk-pomo-tone: var(--cp-task); }
+html[data-pk-theme^="chalk-paper:"] .pk-pomo-phase { color: var(--text-primary); font-size: 14px; }
+html[data-pk-theme^="chalk-paper:"] .pk-pomo-dial svg { filter: url(#chalk-paper-hand); }
+html[data-pk-theme^="chalk-paper:"] .pk-pomo-ticks { stroke: var(--border-strong); }
+html[data-pk-theme^="chalk-paper:"] .pk-pomo-ticks.is-major { stroke: var(--text-primary); }
+html[data-pk-theme^="chalk-paper:"] .pk-pomo-track { stroke: var(--border-medium); stroke-width: 1.4; }
+html[data-pk-theme^="chalk-paper:"] .pk-pomo-fill { stroke-width: 6; }
+html[data-pk-theme^="chalk-paper:"] .pk-pomo-time { font-weight: 700; }
+html[data-pk-theme^="chalk-paper:"] .pk-pomo-cycle i { border-color: var(--cp-line); }
+
+/* PolyKit lays the soft accent over things that must stay visible: cards in customize mode, selected table cells and an
+   area marked in the PDF reader. */
+html[data-pk-theme^="chalk-paper:"] :is(.pk-bento-edit, .pk-sd-b-edit, .pk-rd-area),
+html[data-pk-theme^="chalk-paper:"] .selectedCell::after { --accent-soft: color-mix(in srgb, var(--accent) 15%, transparent); }
