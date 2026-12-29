@@ -19,7 +19,7 @@ const d = {
   wait, out: OUT, platform: process.platform,
   js: (code) => windows[0].webContents.executeJavaScript(`(async()=>{${HELP}${code}})()`, true),
   // The page as PolyKit draws it.
-  shot: async (name, full = false) => { let i = await windows[0].webContents.capturePage(); if (process.env.TRY_SMALL && !full) i = i.resize({ width: 1100, quality: 'best' }); fs.writeFileSync(path.join(OUT, `${name}.jpg`), i.toJPEG(process.env.TRY_SMALL ? 78 : 92)); },
+  shot: async (name, full = false) => { windows[0].webContents.sendInputEvent({ type: 'mouseMove', x: 1, y: 1 }); await wait(160); let i = await windows[0].webContents.capturePage(); if (process.env.TRY_SMALL && !full) i = i.resize({ width: 1100, quality: 'best' }); if (process.env.TRY_PNG) return fs.writeFileSync(path.join(OUT, `${name}.png`), i.toPNG()); fs.writeFileSync(path.join(OUT, `${name}.jpg`), i.toJPEG(process.env.TRY_SMALL ? 78 : 92)); },
   // Words that are hard to read: each one's colour against the colour there is most of behind it, under 4.5:1 (3:1 when large).
   contrast: async () => {
     const words = await d.js(`const out=[]; const walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
